@@ -129,6 +129,88 @@ dialog{padding:18px}.floor{gap:10px 12%}.marker{font-size:.94rem}.marker svg{wid
 @media(max-width:365px){header{padding:0 9px}.brand{font-size:.77rem}.brand svg{width:25px}.pill{padding:5px 8px}.prompt{font-size:.91rem}.pad{padding-inline:12px}.topic{font-size:.94rem}.team .pic{width:68px}.marker svg{display:none}:lang(en) .topic{font-size:.87rem}.band{gap:8px}.badge{padding:3px 11px}.winhead .dog{width:75px}}
 @media(max-height:700px) and (max-width:560px){main{padding-bottom:26px}.hero{margin-bottom:9px}.team .pic{width:62px}.how{margin-top:22px}.qpic{width:78px}.answers{margin-top:17px}.pad{padding-top:13px}.winhead .dog{width:74px}.winhead{margin-bottom:9px}.claim{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.fireworks{display:none}}
+
+ruby{ruby-align:center}
+rt{font-weight:600;font-size:.55em;line-height:1.1;letter-spacing:0}
+#view{grid-template-columns:minmax(0,1fr)}
+.question:lang(ja),.choice:lang(ja),.hint:lang(ja),.claim p:lang(ja),.explain:lang(ja),dialog li:lang(ja){line-height:1.94}
+.choice{min-width:0;padding:11px 15px;gap:12px;line-height:1.45}
+.choice-art{flex:none;width:56px;margin-left:auto}
+.choice:disabled .choice-art{opacity:.52}
+.hint b{margin-bottom:4px}
+.band{padding-block:12px;line-height:1.75}
+.band .badge{line-height:1.4}
+.qpic{width:clamp(70px,12svh,107px)}
+h1:focus{outline:none}
+.claim .proof{font-size:1.34rem;line-height:1.65}
+.claim p{margin-top:10px}
+.claim .mini{line-height:1.65}
+.claim .mini svg{width:22px}
+:lang(ja) .mini,:lang(ja) .proof{gap:2px}
+.claim svg{flex:none;margin-right:6px}
+.claim .proof svg{width:34px}
+.pass-return{display:flex;align-items:center;justify-content:center;margin:22px auto 0;font-weight:800;text-decoration:underline;text-underline-offset:4px;min-height:44px;}
+.pass-return svg{width:28px;margin-right:8px}
+.links{margin-top:14px;gap:4px 20px}
+:lang(ja) .links button{line-height:1.85}
+.card .pad{padding-bottom:23px}
+.card.success .pad{padding-bottom:15px}
+.explain{max-width:none}
+.topic{line-height:1.55}
+:lang(en) .marker{font-size:.92rem}
+:lang(en) .floor{column-gap:9%}
+:lang(en) .team .name{font-size:1.1rem;align-items:center}
+.prompt{line-height:1.75}
+.winhead .dog{width:clamp(80px,13svh,114px)}
+@media(max-width:560px){
+ .prompt{font-size:clamp(.88rem,4.12vw,1.1rem);gap:7px}
+ .prompt:lang(en){font-size:.95rem;line-height:1.45;max-width:310px;text-wrap:balance}
+ .team .pic{width:clamp(62px,9.6svh,90px)}
+ .team .topic{margin-top:6px}
+ .team .name{margin:3px 0}
+ .card .pad{padding:14px 16px 25px}
+ .answers{gap:13px;margin-top:17px}
+ .choice{padding:10px 11px;gap:9px;min-height:61px}
+ .choice .num{font-size:.98rem}
+ .choice-art{width:48px}
+ .question{font-size:1.17rem}
+ .question:lang(ja){font-size:1.2rem;line-height:1.91}
+ .claim .proof{font-size:1.18rem}
+ .claim .proof svg{width:30px}
+ .claim .mini{font-size:.95rem;padding:7px 13px}
+ .hint{font-size:.98rem}
+ .claim{padding:14px 10px 18px}
+ .card.success .pad{padding-bottom:11px}
+ .winhead{margin:7px auto 15px}
+ .links{gap:2px 14px}
+ :lang(en) .marker svg{width:23px}
+ :lang(en) .floor{padding-inline:9px;column-gap:6%}
+ .floor{margin-top:4px}
+}
+@media(max-height:710px){
+ .qpic{width:61px;margin-bottom:6px}
+ .choice{min-height:55px;padding-block:9px}
+ .winhead .dog{width:72px}
+ .answers{margin-top:14px;gap:12px}
+ .card .band{padding-block:9px}
+ .claim{margin-top:12px}
+ .winhead{margin-bottom:11px}
+ .winhead h1{font-size:2rem}
+ .claim .proof{font-size:1.1rem}
+}
+@media(max-width:365px){
+ .card .pad{padding-inline:11px}
+ .prompt{font-size:.86rem}
+ .choice-art{width:40px}
+ .choice{font-size:1rem}
+ .question:lang(ja){font-size:1.1rem}
+ .claim .proof{font-size:1.04rem}
+ .claim{padding-inline:6px}
+ .claim .mini{font-size:.9rem}
+ :lang(en) .team .name{font-size:.98rem}
+ .claim .proof svg{width:25px}
+}
+
 </style>
 <body>
 <div aria-hidden="true" class="bg">
@@ -287,103 +369,149 @@ const mascot=`<div class="dog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="
 </div>`;
 const jigsaw='<svg viewBox="0 0 42 42" aria-hidden="true"><path d="M5 8h10a6 6 0 1 1 11 0h8v9a6 6 0 1 1 0 10v10H23a6 6 0 1 0-10 0H4V27a6 6 0 1 0 0-10Z" fill="#ffce41" stroke="#193451" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 const book='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="#ffdd5a"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.4q-1.7 1-1.7 2.1m0 3.5h0"/></svg>';
-const questions = [
-null,
-{correct:0,
- ja:['地震','教室で地震！ すぐそばに丈夫な机があるよ。どうする？','机の下で頭を守る','窓のそばに行く','窓ガラスが割れるかも。頭を守れる場所はどこかな？','丈夫な机の下に入り、机の脚をつかもう。ゆれがおさまるまで、頭を守ってね。'],
- en:['Earthquake','An earthquake hits your classroom. A sturdy desk is right beside you. What do you do?','Get under it and cover my head','Go to the window','Glass can break. Where can you protect your head?','Get under the sturdy desk and hold on to a leg. Protect your head until the shaking stops.'],
- src:'https://www.tfd.metro.tokyo.lg.jp/content/000064625.pdf#page=22',publisher:['東京消防庁','Tokyo Fire Dept.']},
-{correct:1,
- ja:['火事','火事で逃げていると、けむりが近づいてきた！ どんな姿勢で逃げる？','背すじを伸ばす','体を低くする','けむりは上にのぼるよ。どこなら、けむりが少ないかな？','床の近くは、けむりが少ないよ。体を低くして、けむりのない方向へ逃げよう。'],
- en:['Fire','Smoke is coming your way as you escape a fire. How should you move?','Stand up straight','Stay low','Smoke rises. Where will there be less smoke?','There is usually less smoke near the floor. Stay low and move away from the smoke.'],
- src:'https://www.tfd.metro.tokyo.lg.jp/content/000064625.pdf#page=19',publisher:['東京消防庁','Tokyo Fire Dept.']},
-{correct:0,
- ja:['津波','海の近くで強い地震！ ゆれがおさまって動けるようになったら、どうする？','すぐに高い場所へ逃げる','海の様子を見に行く','津波はとても速いよ。波が見えてからで間に合うかな？','海の近くで強くゆれたり、弱くても長くゆれたりしたら、津波に注意。警報を待たず、すぐに高い場所へ逃げよう。'],
- en:['Tsunami','You feel a strong earthquake near the sea. As soon as you can move safely, what do you do?','Get to higher ground right away','Go look at the sea','A tsunami can move very fast. Is it safe to wait until you see it?','Strong shaking or even gentle shaking that lasts a long time can mean a tsunami is coming. Get to higher ground without waiting for a warning.'],
- src:'https://www.jma.go.jp/jma/kishou/books/tsunamibosai/tsunamibosai.pdf#page=2',publisher:['気象庁','Japan Meteorological Agency']},
-{correct:1,
- ja:['水の備蓄','飲む水と料理に使う水。災害にそなえて、1人1日分の目安はどれくらい？','500mLのボトル 1本','500mLのボトル 6本','飲むだけでなく、ごはんを作るときにも水を使うよ。','目安は1人1日で約3リットル。500mLのボトルなら6本だよ。3日分なら1人9リットルを用意しよう。'],
- en:['Water supply','How much water should you store per person per day for drinking and cooking?','One 500 mL bottle','Six 500 mL bottles','Think about all the water you need to cook as well as drink.','Plan for about 3 liters per person per day. That is six 500 mL bottles, or 9 liters per person for three days.'],
- src:'https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html',publisher:['農林水産省','Ministry of Agriculture, Forestry and Fisheries']}
-];
+const bank=[null,[{"ja":["台所で大きな地震！ 火にかけたおなべは遠くに、じょうぶな机はすぐそばにあるよ。まずどうする？","火をけしに行く","机の下で頭を守る","外に走って出る","ゆれていると、おなべのお湯がこぼれるかも。","まずは机の下で頭を守ろう。火をけすのは、ゆれがおさまってから、安全にできるときだよ。"],"en":["A big quake hits. The stove is across the kitchen and a sturdy table is right next to you. What comes first?","Go turn off the stove","Get under the table and cover my head","Run outside","Hot water might spill from the pot.","Protect your head under the sturdy table. Turn off the stove only after the shaking stops and it is safe to do so."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["バスに立って乗っていたら、地震を知らせる音が！ まずどうする？","後ろの席まで歩く","ドアの前に行く","近くの手すりをにぎる","バスが急に止まったら、何につかまれるかな？","バスは急に止まることがあるよ。近くの手すりや、つりかわにしっかりつかまろう。"],"en":["You are standing on a bus when an earthquake alert sounds. What should you do first?","Walk to a seat in the back","Go to the door","Hold the nearest rail","The bus could stop suddenly. What can you hold on to?","Hold on tight to a nearby rail or strap so you do not fall if the bus stops suddenly."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["本棚を壁にとめたよ。たおれにくくするには、重い本をどこに置く？","下のだん","真ん中のだん","上のだん","おもちゃをつみかさねるとき、重いものをどこに置くとくずれにくいかな？","重い本は下に置くと、たおれにくくなるよ。ドアをふさがない場所に本棚を置こう。"],"en":["Your bookshelf is fixed to the wall. Where should heavy books go to make it more stable?","On the bottom shelf","On the middle shelf","On the top shelf","When you stack toys, where do you put the heavy ones?","Putting heavy books low helps keep the shelf stable. Keep shelves away from exits, too."],"correct":0,"src":"https://www.tfd.metro.tokyo.lg.jp/content/000010483.pdf","publisher":["東京消防庁","Tokyo Fire Department"],"pictures":["low","middle","high"]},{"ja":["エレベーターで上の階に行くとちゅうに、地震のお知らせ！ どこでおりる？","行きたい階","１階にもどってから","いちばん近くで止まれる階","長く乗っていると、とじこめられるかも。","いちばん近くの階で止めて、ドアが開いたらすぐにおりよう。"],"en":["You are going up in an elevator when an earthquake alert sounds. Where should you get out?","At my original stop","Back on the ground floor","At the nearest possible stop","What if the elevator gets stuck?","Stop at the nearest floor and get out as soon as the doors open."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["人がいっぱいのホールで地震！ 上からものが落ちてこない所にいるよ。どうする？","出口にむかって走る","頭を守り、係の人の話を聞く","友だちをさがしに行く","みんながいっせいに出口に行くと、どうなるかな？","出口に人が集まると、おされてころぶかも。頭を守って、係の人の話を聞こう。"],"en":["A quake hits a busy hall. You are safe from falling objects. What do you do?","Run to the exit","Cover my head and listen to staff","Go look for my friends","What happens if everyone rushes to the exit?","A crowd at the exit could knock you over. Protect your head where you are and follow staff instructions."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["道を歩いていたら地震！ 頭を守るなら、どこがいちばん安全？","ものが落ちてこない広場","ブロックの壁のそば","大きな窓のすぐ下","上から落ちたり、たおれたりするものはあるかな？","ブロックの壁がたおれたり、ガラスが落ちたりするよ。壁や窓からはなれ、頭を守ろう。"],"en":["An earthquake hits while you are outside. Which nearby spot is safest to protect your head?","An open space clear of falling objects","Beside a block wall","Under a big window","What could fall on you?","Block walls can collapse and glass can fall. Stay clear of walls and windows and protect your head."],"correct":0,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]}],[{"ja":["駅の前で火事！ 安全な公園から119番に電話したよ。お店の住所がわからないときは？","今いる公園だけを教える","駅の名前とお店の近くの目じるしを言う","自分の家の住所を言う","消防車にきてほしいのは、どこかな？","火事のお店の場所がわかるように、駅の名前や、そばにある建物を伝えよう。"],"en":["A shop by a station is on fire. You call 119 from a safe park. You do not know the shop’s address. What helps most?","Just the name of the park","The station name and a landmark by the shop","My home address","Where do you need the fire truck to go?","Give the station name and a landmark near the fire so firefighters can find the shop."],"correct":1,"src":"https://www.city.saitama.lg.jp/001/011/014/003/p094130.html","publisher":["さいたま市","Saitama City"]},{"ja":["お店で火事！ 近い階段はけむりでいっぱい。遠い階段とそこまでの道は、けむりがないよ。どうする？","近い階段を走っておりる","エレベーターに乗る","けむりのない階段へ","近い道と、けむりのない道。どちらが安全かな？","けむりでいっぱいの場所にははいらないでね。けむりのない道を通って、階段で逃げよう。"],"en":["A shop is on fire. The nearest stairs are full of smoke. Another staircase and the way to it are clear. Which way do you go?","Run down the nearest stairs","Take the elevator","Use the stairs away from the smoke","Is the shortest way always the safest?","Stay out of smoke-filled areas. Take the clear route to the smoke-free stairs."],"correct":2,"src":"https://www.tfd.metro.tokyo.lg.jp/content/000064625.pdf#page=19","publisher":["東京消防庁","Tokyo Fire Department"]},{"ja":["火事で逃げているとき、けむりが近づいてきた！ どんなかっこうで逃げる？","体を低くする","せのびする","まっすぐ立つ","けむりは上にのぼるよ。","ゆかの近くはけむりが少ないよ。体を低くして、けむりのないほうへ逃げよう。"],"en":["Smoke is coming your way as you escape a fire. How should you move?","Stay low","Go up on tiptoe","Stand up straight","Smoke rises.","There is usually less smoke near the floor. Stay low and move away from the smoke."],"correct":0,"src":"https://www.tfd.metro.tokyo.lg.jp/content/000064625.pdf#page=19","publisher":["東京消防庁","Tokyo Fire Department"]},{"ja":["ホテルに着いたら、逃げるための出口が２つあったよ。ねる前にしておくといいのは？","近いほうだけ見に行く","地図の写真だけとる","両方の出口まで歩いてみる","近い出口が使えなくなったらどうしよう？","おうちの人と、２つの出口まで歩いてみよう。ひとつの道が通れなくても、別の道がわかるよ。"],"en":["Your hotel has two emergency exits. What is the best way to get ready before bed?","Find only the closer exit","Just take a photo of the map","Walk to both exits","What if the closer exit is blocked?","Walk both routes with a grown-up. Then you will know another way out if one path is blocked."],"correct":2,"src":"https://www.pref.hiroshima.lg.jp/uploaded/attachment/268850.pdf#page=3","publisher":["広島県","Hiroshima Prefecture"]},{"ja":["モバイルバッテリーから火が出て、逃げて119番に電話したよ。火がきえたように見えたら？","近くでよく見る","さわらず、はなれて待つ","手で外に運ぶ","火がまた出てくることがあるよ。","火がきえたように見えても、またもえることがあるよ。消防の人が来るまで、安全な所で待とう。"],"en":["A power bank caught fire. You got away and called 119. The flames seem to be gone. Now what?","Take a closer look","Stay away and do not touch it","Carry it outside","Could it catch fire again?","A battery can catch fire again. Stay somewhere safe and leave it alone until firefighters arrive."],"correct":1,"src":"https://www.fdma.go.jp/relocation/lithium-ion/accident/","publisher":["総務省消防庁","Fire and Disaster Management Agency"]},{"ja":["服のせなかに火がついた！ 水は近くにないよ。走らずに止まったら、次はどうする？","地面にねて、顔を手で守ってころがる","立ったまま服をふる","服を頭からぬぐ","もえている所を地面にぴったりつけるには？","止まる、地面にねる、ころがる！ 手で顔を守って、右に左にころがり、火をけそう。"],"en":["The back of your shirt catches fire. No water is nearby. You stop moving. What next?","Drop, cover my face and roll","Stand and shake my shirt","Pull the shirt over my head","How could you press the flames against the ground?","Stop, drop and roll! Lie down, cover your face with your hands and roll from side to side to put out the fire."],"correct":0,"src":"https://www.town.kumiyama.lg.jp/0000005744.html","publisher":["久御山町","Kumiyama Town"]}],[{"ja":["海のそばで、弱いゆれが長くつづいたよ。もう動けるけど、警報はまだ。いつ逃げる？","警報が出てから","今すぐ高い所へ逃げる","海の水が引いてから","ゆれが弱くても、長くつづいたのがポイントだよ。","警報が間に合わないこともあるよ。強くゆれたり、弱くても長くゆれたりしたら、すぐ高い所へ逃げよう。"],"en":["You feel gentle shaking for a long time by the sea. You can move safely now. There is no warning yet. When do you leave?","When a warning comes","Go to higher ground now","After the water pulls back","The shaking was gentle, but how long did it last?","Warnings can come too late. Near the sea, move to higher ground right away after strong or long shaking."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/joho/tsunamiinfo.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["川のそばで遊んでいたら、津波の警報！ 海は見えないよ。どこへ逃げる？","川のそばの広場","川にかかる低い橋","川からはなれた高い所","海と川はつながっているよ。","津波は川をのぼってくることもあるよ。海や川からはなれて、すぐに高い所へ逃げよう。"],"en":["A tsunami warning sounds while you play near a river. You cannot see the sea. Where do you go?","A field on the riverbank","A low bridge over the river","High ground away from the river","Rivers connect to the sea.","A tsunami can travel up a river. Move to high ground away from the sea and rivers right away."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["海辺で放送が聞こえないよ。津波から逃げる合図の旗はどれ？","赤と白のチェック","赤と黄色のしま","白い旗に赤い丸","四つの四角がならんでいるよ。","赤と白のチェックもようが「津波フラッグ」だよ。見たらすぐに海からはなれて、高い所へ逃げよう。"],"en":["It is too noisy to hear announcements at a beach in Japan. Which flag tells you to escape a tsunami?","Red and white checks","Red and yellow stripes","A red circle on white","Look for a pattern of four squares.","The red and white checkered flag is Japan’s tsunami signal. Leave the beach and go to higher ground right away."],"correct":0,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/tsunami_bosai_p2.html","publisher":["気象庁","Japan Meteorological Agency"],"pictures":["check","stripe","circle"]},{"ja":["高い所に逃げたよ。津波のあと、海は静かに見える。いつ海に近づいていい？","波が一度引いたら","警報も注意報も終わり、安全とわかったら","３０分たったら","津波は何度も来ることがあるよ。","あとから大きな波が来ることもあるよ。警報や注意報が終わり、安全がわかるまで海に近づかないでね。"],"en":["You escaped to high ground. The sea looks calm again after a tsunami. When can you go back?","When the first wave pulls back","When all alerts end and it is safe","After 30 minutes","Can a tsunami come more than once?","Later waves may be bigger. Stay away until all warnings and advisories are lifted and it is safe to return."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["津波が何度も来るとき、いちばん大きな波はいつ来るの？","かならず１回目","かならず２回目","何回目かは決まっていない","はじめの波が小さくても、次の波はどうかな？","あとから大きな波が来ることがあるよ。警報や注意報が終わるまで、安全な高い所にいよう。"],"en":["A tsunami can bring many waves. Which one will be the biggest?","Always the first one","Always the second one","It could be any of them","What if the first wave is small?","A later wave can be bigger. Stay on high ground until all warnings and advisories are lifted."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["海の近くで大きな地震！ 「海の水が引いてから逃げよう」と言われたよ。どうする？","水が引くのを待たず高い所へ","水が引いてから高い所へ","波の音が大きくなってから逃げる","津波の前に、海の水はいつも引くのかな？","海の水が引かずに津波が来ることもあるよ。動けるようになったら、海を見に行かず、すぐ高い所へ逃げよう。"],"en":["A big quake hits near the beach. A friend says to wait for the sea to pull back. What should you do?","Go uphill as soon as I can move safely","Wait for the water to pull back","Wait until I hear loud waves","Does the sea always pull back before a tsunami?","The sea may not pull back at all. As soon as you can move safely, head to higher ground without going to look."],"correct":0,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]}],[{"ja":["もしものときの水は、１人１日３リットルが目安。飲むほかに、何に使う分かな？","おさらをあらう","ごはんを作る","手をあらう","お米をたくときに使う水は、ごはんの一部になるね。","飲む水と、料理に使う水を合わせて３リットルだよ。手やおさらをあらう水は、別に用意しよう。"],"en":["Plan on 3 liters of emergency water per person per day. Besides drinking, what does that cover?","Washing dishes","Cooking meals","Washing hands","Think about what happens to the water you cook rice in.","The 3 liters are for drinking and cooking. Store extra water for washing hands and dishes."],"correct":1,"src":"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html","publisher":["農林水産省","Ministry of Agriculture, Forestry and Fisheries"]},{"ja":["地震で家の階段が使えなくなるかも。もしものときの水はどこに置く？","１階だけ","２階だけ","１階と２階にわける","１階にいるときも、２階にいるときも、水がほしいよね。","１階と２階に水をわけておくと、階段が通れなくても、今いる階で水が使えるよ。"],"en":["Your stairs might be blocked after an earthquake. Where can your family store water so you can reach it from either floor?","Only downstairs","Only upstairs","On both floors","Could you reach the water without the stairs?","Keeping water on both floors means you can reach some even if you cannot use the stairs."],"correct":2,"src":"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html","publisher":["農林水産省","Ministry of Agriculture, Forestry and Fisheries"]},{"ja":["もしものためにとっておいた水を今日２本飲んだよ。もとの本数にもどすには？","使った２本を買い足す","あと１本だけ買う","全部なくなるまで待つ","いつ地震がきても、同じ数のボトルがあるといいね。","使った分をすぐに買い足すと、水をいつも同じくらい用意しておけるよ。"],"en":["You used two bottles from your emergency supply today. How can you keep the same amount ready?","Replace both bottles","Buy just one bottle","Wait until all the water is gone","You want the same number ready for any day.","Buy replacements for what you use so you always have enough emergency water."],"correct":0,"src":"https://www.city.sanda.lg.jp/kurashi/jogesuido/josuido/suidoukurashi/29808.html","publisher":["三田市","City of Sanda"]},{"ja":["きれいなボトルに、水道の水をためておくよ。空気がはいりにくい入れ方はどれ？","半分まで入れてふたをする","口までいっぱいにしてすぐふたをする","いっぱいにして、一晩ふたを開ける","水がはいっていない所には、何がはいっているかな？","きれいなボトルの口まで水道の水を入れ、すぐにふたをしよう。中に空気が残りにくいよ。"],"en":["How can you store tap water in a clean bottle in Japan with as little air inside as possible?","Half fill it and close it","Fill to the top and close it right away","Fill it and leave it open overnight","What fills the part without water?","Fill the clean bottle right to the top with tap water and close it straight away to keep air out."],"correct":1,"src":"https://www.waterworks.metro.tokyo.lg.jp/kurashi/shinsai/sonae/kumioki","publisher":["東京都水道局","Tokyo Waterworks"],"pictures":["half","full","open"]},{"ja":["１人が１日に飲んだり、料理に使ったりする水は約３リットル。１リットルのボトルなら何本？","１本","２本","３本","１本で１リットル。２本で２リットルだね。","１リットルのボトル３本で、１人の１日分だよ。おうちの人と、水がどこにあるか見てみよう。"],"en":["One person needs about 3 liters of water for drinking and cooking each day. How many 1-liter bottles is that?","One bottle","Two bottles","Three bottles","One bottle holds 1 liter. Two hold 2 liters.","Three 1-liter bottles make a day’s supply for one person. Ask a grown-up where your family keeps water."],"correct":2,"src":"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html","publisher":["農林水産省","Ministry of Agriculture, Forestry and Fisheries"],"pictures":["water1","water2","water3"]},{"ja":["おうちの人と水をもらいに行くよ。水のボトルを運ぶとき、両手があくのはどれ？","リュックに入れてせおう","手さげぶくろに入れて持つ","わきにかかえて持つ","ころびそうになったとき、手を使えるかな？","リュックに入れてせおう。水は重いから、むりをせず、大人といっしょに運んでね。"],"en":["You go to collect water with a grown-up. How can you carry the bottles with both hands free?","Wear a backpack","Carry a shopping bag","Hold them under my arms","Could you use your hands if you tripped?","A backpack keeps both hands free. Water is heavy, so carry only what you can manage with a grown-up."],"correct":0,"src":"https://www.waterworks.metro.tokyo.lg.jp/kurashi/shinsai/kyoten","publisher":["東京都水道局","Tokyo Waterworks"]}]];
+const kana={"台所":"だいどころ","大":"おお","地震":"じしん","火":"ひ","遠":"とお","机":"つくえ","行":"い","下":"した","頭":"あたま","守":"まも","外":"そと","走":"はし","出":"で","湯":"ゆ","安全":"あんぜん","立":"た","乗":"の","知":"し","音":"おと","後":"うし","席":"せき","歩":"ある","前":"まえ","近":"ちか","手":"て","急":"きゅう","止":"と","何":"なに","本棚":"ほんだな","重":"おも","本":"ほん","置":"お","真":"ま","中":"なか","上":"うえ","場所":"ばしょ","階":"かい","長":"なが","開":"あ","人":"ひと","落":"お","所":"ところ","出口":"でぐち","係":"かかり","話":"はなし","聞":"き","友":"とも","集":"あつ","道":"みち","広場":"ひろば","駅":"えき","火事":"かじ","公園":"こうえん","番":"ばん","電話":"でんわ","店":"みせ","住所":"じゅうしょ","今":"いま","教":"おし","名前":"なまえ","目":"め","言":"い","自分":"じぶん","家":"いえ","消防車":"しょうぼうしゃ","来":"く","建物":"たてもの","伝":"つた","階段":"かいだん","通":"とお","体":"からだ","低":"ひく","少":"すく","着":"つ","見":"み","地図":"ちず","写真":"しゃしん","両方":"りょうほう","使":"つか","別":"べつ","待":"ま","運":"はこ","消防":"しょうぼう","服":"ふく","水":"みず","次":"つぎ","地面":"じめん","顔":"かお","右":"みぎ","左":"ひだり","海":"うみ","弱":"よわ","動":"うご","警報":"けいほう","高":"たか","引":"ひ","間":"ま","合":"あ","強":"つよ","川":"かわ","遊":"あそ","津波":"つなみ","橋":"はし","合図":"あいず","旗":"はた","赤":"あか","白":"しろ","黄色":"きいろ","丸":"まる","四":"よっ","四角":"しかく","静":"しず","波":"なみ","一度":"いちど","注意報":"ちゅういほう","終":"お","何度":"なんど","回目":"かいめ","何回目":"なんかいめ","決":"き","小":"ちい","１人":"ひとり","１日":"いちにち","目安":"めやす","飲":"の","分":"ぶん","作":"つく","米":"こめ","一部":"いちぶ","料理":"りょうり","用意":"ようい","今日":"きょう","２本":"にほん","１本":"いっぽん","３本":"さんぼん","買":"か","足":"た","全部":"ぜんぶ","同":"おな","数":"かず","水道":"すいどう","空気":"くうき","入":"い","方":"かた","半分":"はんぶん","口":"くち","一晩":"ひとばん","残":"のこ","約":"やく","何本":"なんぼん","両手":"りょうて","持":"も","大人":"おとな","逃":"に","壁":"かべ","窓":"まど","海辺":"うみべ","放送":"ほうそう","３０分":"さんじゅっぷん","１階":"いっかい","２階":"にかい","備蓄":"びちく","問題":"もんだい","正解":"せいかい","奥":"おく","台":"だい","画面":"がめん","４人":"よにん","１組":"ひとくみ","完成":"かんせい","番号":"ばんごう","１問":"いちもん","会場":"かいじょう","入口":"いりぐち","引換券":"ひきかえけん","絵":"え","休":"やす","選":"えら","考":"かんが","一緒":"いっしょ","受":"う","組":"く","何人":"なんにん","楽":"たの","再挑戦":"さいちょうせん","挑戦":"ちょうせん","復習":"ふくしゅう","読":"よ","合流":"ごうりゅう","場":"ば","取":"と","本数":"ほんすう","１回目":"いっかいめ","２回目":"にかいめ"};
+const words=new RegExp(Object.keys(kana).sort((a,b)=>b.length-a.length).join('|'),'g');
 let en=/^en/i.test(navigator.language||'ja');
 try{const saved=localStorage.getItem('pc-language');if(saved)en=saved==='en'}catch{}
-const t=(ja,eng)=>en?eng:ja, group=n=>t(n+'組','Team '+n), qdata=n=>questions[n][t('ja','en')];
-function routing(){
- const params=new URLSearchParams(location.search), value=params.get('g');
- return /^[1-4]$/.test(value)?Number(value):0;
-}
-let g=routing(),state='question',wrong=-1;
+const t=(ja,eng)=>en?eng:ja;
+const read=s=>en?s:s.replace(words,w=>`<ruby>${w}<rt>${kana[w]}</rt></ruby>`);
+const say=(ja,eng)=>read(t(ja,eng));
+const station=n=>t(n+'番','Station '+n);
+const subject=n=>t(['','地震','火事','津波','水の備蓄'][n],['','Earthquake','Fire','Tsunami','Water supply'][n]);
+const entry=()=>bank[g][run.id], question=()=>entry()[t('ja','en')];
 const mapIcon=$('#mapButton svg').outerHTML;
-function setView(){
- const step=history.state;
- g=routing();state=step?.g===g && step?.win?'success':'question';wrong=-1;render()
+const sessions=new Map(),decks=new Map();
+let g=0,run=null;
+function selectStation(){
+ const value=new URLSearchParams(location.search).get('g');
+ return /^[1-4]$/.test(value)?Number(value):0
 }
-function saveScreen(){
- try{history.replaceState({g,win:state==='success'},'',location.href)}catch{}
+function shuffle(items){
+ for(let j=items.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[items[j],items[k]]=[items[k],items[j]]}
+ return items
+}
+function pick(station,previous){
+ const key='pc-deck-kids1-'+station,ids=bank[station].map((_,i)=>i);
+ let bag=decks.get(station);
+ if(!bag){try{bag=JSON.parse(localStorage.getItem(key))}catch{}}
+ if(!Array.isArray(bag)||!bag.length||!bag.every(id=>ids.includes(id))||new Set(bag).size!==bag.length)bag=shuffle(ids);
+ if(bag[0]===previous&&bag.length>1)[bag[0],bag[1]]=[bag[1],bag[0]];
+ const id=bag.shift();
+ decks.set(station,bag);
+ try{localStorage.setItem(key,JSON.stringify(bag))}catch{}
+ return id
+}
+function start(previous){
+ return {v:2,g,id:pick(g,previous?.id),order:shuffle([0,1,2]),missed:[],pass:!!previous?.pass,solved:false}
+}
+function valid(r){
+ return r?.v===2 && r.g===g && Number.isInteger(r.id) && !!bank[g]?.[r.id] &&
+  Array.isArray(r.order)&&r.order.length===3&&[0,1,2].every(i=>r.order.includes(i))&&Array.isArray(r.missed)
+}
+function save(){
+ if(!g)return;
+ sessions.set(g,run);
+ try{history.replaceState(run,'',location.href)}catch{}
+}
+function setView(){
+ g=selectStation();
+ run=g?(sessions.get(g)||(valid(history.state)?history.state:start())):null;
+ save();render()
 }
 function navigate(n){
  const url=new URL(location.href);url.search='';url.hash='';
  if(n)url.searchParams.set('g',n);
  if(url.href===location.href)return;
- try{history.pushState({},'',url);setView()}catch{location.assign(url.href)}
+ try{history.pushState({},'',url)}catch{location.assign(url.href);return}
+ setView()
 }
 function cover(){
  return `<div class="start">
   <div class="hero">${mascot}<h1 class="title">${t('防災<span>クイ<b>ズ</b></span>','Safety <span>Quiz</span>')}</h1></div>
-  <p class="prompt">${t('自分のグループをえらんでね','Choose your team')}</p>
-  <div class="grid">${[1,2,3,4].map(n=>`<a class="team t${n}" href="?g=${n}" data-g="${n}" aria-label="${group(n)}　${qdata(n)[0]}">
-    <div><div class="name">${en?'Team':''}<span class="num">${n}</span>${en?'':'組'}</div><div class="topic">${qdata(n)[0]}</div></div>
+  <p class="prompt"><span>${say('４人で１組。自分の番号をえらぼう！','One station each for your team of four')}</span></p>
+  <div class="grid">${[1,2,3,4].map(n=>`<a class="team t${n}" href="?g=${n}" data-g="${n}" aria-label="${station(n)} ${subject(n)}">
+    <div><div class="name">${en?'Station':''}<span class="num">${n}</span>${en?'':'番'}</div><div class="topic">${read(subject(n))}</div></div>
     <div class="pic">${art[n]}</div></a>`).join('')}</div>
   <button class="how" type="button" data-action="help">${book}${t('あそびかた','How to play')}</button>
  </div>`
 }
+function picture(id){
+ if(!id)return '';
+ let body='';
+ if(['stripe','check','circle'].includes(id)){
+  body='<rect x="6" y="8" width="48" height="32" fill="white"/>';
+  if(id==='check')body+='<path d="M6 8h24v16H6ZM30 24h24v16H30Z" fill="#e52938"/>';
+  if(id==='stripe')body+='<path d="M6 8h48v16H6Z" fill="#e52938"/><path d="M6 24h48v16H6Z" fill="#ffdc36"/>';
+  if(id==='circle')body+='<circle cx="30" cy="24" r="10" fill="#e52938"/>';
+  body+='<rect x="6" y="8" width="48" height="32" fill="none" stroke="#193451" stroke-width="2" rx="1"/>'
+ }else if(['low','middle','high'].includes(id)){
+  const y={low:32,middle:19,high:6}[id];
+  body=`<g stroke="#193451" stroke-width="2"><rect x="8" y="3" width="44" height="42" rx="2" fill="#fdc895"/><path d="M12 7H48V16H12ZM12 20H48V29H12ZM12 33H48V42H12Z" stroke="none" fill="#fff8e3"/><path d="M8 18H52M8 31H52"/><g transform="translate(17 ${y})" stroke-width="1.45"><rect width="8" height="10" fill="#ff715d"/><rect x="9" width="8" height="10" fill="#69cafa"/><rect x="18" width="8" height="10" fill="#63d49d"/></g></g>`
+ }else{
+  const count=Number(id.slice(-1))||1;
+  for(let j=0;j<count;j++)body+=`<g transform="translate(${30+(j-(count-1)/2)*19} 0)" stroke="#193451" stroke-width="1.6" stroke-linejoin="round">
+  <path fill="white" d="M-4 9v5l-4 6v22H8V20l-4-6V9Z"/>
+  <path fill="#56c4fa" stroke="none" d="M-7 41v-${id==='half'?12:20}h14V41Z"/>
+  ${id!=='half'?'<path fill="#56c4fa" stroke="none" d="M-7 21l4-6v-5h6v5l4 6Z"/>':''}
+  ${id!=='open'?'<rect x="-5" y="5" width="10" height="5" rx="1" fill="#268edd"/>':'<rect x="9" y="2" width="10" height="5" rx="1" fill="#268edd"/>'}
+  <path d="M-4 ${id==='half'?33:23}v5" stroke="white" stroke-width="2"/></g>`
+ }
+ return `<svg class="choice-art" viewBox="0 0 60 48" aria-hidden="true">${body}</svg>`
+}
 function quiz(){
- const q=qdata(g);
+ const q=question();
  return `<div class="pad"><div class="qpic">${art[g]}</div>
- <h1 class="question">${q[1]}</h1><p class="lead">${t('みんなで話し合って、ひとつ選ぼう！','Talk it over and choose one answer.')}</p>
- <div class="answers">${[0,1].map(i=>`<button type="button" data-a="${i}" class="choice" ${wrong===i?'disabled':''}><span class="num">${wrong===i?'×':'AB'[i]}</span>${q[i+2]}</button>`).join('')}</div>
- <div aria-live="polite" id="feedback">${wrong>=0?hint():''}</div>
+ <h1 class="question" tabindex="-1">${read(q[0])}</h1>
+ <div class="answers">${run.order.map((v,i)=>{
+ const off=run.missed.includes(v);
+ return `<button type="button" data-a="${v}" class="choice" ${off?'disabled':''}><span class="num">${off?'×':'ABC'[i]}</span><span>${read(q[v+1])}</span>${picture(entry().pictures?.[v])}</button>`}).join('')}</div>
+ <div aria-live="polite" id="feedback">${run.missed.length?hint():''}</div>
+ ${run.pass?`<button type="button" class="pass-return" data-action="pass">${jigsaw}<span>${say('引換券にもどる','View my puzzle pass')}</span></button>`:''}
  </div>`
 }
-function hint(){return `<div class="hint" role="status"><b>${t('おしい！ もう一度考えよう','Almost! Try again.')}</b>${qdata(g)[4]}</div>`}
+function hint(){return `<div class="hint" role="status"><b>${t('おしい！ ヒントだよ','Almost! Here’s a hint.')}</b>${read(question()[4])}</div>`}
+function ticket(){
+ return `<div class="claim"><div class="proof">${jigsaw}<span>${say(g+'番のピース引換券','Station '+g+' · Puzzle pass')}</span></div>
+ <p>${say('奥のパズル台でこの画面を見せて、ピースを１つもらおう。４人で絵を完成させてね！','Show this to staff at the back table for your piece. Join your three teammates and finish the puzzle!')}</p>
+ <button class="mini" type="button" data-action="map">${mapIcon}<span>${say('パズル台の場所','Find the puzzle table')}</span></button></div>`
+}
 function certificate(){
- const q=questions[g];
+ const q=entry();
  return `<div class="pad">
- <div class="winhead">${mascot}<h1 class="win">${t('正解！','Correct!')}</h1></div>
- <p class="explain">${qdata(g)[5]}</p>
- <div class="claim"><div class="proof">${jigsaw}${t(g+'組のピース引換券','Team '+g+' · Puzzle pass')}</div>
- <p>${t('奥のパズル台で、代表の人がこの画面をスタッフに見せてね。グループで1ピースもらえるよ！','Show this screen to staff at the back table. Collect one puzzle piece for your team.')}</p>
- <button class="mini" type="button" data-action="map">${mapIcon}${t('パズル台の場所','Find the puzzle table')}</button></div>
- <div class="links"><button type="button" data-action="again">${t('もう一度とく','Play again')}</button>
+ <div class="winhead">${mascot}<h1 class="win" tabindex="-1">${say('正解！','Correct!')}</h1></div>
+ <p class="explain">${read(question()[5])}</p>
+ ${ticket()}
+ <div class="links"><button type="button" data-action="again">${say('ほかの問題もとく','Try another question')}</button>
  <a class="ref" href="${q.src}" target="_blank" rel="noopener noreferrer">${t('出典　','Source · ')}${q.publisher[+en]}</a></div>
  </div>`
 }
 function render(){
  document.documentElement.lang=t('ja','en');
- document.title=(g?group(g)+' · '+qdata(g)[0]+' | ':'')+t('防災ピースコネクト','Safety Puzzle Quiz');
+ document.title=(g?station(g)+' · '+subject(g)+' | ':'')+t('防災ピースコネクト','Safety Puzzle Quiz');
  $('#home span').textContent=t('防災ピースコネクト','Safety Puzzle');
- $('#home').setAttribute('aria-label',t('グループ選択に戻る','Choose your team'));
+ $('#home').setAttribute('aria-label',t('番号をえらぶ','Choose your station'));
  $('#mapButton span').textContent=t('会場マップ','Map');
  $('#mapButton').setAttribute('aria-label',t('会場マップ','Venue map'));
  $('#language span').textContent=t('English','日本語');
  $('#language').setAttribute('lang',t('en','ja'));
- $('#view').innerHTML=g?`<article class="card t${g} ${state}"><div class="band"><span class="badge">${group(g)}</span>${qdata(g)[0]}</div>${state==='success'?certificate():quiz()}</article>`:cover();
+ $('#view').innerHTML=g?`<article class="card t${g} ${run.solved?'success':'playing'}"><div class="band"><span class="badge">${station(g)}</span><span>${read(subject(g))}</span></div>${run.solved?certificate():quiz()}</article>`:cover();
  $('#confetti').replaceChildren();
  window.scrollTo(0,0);
 }
 function showInfo(help){
- const steps=t(['自分の組のQRを読み込んで、みんなで1問とこう。','奥のパズル台で正解画面を見せて、1組に1ピースもらおう。','4組のピースを合わせて、絵を完成させよう！'],['Scan your team’s QR code and solve one question together.','Show the correct answer screen to staff at the puzzle table. Pick up one piece per team.','Join all four pieces to finish the picture!']);
+ const steps=t(['４人で１組。１〜４番に１人ずつわかれよう。','自分の番号のQRを読んで、１問とこう。まちがえても、またえらべるよ。','奥のパズル台で引換券を見せて、１人１つピースをもらおう。','４人でピースを合わせて絵を完成させよう！'],['Form a team of four. Each person goes to a different station.','Scan your own QR code and answer one question. You can try again.','Show your pass at the back table. Collect one piece per person.','Meet up and join your four pieces to finish the picture!']);
  const info=$('#info');
- info.innerHTML=`<div class="dialogtop"><h2 id="infoTitle">${help?t('あそびかた','How to play'):t('会場マップ','Venue map')}</h2><button class="close" type="button" aria-label="${t('閉じる','Close')}"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
-  ${help?`<ol>${steps.map((s,i)=>`<li><span class="num">${i+1}</span>${s}</li>`).join('')}</ol>`:''}
-  <div class="floor"><div class="goal">${jigsaw}${t('パズル台','Puzzle table')}</div>
-  ${[3,1,4,2].map(n=>`<div class="marker t${n} ${n===g?'here':''}">${art[n]}${group(n)}</div>`).join('')}
-  <div class="entry">${t('入口','Entrance')}</div></div>
-  <p class="mapnote">${g && state==='success'?t('会場の奥にあるパズル台に行こう！','Head to the table at the back!'):t('入口から見た会場の配置だよ。','The room as seen from the entrance.')}</p>`;
+ info.innerHTML=`<div class="dialogtop"><h2 id="infoTitle">${help?t('あそびかた','How to play'):say('会場マップ','Venue map')}</h2><button class="close" type="button" aria-label="${t('閉じる','Close')}"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  ${help?`<ol>${steps.map((s,i)=>`<li><span class="num">${i+1}</span><span>${read(s)}</span></li>`).join('')}</ol>`:''}
+  <div class="floor"><div class="goal">${jigsaw}<span>${say('パズル台','Puzzle table')}</span></div>
+  ${[3,1,4,2].map(n=>`<div class="marker t${n} ${n===g?'here':''}">${art[n]}${station(n)}</div>`).join('')}
+  <div class="entry">${say('入口','Entrance')}</div></div>
+  <p class="mapnote">${g && run.pass?say('会場の奥のパズル台で合流しよう！','Meet your team at the back table!'):say('入口から見た会場だよ。','The room as seen from the entrance.')}</p>`;
  info.querySelector('button').onclick=()=>info.close();
  info.showModal()
 }
+
 function celebrate(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const target=$('#confetti');const colors=['#ffbf00','#ff715b','#2ca9ff','#23c897','#ff8bad'];
@@ -398,12 +526,13 @@ $('#view').onclick=e=>{
  const {g:next,a,action}=btn.dataset;
  if(next){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate(Number(next));return}
  if(action==='map'||action==='help')return showInfo(action==='help');
- if(action==='again'){state='question';wrong=-1;saveScreen();render();return}
- if(a===undefined||!g||state!=='question')return;
- if(+a===questions[g].correct){
-  state='success';saveScreen();render();celebrate();const h=$('h1');h.tabIndex=-1;h.focus({preventScroll:true})
+ if(action==='again'&&run?.pass){const lastWin=run;run=start(lastWin);run.lastWin=lastWin;save();render();$('h1').focus({preventScroll:true});return}
+ if(action==='pass'&&run?.pass){run=run.lastWin||run;run.solved=true;save();render();return}
+ if(a===undefined||!g||run.solved||run.missed.includes(+a))return;
+ if(+a===entry().correct){
+  run.solved=true;run.pass=true;delete run.lastWin;save();render();celebrate();$('h1').focus({preventScroll:true})
  }else{
-  wrong=+a;btn.disabled=true;btn.querySelector('.num').textContent='×';$('#feedback').innerHTML=hint();
+  run.missed.push(+a);save();btn.disabled=true;btn.querySelector('.num').textContent='×';$('#feedback').innerHTML=hint();
   $('#feedback').scrollIntoView({block:'nearest',behavior:'auto'})
  }
 };
