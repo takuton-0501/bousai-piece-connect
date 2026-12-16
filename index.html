@@ -211,6 +211,152 @@ h1:focus{outline:none}
  .claim .proof svg{width:25px}
 }
 
+
+.band{gap:12px;padding-inline:20px}
+.step{display:inline-flex;align-items:center;margin-left:auto;position:relative;line-height:1;gap:12px}
+.step:before{content:"";position:absolute;background:var(--ink);height:2.5px;width:98%}
+.step i{display:grid;place-items:center;background:var(--wash);position:relative;border-radius:50%;font-size:16px;line-height:1;font-style:normal;width:30px;height:30px;border:2px solid var(--ink)}
+.step i.current{background:#fff;box-shadow:0 2px var(--ink)}
+.step i.checked{background:var(--ink);color:white}
+.step svg{width:18px}
+.go{margin:24px auto 8px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.05rem;font-weight:800;background:var(--c);padding:12px 15px;border-radius:17px;border:2.5px solid var(--ink);box-shadow:0 4px var(--ink);line-height:1.78;width:100%}
+.go svg{width:22px;flex:none}
+.rightscreen .links{margin-top:15px}
+.rightscreen .explain{background:var(--wash);padding:15px 18px;border-radius:16px}
+.hunt-title{font-size:1.43rem;letter-spacing:.05em}
+.hunt-prompt{margin:4px 0 14px;line-height:1.55;font-size:1rem;word-break:auto-phrase;text-wrap:balance}
+.card .pad.hunt{padding:15px 16px 10px}
+.hunt-title:lang(en){letter-spacing:0}
+.pair{display:grid;gap:11px;max-width:min(100%,max(345px,52svh));margin:auto}
+.board{width:100%;border-radius:16px;border:2.5px solid var(--ink);overflow:hidden;position:relative;user-select:none;cursor:crosshair}
+button.board:not(:disabled):hover,button.board:not(:disabled):active,button.stub:not(:disabled):hover,button.stub:not(:disabled):active,button.handle:not(:disabled):hover,button.handle:not(:disabled):active{transform:none}
+.board svg{pointer-events:none}
+.ring,.cross{pointer-events:none;position:absolute;border-radius:50%;display:grid;place-items:center}
+.ring{border:4px solid #05a568;box-shadow:inset 0 0 0 2px white,0 0 0 2px white;animation:found .32s both}
+.cross{font:900 25px/1 system-ui;color:#c03a34;width:34px;height:34px;border:2px solid;background:white;transform:translate(-50%,-50%)}
+@keyframes found{0%{transform:scale(1.35)}72%{transform:scale(.92)}}
+.hunt-note{font-size:.94rem;line-height:1.8;min-height:1.8em;margin-top:12px}
+.hint-text{display:inline-block;border-radius:10px;background:var(--wash);padding:4px 10px}
+.hunt-note strong{color:#007656}
+.alt{font-size:.9rem}
+.alt summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px;line-height:44px;list-style:none;color:#3f5c74}
+.alt summary::-webkit-details-marker{display:none}
+.alt div{display:flex;justify-content:center;gap:12px 8px;flex-wrap:wrap;padding:10px 0 15px}
+.alt .mini{margin:0;padding:6px 12px}
+.hunt .pass-return,.rightscreen .pass-return{margin-top:4px}
+.demo-label{background:#762461;color:#fff;font-size:.88rem;padding:6px 8px;line-height:1.55;font-weight:800;letter-spacing:.015em;text-align:center}
+.start .demo-label{margin-bottom:12px;border-radius:20px}
+.award .winhead{margin:0 0 7px}
+.award .dog{width:clamp(72px,11svh,96px)}
+.award h1.win{font-size:clamp(1.66rem,6.6vw,2.2rem);line-height:1.65;white-space:nowrap}
+.award .reveal{font-size:1rem;line-height:1.55;margin:0 auto 16px;text-wrap:balance}
+.voucher{display:flex;position:relative;--tab:clamp(64px,23%,88px);margin:0 auto;isolation:isolate;width:100%;max-width:400px}
+.voucher>*{flex:none}
+.passbody,.stub,.offcut{border:2.5px solid var(--ink);box-shadow:0 4px var(--ink);background:var(--c);overflow:hidden}
+.passbody{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#ffffffac 1.4px,transparent 1.5px) left top/13px 13px,var(--wash);width:calc(100% - var(--tab));padding:15px 2px 11px;border-radius:18px 13px 13px 18px;border-right:none;text-align:center}
+.passname{display:flex;align-items:center;justify-content:center;gap:6px;font-size:1.17rem;font-weight:900}
+.passname svg{width:28px;flex:none}
+.passno{display:flex;align-items:baseline;justify-content:center;line-height:1;gap:5px;margin:2px 0 4px}
+.passno b{font-size:4.45rem;font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;letter-spacing:-.03em;font-weight:1000}
+.passno small{font-size:1.25rem;font-weight:900}
+.passinfo{background:#fff;border:2px solid var(--ink);border-radius:50px;font-weight:900;font-size:1rem;line-height:1.55;padding:1px 14px}
+.issued{font:700 .79rem/1.3 ui-rounded,system-ui,sans-serif;color:#3d5569;margin-top:10px;font-variant-numeric:tabular-nums}
+.stub,.offcut{border-radius:13px 18px 18px 13px;border-left:2.5px dashed var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;width:var(--tab);background-image:repeating-linear-gradient(135deg,#fff2 0 6px,transparent 6px 12px);gap:9px;padding:10px 3px}
+.stub:focus-visible,.handle:focus-visible{outline-offset:-4px}
+.stub span{height:39px;width:39px;background:white;border:2px solid;border-radius:50%;display:grid;place-items:center}
+.stub svg{width:23px}
+.stub b,.offcut b{writing-mode:vertical-rl;text-orientation:upright;font-size:1rem;letter-spacing:.11em;line-height:1.3}
+.stub b:lang(en),.offcut b:lang(en){writing-mode:horizontal-tb;text-orientation:mixed;letter-spacing:.01em;font-size:.94rem}
+.used .passbody{width:100%;border-radius:17px;border-right:2.5px dashed var(--ink);background:#eff5f5}
+.used .passno b{font-size:3.25rem}
+.stamp{display:flex;align-items:center;gap:6px;color:#08704f;border:3px solid;border-radius:10px;padding:3px 15px;transform:rotate(-4deg);font-weight:1000;letter-spacing:.08em;font-size:1.35rem;background:#fff}
+.stamp svg{width:23px}
+.award .directions{margin:19px auto 14px;line-height:1.95;text-wrap:balance;word-break:auto-phrase;font-size:1rem}
+.award .directions:lang(en){line-height:1.53}
+.award .mini{padding:8px 17px;font-size:.95rem;line-height:1.7}
+.award .mini svg{width:22px}
+.award .links button{min-height:44px}
+dialog.staff{padding:19px 22px 20px;background:#fff;text-align:center;overflow-x:hidden;overscroll-behavior:contain}
+.staff .dialogtop{margin:0 auto 10px}
+.cancel{font-weight:800;min-height:42px;line-height:1.3;border:2px solid;border-radius:24px;padding:6px 15px;font-size:.94rem}
+.staff .demo-label{margin:0 -22px 10px}
+.cutnote{line-height:1.68;font-weight:700;word-break:auto-phrase;text-wrap:balance}
+.cutbox{padding:34px 0 30px}
+.cutting{--progress:0%;--tab:26%;--track:calc(100% - 6px);user-select:none;-webkit-touch-callout:none}
+.cutting .passbody{min-height:195px;padding-right:14px;border-right:2px dashed var(--ink)}
+.offcut{position:relative;border-left:0;transform-origin:bottom left;transform:rotate(var(--angle,0deg));padding-left:16px}
+.rail{width:60px;position:absolute;top:3px;left:calc(100% - var(--tab) - 30px);height:var(--track);touch-action:none;z-index:1}
+.seam{width:7px;left:calc(50% - 4.5px);height:var(--progress);position:absolute;background:white}
+.handle{width:58px;height:58px;position:absolute;top:calc(var(--progress) - 29px);left:1px;background:var(--ink);color:white;box-shadow:0 3px 0 #072135,0 0 0 3px white;display:grid;place-items:center;border-radius:50%;touch-action:none;cursor:grab;transition:top .17s}
+.handle svg{width:32px;pointer-events:none}
+.dragging .handle{transition:none;cursor:grabbing}
+.dragging .handle:active:not(:disabled){box-shadow:0 0 0 3px white}
+.rail .end{display:grid;position:absolute;bottom:-10px;left:13px;width:34px;height:47px;border-radius:16px;background:white;border:2px solid;place-items:center;pointer-events:none}
+.end svg{width:23px;animation:point 1.5s ease-in-out infinite}
+@keyframes point{50%{transform:translateY(4px)}}
+.torn .offcut{animation:tear .47s ease-in both}
+.torn .rail{visibility:hidden}
+@keyframes tear{0%{transform:translateX(5px)}100%{opacity:0;transform:translate(85%,65%) rotate(24deg)}}
+.status{font-size:.9rem;line-height:1.5;color:#374e62;text-wrap:balance}
+.keycut{margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:560px){
+ .band{padding:10px 14px;gap:10px}
+ .badge{padding:3px 11px}
+ .step{gap:8px}.step i{width:27px;height:27px;font-size:14px}
+ .band:lang(en){font-size:1rem;gap:6px;padding-inline:10px}
+ .band:lang(en) .badge{font-size:.87rem}
+ .card .pad.hunt{padding:13px 11px 7px}
+ .hunt-title{font-size:1.25rem}
+ .hunt-prompt{margin:3px 0 10px;font-size:.97rem}
+ .hunt-note{font-size:.88rem;margin-top:9px}
+ .hunt .board{border-radius:12px}
+ .go{font-size:1rem;padding-inline:9px}
+ .award .reveal{font-size:.92rem;margin-bottom:13px}
+ .passname{font-size:1.05rem;gap:4px}
+ .passname svg{width:24px}
+ .award .directions{font-size:.95rem}
+ .award .links{margin-top:10px}
+}
+@media(max-width:365px){
+ .band{gap:8px;padding-inline:10px;font-size:1rem}
+ .band:lang(en){font-size:.91rem}
+ .band:lang(en) .badge{font-size:.82rem;padding-inline:7px}
+ .step i{width:24px;height:24px}
+ .passname{font-size:.92rem}
+ .passname svg{width:21px}
+ .award .winhead h1{font-size:1.44rem}
+ .award .reveal{font-size:.82rem}
+ .award .dog{width:62px}
+ .staff .cutting .passbody{padding-right:8px}
+ dialog.staff{padding:16px}
+ .cutnote{font-size:.94rem}
+}
+@media(max-height:710px){
+ .award .dog{width:62px}
+ .passbody{padding-block:10px}
+ .passno b{font-size:3.68rem}
+ .award .directions{margin:15px 0 10px}
+ .card .award{padding-block:10px 7px}
+ .award .links{margin-top:6px}
+ .award .reveal{margin-bottom:9px}
+ .pair{gap:8px;max-width:min(100%,max(275px,48svh))}
+ .card .pad.hunt{padding-block:9px 2px}
+ .hunt-title{font-size:1.15rem}
+ .hunt-prompt{margin:2px 0 8px}
+}
+@media(max-height:490px){
+ dialog.staff{padding-block:9px}
+ .staff .dialogtop{margin-bottom:4px}
+ .staff .dialogtop h2{font-size:1.05rem}
+ .cutnote,.status{font-size:.82rem}
+ .cutting .passbody{min-height:136px;padding:6px 8px 5px 2px}
+ .cutting .passno b{font-size:2.4rem}
+ .cutting .issued{margin-top:6px}
+ .cutbox{padding-block:27px}
+ .staff .cancel{min-height:34px}
+}
+
 </style>
 <body>
 <div aria-hidden="true" class="bg">
@@ -370,7 +516,7 @@ const mascot=`<div class="dog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="
 const jigsaw='<svg viewBox="0 0 42 42" aria-hidden="true"><path d="M5 8h10a6 6 0 1 1 11 0h8v9a6 6 0 1 1 0 10v10H23a6 6 0 1 0-10 0H4V27a6 6 0 1 0 0-10Z" fill="#ffce41" stroke="#193451" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 const book='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="#ffdd5a"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.4q-1.7 1-1.7 2.1m0 3.5h0"/></svg>';
 const bank=[null,[{"ja":["台所で大きな地震！ 火にかけたおなべは遠くに、じょうぶな机はすぐそばにあるよ。まずどうする？","火をけしに行く","机の下で頭を守る","外に走って出る","ゆれていると、おなべのお湯がこぼれるかも。","まずは机の下で頭を守ろう。火をけすのは、ゆれがおさまってから、安全にできるときだよ。"],"en":["A big quake hits. The stove is across the kitchen and a sturdy table is right next to you. What comes first?","Go turn off the stove","Get under the table and cover my head","Run outside","Hot water might spill from the pot.","Protect your head under the sturdy table. Turn off the stove only after the shaking stops and it is safe to do so."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["バスに立って乗っていたら、地震を知らせる音が！ まずどうする？","後ろの席まで歩く","ドアの前に行く","近くの手すりをにぎる","バスが急に止まったら、何につかまれるかな？","バスは急に止まることがあるよ。近くの手すりや、つりかわにしっかりつかまろう。"],"en":["You are standing on a bus when an earthquake alert sounds. What should you do first?","Walk to a seat in the back","Go to the door","Hold the nearest rail","The bus could stop suddenly. What can you hold on to?","Hold on tight to a nearby rail or strap so you do not fall if the bus stops suddenly."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["本棚を壁にとめたよ。たおれにくくするには、重い本をどこに置く？","下のだん","真ん中のだん","上のだん","おもちゃをつみかさねるとき、重いものをどこに置くとくずれにくいかな？","重い本は下に置くと、たおれにくくなるよ。ドアをふさがない場所に本棚を置こう。"],"en":["Your bookshelf is fixed to the wall. Where should heavy books go to make it more stable?","On the bottom shelf","On the middle shelf","On the top shelf","When you stack toys, where do you put the heavy ones?","Putting heavy books low helps keep the shelf stable. Keep shelves away from exits, too."],"correct":0,"src":"https://www.tfd.metro.tokyo.lg.jp/content/000010483.pdf","publisher":["東京消防庁","Tokyo Fire Department"],"pictures":["low","middle","high"]},{"ja":["エレベーターで上の階に行くとちゅうに、地震のお知らせ！ どこでおりる？","行きたい階","１階にもどってから","いちばん近くで止まれる階","長く乗っていると、とじこめられるかも。","いちばん近くの階で止めて、ドアが開いたらすぐにおりよう。"],"en":["You are going up in an elevator when an earthquake alert sounds. Where should you get out?","At my original stop","Back on the ground floor","At the nearest possible stop","What if the elevator gets stuck?","Stop at the nearest floor and get out as soon as the doors open."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["人がいっぱいのホールで地震！ 上からものが落ちてこない所にいるよ。どうする？","出口にむかって走る","頭を守り、係の人の話を聞く","友だちをさがしに行く","みんながいっせいに出口に行くと、どうなるかな？","出口に人が集まると、おされてころぶかも。頭を守って、係の人の話を聞こう。"],"en":["A quake hits a busy hall. You are safe from falling objects. What do you do?","Run to the exit","Cover my head and listen to staff","Go look for my friends","What happens if everyone rushes to the exit?","A crowd at the exit could knock you over. Protect your head where you are and follow staff instructions."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["道を歩いていたら地震！ 頭を守るなら、どこがいちばん安全？","ものが落ちてこない広場","ブロックの壁のそば","大きな窓のすぐ下","上から落ちたり、たおれたりするものはあるかな？","ブロックの壁がたおれたり、ガラスが落ちたりするよ。壁や窓からはなれ、頭を守ろう。"],"en":["An earthquake hits while you are outside. Which nearby spot is safest to protect your head?","An open space clear of falling objects","Beside a block wall","Under a big window","What could fall on you?","Block walls can collapse and glass can fall. Stay clear of walls and windows and protect your head."],"correct":0,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]}],[{"ja":["駅の前で火事！ 安全な公園から119番に電話したよ。お店の住所がわからないときは？","今いる公園だけを教える","駅の名前とお店の近くの目じるしを言う","自分の家の住所を言う","消防車にきてほしいのは、どこかな？","火事のお店の場所がわかるように、駅の名前や、そばにある建物を伝えよう。"],"en":["A shop by a station is on fire. You call 119 from a safe park. You do not know the shop’s address. What helps most?","Just the name of the park","The station name and a landmark by the shop","My home address","Where do you need the fire truck to go?","Give the station name and a landmark near the fire so firefighters can find the shop."],"correct":1,"src":"https://www.city.saitama.lg.jp/001/011/014/003/p094130.html","publisher":["さいたま市","Saitama City"]},{"ja":["お店で火事！ 近い階段はけむりでいっぱい。遠い階段とそこまでの道は、けむりがないよ。どうする？","近い階段を走っておりる","エレベーターに乗る","けむりのない階段へ","近い道と、けむりのない道。どちらが安全かな？","けむりでいっぱいの場所にははいらないでね。けむりのない道を通って、階段で逃げよう。"],"en":["A shop is on fire. The nearest stairs are full of smoke. Another staircase and the way to it are clear. Which way do you go?","Run down the nearest stairs","Take the elevator","Use the stairs away from the smoke","Is the shortest way always the safest?","Stay out of smoke-filled areas. Take the clear route to the smoke-free stairs."],"correct":2,"src":"https://www.tfd.metro.tokyo.lg.jp/content/000064625.pdf#page=19","publisher":["東京消防庁","Tokyo Fire Department"]},{"ja":["火事で逃げているとき、けむりが近づいてきた！ どんなかっこうで逃げる？","体を低くする","せのびする","まっすぐ立つ","けむりは上にのぼるよ。","ゆかの近くはけむりが少ないよ。体を低くして、けむりのないほうへ逃げよう。"],"en":["Smoke is coming your way as you escape a fire. How should you move?","Stay low","Go up on tiptoe","Stand up straight","Smoke rises.","There is usually less smoke near the floor. Stay low and move away from the smoke."],"correct":0,"src":"https://www.tfd.metro.tokyo.lg.jp/content/000064625.pdf#page=19","publisher":["東京消防庁","Tokyo Fire Department"]},{"ja":["ホテルに着いたら、逃げるための出口が２つあったよ。ねる前にしておくといいのは？","近いほうだけ見に行く","地図の写真だけとる","両方の出口まで歩いてみる","近い出口が使えなくなったらどうしよう？","おうちの人と、２つの出口まで歩いてみよう。ひとつの道が通れなくても、別の道がわかるよ。"],"en":["Your hotel has two emergency exits. What is the best way to get ready before bed?","Find only the closer exit","Just take a photo of the map","Walk to both exits","What if the closer exit is blocked?","Walk both routes with a grown-up. Then you will know another way out if one path is blocked."],"correct":2,"src":"https://www.pref.hiroshima.lg.jp/uploaded/attachment/268850.pdf#page=3","publisher":["広島県","Hiroshima Prefecture"]},{"ja":["モバイルバッテリーから火が出て、逃げて119番に電話したよ。火がきえたように見えたら？","近くでよく見る","さわらず、はなれて待つ","手で外に運ぶ","火がまた出てくることがあるよ。","火がきえたように見えても、またもえることがあるよ。消防の人が来るまで、安全な所で待とう。"],"en":["A power bank caught fire. You got away and called 119. The flames seem to be gone. Now what?","Take a closer look","Stay away and do not touch it","Carry it outside","Could it catch fire again?","A battery can catch fire again. Stay somewhere safe and leave it alone until firefighters arrive."],"correct":1,"src":"https://www.fdma.go.jp/relocation/lithium-ion/accident/","publisher":["総務省消防庁","Fire and Disaster Management Agency"]},{"ja":["服のせなかに火がついた！ 水は近くにないよ。走らずに止まったら、次はどうする？","地面にねて、顔を手で守ってころがる","立ったまま服をふる","服を頭からぬぐ","もえている所を地面にぴったりつけるには？","止まる、地面にねる、ころがる！ 手で顔を守って、右に左にころがり、火をけそう。"],"en":["The back of your shirt catches fire. No water is nearby. You stop moving. What next?","Drop, cover my face and roll","Stand and shake my shirt","Pull the shirt over my head","How could you press the flames against the ground?","Stop, drop and roll! Lie down, cover your face with your hands and roll from side to side to put out the fire."],"correct":0,"src":"https://www.town.kumiyama.lg.jp/0000005744.html","publisher":["久御山町","Kumiyama Town"]}],[{"ja":["海のそばで、弱いゆれが長くつづいたよ。もう動けるけど、警報はまだ。いつ逃げる？","警報が出てから","今すぐ高い所へ逃げる","海の水が引いてから","ゆれが弱くても、長くつづいたのがポイントだよ。","警報が間に合わないこともあるよ。強くゆれたり、弱くても長くゆれたりしたら、すぐ高い所へ逃げよう。"],"en":["You feel gentle shaking for a long time by the sea. You can move safely now. There is no warning yet. When do you leave?","When a warning comes","Go to higher ground now","After the water pulls back","The shaking was gentle, but how long did it last?","Warnings can come too late. Near the sea, move to higher ground right away after strong or long shaking."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/joho/tsunamiinfo.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["川のそばで遊んでいたら、津波の警報！ 海は見えないよ。どこへ逃げる？","川のそばの広場","川にかかる低い橋","川からはなれた高い所","海と川はつながっているよ。","津波は川をのぼってくることもあるよ。海や川からはなれて、すぐに高い所へ逃げよう。"],"en":["A tsunami warning sounds while you play near a river. You cannot see the sea. Where do you go?","A field on the riverbank","A low bridge over the river","High ground away from the river","Rivers connect to the sea.","A tsunami can travel up a river. Move to high ground away from the sea and rivers right away."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["海辺で放送が聞こえないよ。津波から逃げる合図の旗はどれ？","赤と白のチェック","赤と黄色のしま","白い旗に赤い丸","四つの四角がならんでいるよ。","赤と白のチェックもようが「津波フラッグ」だよ。見たらすぐに海からはなれて、高い所へ逃げよう。"],"en":["It is too noisy to hear announcements at a beach in Japan. Which flag tells you to escape a tsunami?","Red and white checks","Red and yellow stripes","A red circle on white","Look for a pattern of four squares.","The red and white checkered flag is Japan’s tsunami signal. Leave the beach and go to higher ground right away."],"correct":0,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/tsunami_bosai_p2.html","publisher":["気象庁","Japan Meteorological Agency"],"pictures":["check","stripe","circle"]},{"ja":["高い所に逃げたよ。津波のあと、海は静かに見える。いつ海に近づいていい？","波が一度引いたら","警報も注意報も終わり、安全とわかったら","３０分たったら","津波は何度も来ることがあるよ。","あとから大きな波が来ることもあるよ。警報や注意報が終わり、安全がわかるまで海に近づかないでね。"],"en":["You escaped to high ground. The sea looks calm again after a tsunami. When can you go back?","When the first wave pulls back","When all alerts end and it is safe","After 30 minutes","Can a tsunami come more than once?","Later waves may be bigger. Stay away until all warnings and advisories are lifted and it is safe to return."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["津波が何度も来るとき、いちばん大きな波はいつ来るの？","かならず１回目","かならず２回目","何回目かは決まっていない","はじめの波が小さくても、次の波はどうかな？","あとから大きな波が来ることがあるよ。警報や注意報が終わるまで、安全な高い所にいよう。"],"en":["A tsunami can bring many waves. Which one will be the biggest?","Always the first one","Always the second one","It could be any of them","What if the first wave is small?","A later wave can be bigger. Stay on high ground until all warnings and advisories are lifted."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["海の近くで大きな地震！ 「海の水が引いてから逃げよう」と言われたよ。どうする？","水が引くのを待たず高い所へ","水が引いてから高い所へ","波の音が大きくなってから逃げる","津波の前に、海の水はいつも引くのかな？","海の水が引かずに津波が来ることもあるよ。動けるようになったら、海を見に行かず、すぐ高い所へ逃げよう。"],"en":["A big quake hits near the beach. A friend says to wait for the sea to pull back. What should you do?","Go uphill as soon as I can move safely","Wait for the water to pull back","Wait until I hear loud waves","Does the sea always pull back before a tsunami?","The sea may not pull back at all. As soon as you can move safely, head to higher ground without going to look."],"correct":0,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]}],[{"ja":["もしものときの水は、１人１日３リットルが目安。飲むほかに、何に使う分かな？","おさらをあらう","ごはんを作る","手をあらう","お米をたくときに使う水は、ごはんの一部になるね。","飲む水と、料理に使う水を合わせて３リットルだよ。手やおさらをあらう水は、別に用意しよう。"],"en":["Plan on 3 liters of emergency water per person per day. Besides drinking, what does that cover?","Washing dishes","Cooking meals","Washing hands","Think about what happens to the water you cook rice in.","The 3 liters are for drinking and cooking. Store extra water for washing hands and dishes."],"correct":1,"src":"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html","publisher":["農林水産省","Ministry of Agriculture, Forestry and Fisheries"]},{"ja":["地震で家の階段が使えなくなるかも。もしものときの水はどこに置く？","１階だけ","２階だけ","１階と２階にわける","１階にいるときも、２階にいるときも、水がほしいよね。","１階と２階に水をわけておくと、階段が通れなくても、今いる階で水が使えるよ。"],"en":["Your stairs might be blocked after an earthquake. Where can your family store water so you can reach it from either floor?","Only downstairs","Only upstairs","On both floors","Could you reach the water without the stairs?","Keeping water on both floors means you can reach some even if you cannot use the stairs."],"correct":2,"src":"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html","publisher":["農林水産省","Ministry of Agriculture, Forestry and Fisheries"]},{"ja":["もしものためにとっておいた水を今日２本飲んだよ。もとの本数にもどすには？","使った２本を買い足す","あと１本だけ買う","全部なくなるまで待つ","いつ地震がきても、同じ数のボトルがあるといいね。","使った分をすぐに買い足すと、水をいつも同じくらい用意しておけるよ。"],"en":["You used two bottles from your emergency supply today. How can you keep the same amount ready?","Replace both bottles","Buy just one bottle","Wait until all the water is gone","You want the same number ready for any day.","Buy replacements for what you use so you always have enough emergency water."],"correct":0,"src":"https://www.city.sanda.lg.jp/kurashi/jogesuido/josuido/suidoukurashi/29808.html","publisher":["三田市","City of Sanda"]},{"ja":["きれいなボトルに、水道の水をためておくよ。空気がはいりにくい入れ方はどれ？","半分まで入れてふたをする","口までいっぱいにしてすぐふたをする","いっぱいにして、一晩ふたを開ける","水がはいっていない所には、何がはいっているかな？","きれいなボトルの口まで水道の水を入れ、すぐにふたをしよう。中に空気が残りにくいよ。"],"en":["How can you store tap water in a clean bottle in Japan with as little air inside as possible?","Half fill it and close it","Fill to the top and close it right away","Fill it and leave it open overnight","What fills the part without water?","Fill the clean bottle right to the top with tap water and close it straight away to keep air out."],"correct":1,"src":"https://www.waterworks.metro.tokyo.lg.jp/kurashi/shinsai/sonae/kumioki","publisher":["東京都水道局","Tokyo Waterworks"],"pictures":["half","full","open"]},{"ja":["１人が１日に飲んだり、料理に使ったりする水は約３リットル。１リットルのボトルなら何本？","１本","２本","３本","１本で１リットル。２本で２リットルだね。","１リットルのボトル３本で、１人の１日分だよ。おうちの人と、水がどこにあるか見てみよう。"],"en":["One person needs about 3 liters of water for drinking and cooking each day. How many 1-liter bottles is that?","One bottle","Two bottles","Three bottles","One bottle holds 1 liter. Two hold 2 liters.","Three 1-liter bottles make a day’s supply for one person. Ask a grown-up where your family keeps water."],"correct":2,"src":"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html","publisher":["農林水産省","Ministry of Agriculture, Forestry and Fisheries"],"pictures":["water1","water2","water3"]},{"ja":["おうちの人と水をもらいに行くよ。水のボトルを運ぶとき、両手があくのはどれ？","リュックに入れてせおう","手さげぶくろに入れて持つ","わきにかかえて持つ","ころびそうになったとき、手を使えるかな？","リュックに入れてせおう。水は重いから、むりをせず、大人といっしょに運んでね。"],"en":["You go to collect water with a grown-up. How can you carry the bottles with both hands free?","Wear a backpack","Carry a shopping bag","Hold them under my arms","Could you use your hands if you tripped?","A backpack keeps both hands free. Water is heavy, so carry only what you can manage with a grown-up."],"correct":0,"src":"https://www.waterworks.metro.tokyo.lg.jp/kurashi/shinsai/kyoten","publisher":["東京都水道局","Tokyo Waterworks"]}]];
-const kana={"台所":"だいどころ","大":"おお","地震":"じしん","火":"ひ","遠":"とお","机":"つくえ","行":"い","下":"した","頭":"あたま","守":"まも","外":"そと","走":"はし","出":"で","湯":"ゆ","安全":"あんぜん","立":"た","乗":"の","知":"し","音":"おと","後":"うし","席":"せき","歩":"ある","前":"まえ","近":"ちか","手":"て","急":"きゅう","止":"と","何":"なに","本棚":"ほんだな","重":"おも","本":"ほん","置":"お","真":"ま","中":"なか","上":"うえ","場所":"ばしょ","階":"かい","長":"なが","開":"あ","人":"ひと","落":"お","所":"ところ","出口":"でぐち","係":"かかり","話":"はなし","聞":"き","友":"とも","集":"あつ","道":"みち","広場":"ひろば","駅":"えき","火事":"かじ","公園":"こうえん","番":"ばん","電話":"でんわ","店":"みせ","住所":"じゅうしょ","今":"いま","教":"おし","名前":"なまえ","目":"め","言":"い","自分":"じぶん","家":"いえ","消防車":"しょうぼうしゃ","来":"く","建物":"たてもの","伝":"つた","階段":"かいだん","通":"とお","体":"からだ","低":"ひく","少":"すく","着":"つ","見":"み","地図":"ちず","写真":"しゃしん","両方":"りょうほう","使":"つか","別":"べつ","待":"ま","運":"はこ","消防":"しょうぼう","服":"ふく","水":"みず","次":"つぎ","地面":"じめん","顔":"かお","右":"みぎ","左":"ひだり","海":"うみ","弱":"よわ","動":"うご","警報":"けいほう","高":"たか","引":"ひ","間":"ま","合":"あ","強":"つよ","川":"かわ","遊":"あそ","津波":"つなみ","橋":"はし","合図":"あいず","旗":"はた","赤":"あか","白":"しろ","黄色":"きいろ","丸":"まる","四":"よっ","四角":"しかく","静":"しず","波":"なみ","一度":"いちど","注意報":"ちゅういほう","終":"お","何度":"なんど","回目":"かいめ","何回目":"なんかいめ","決":"き","小":"ちい","１人":"ひとり","１日":"いちにち","目安":"めやす","飲":"の","分":"ぶん","作":"つく","米":"こめ","一部":"いちぶ","料理":"りょうり","用意":"ようい","今日":"きょう","２本":"にほん","１本":"いっぽん","３本":"さんぼん","買":"か","足":"た","全部":"ぜんぶ","同":"おな","数":"かず","水道":"すいどう","空気":"くうき","入":"い","方":"かた","半分":"はんぶん","口":"くち","一晩":"ひとばん","残":"のこ","約":"やく","何本":"なんぼん","両手":"りょうて","持":"も","大人":"おとな","逃":"に","壁":"かべ","窓":"まど","海辺":"うみべ","放送":"ほうそう","３０分":"さんじゅっぷん","１階":"いっかい","２階":"にかい","備蓄":"びちく","問題":"もんだい","正解":"せいかい","奥":"おく","台":"だい","画面":"がめん","４人":"よにん","１組":"ひとくみ","完成":"かんせい","番号":"ばんごう","１問":"いちもん","会場":"かいじょう","入口":"いりぐち","引換券":"ひきかえけん","絵":"え","休":"やす","選":"えら","考":"かんが","一緒":"いっしょ","受":"う","組":"く","何人":"なんにん","楽":"たの","再挑戦":"さいちょうせん","挑戦":"ちょうせん","復習":"ふくしゅう","読":"よ","合流":"ごうりゅう","場":"ば","取":"と","本数":"ほんすう","１回目":"いっかいめ","２回目":"にかいめ"};
+const kana={"台所":"だいどころ","大":"おお","地震":"じしん","火":"ひ","遠":"とお","机":"つくえ","行":"い","下":"した","頭":"あたま","守":"まも","外":"そと","走":"はし","出":"で","湯":"ゆ","安全":"あんぜん","立":"た","乗":"の","知":"し","音":"おと","後":"うし","席":"せき","歩":"ある","前":"まえ","近":"ちか","手":"て","急":"きゅう","止":"と","何":"なに","本棚":"ほんだな","重":"おも","本":"ほん","置":"お","真":"ま","中":"なか","上":"うえ","場所":"ばしょ","階":"かい","長":"なが","開":"あ","人":"ひと","落":"お","所":"ところ","出口":"でぐち","係":"かかり","話":"はなし","聞":"き","友":"とも","集":"あつ","道":"みち","広場":"ひろば","駅":"えき","火事":"かじ","公園":"こうえん","番":"ばん","電話":"でんわ","店":"みせ","住所":"じゅうしょ","今":"いま","教":"おし","名前":"なまえ","目":"め","言":"い","自分":"じぶん","家":"いえ","消防車":"しょうぼうしゃ","来":"く","建物":"たてもの","伝":"つた","階段":"かいだん","通":"とお","体":"からだ","低":"ひく","少":"すく","着":"つ","見":"み","地図":"ちず","写真":"しゃしん","両方":"りょうほう","使":"つか","別":"べつ","待":"ま","運":"はこ","消防":"しょうぼう","服":"ふく","水":"みず","次":"つぎ","地面":"じめん","顔":"かお","右":"みぎ","左":"ひだり","海":"うみ","弱":"よわ","動":"うご","警報":"けいほう","高":"たか","引":"ひ","間":"ま","合":"あ","強":"つよ","川":"かわ","遊":"あそ","津波":"つなみ","橋":"はし","合図":"あいず","旗":"はた","赤":"あか","白":"しろ","黄色":"きいろ","丸":"まる","四":"よっ","四角":"しかく","静":"しず","波":"なみ","一度":"いちど","注意報":"ちゅういほう","終":"お","何度":"なんど","回目":"かいめ","何回目":"なんかいめ","決":"き","小":"ちい","１人":"ひとり","１日":"いちにち","目安":"めやす","飲":"の","分":"ぶん","作":"つく","米":"こめ","一部":"いちぶ","料理":"りょうり","用意":"ようい","今日":"きょう","２本":"にほん","１本":"いっぽん","３本":"さんぼん","買":"か","足":"た","全部":"ぜんぶ","同":"おな","数":"かず","水道":"すいどう","空気":"くうき","入":"い","方":"かた","半分":"はんぶん","口":"くち","一晩":"ひとばん","残":"のこ","約":"やく","何本":"なんぼん","両手":"りょうて","持":"も","大人":"おとな","逃":"に","壁":"かべ","窓":"まど","海辺":"うみべ","放送":"ほうそう","３０分":"さんじゅっぷん","１階":"いっかい","２階":"にかい","備蓄":"びちく","問題":"もんだい","正解":"せいかい","奥":"おく","台":"だい","画面":"がめん","４人":"よにん","１組":"ひとくみ","完成":"かんせい","番号":"ばんごう","１問":"いちもん","２問":"にもん","１問目":"いちもんめ","２問目":"にもんめ","会場":"かいじょう","入口":"いりぐち","引換券":"ひきかえけん","絵":"え","休":"やす","選":"えら","考":"かんが","一緒":"いっしょ","受":"う","組":"く","何人":"なんにん","楽":"たの","再挑戦":"さいちょうせん","挑戦":"ちょうせん","復習":"ふくしゅう","読":"よ","合流":"ごうりゅう","場":"ば","取":"と","本数":"ほんすう","１回目":"いっかいめ","２回目":"にかいめ"};
 const words=new RegExp(Object.keys(kana).sort((a,b)=>b.length-a.length).join('|'),'g');
 let en=/^en/i.test(navigator.language||'ja');
 try{const saved=localStorage.getItem('pc-language');if(saved)en=saved==='en'}catch{}
@@ -402,35 +548,94 @@ function pick(station,previous){
  try{localStorage.setItem(key,JSON.stringify(bag))}catch{}
  return id
 }
+
+const rehearsal=new URLSearchParams(location.search).get('demo')==='1';
+const day=ms=>new Date(ms+9*3600000).toISOString().slice(0,10);
+const clock=ms=>day(ms).slice(5).replace('-','/')+' '+new Date(ms+9*3600000).toISOString().slice(11,16);
+const redeemedKey=()=> 'pc-pass-v3-'+g;
+const receipts=new Map();
+const orderOK=a=>Array.isArray(a)&&a.length===3&&[0,1,2].every(i=>a.includes(i));
+let pass=null, showResultTimer;
+function passOK(r){
+ return r?.g===g && r.demo===rehearsal && Number.isInteger(r.issued) && Math.abs(r.issued)<8e15 &&
+ day(r.issued)===day(Date.now()) && Number.isInteger(r.id) && !!bank[g]?.[r.id] && [0,1].includes(r.variant) && (r.used===0||Number.isSafeInteger(r.used)&&r.used>0&&r.used<8e15)
+}
+function readPass(){
+ let stored;
+ if(!rehearsal){try{stored=JSON.parse(localStorage.getItem(redeemedKey()))}catch{}}
+ const options=[receipts.get(g),stored,history.state?.ticket].filter(passOK);
+ return options.find(r=>r.used)||options[0]||null
+}
+function remember(p){
+ receipts.set(g,p); pass=p;
+ if(!rehearsal){try{localStorage.setItem(redeemedKey(),JSON.stringify(p))}catch{}}
+}
+function issue(){
+ const existing=readPass();
+ if(existing)pass=existing;
+ else remember({g,issued:Date.now(),used:0,variant:run.variant,id:run.id,demo:rehearsal});
+}
 function start(previous){
- return {v:2,g,id:pick(g,previous?.id),order:shuffle([0,1,2]),missed:[],pass:!!previous?.pass,solved:false}
+ return {v:3,g,day:day(Date.now()),demo:rehearsal,id:pick(g,previous?.id),order:shuffle([0,1,2]),missed:[],
+ variant:previous?1-previous.variant:Math.floor(Math.random()*2),spotOrder:shuffle([0,1,2]),tries:0,phase:'quiz'}
 }
 function valid(r){
- return r?.v===2 && r.g===g && Number.isInteger(r.id) && !!bank[g]?.[r.id] &&
-  Array.isArray(r.order)&&r.order.length===3&&[0,1,2].every(i=>r.order.includes(i))&&Array.isArray(r.missed)
+ return r?.v===3 && r.g===g && r.day===day(Date.now()) && r.demo===rehearsal && Number.isInteger(r.id) && !!bank[g]?.[r.id] &&
+  orderOK(r.order) && orderOK(r.spotOrder) && Array.isArray(r.missed) && [0,1].includes(r.variant) &&
+  ['quiz','right','spot','pass'].includes(r.phase) && (r.phase!=='pass'||pass)
 }
 function save(){
  if(!g)return;
  sessions.set(g,run);
- try{history.replaceState(run,'',location.href)}catch{}
+ try{history.replaceState({...run,ticket:pass},'',location.href)}catch{}
 }
 function setView(){
+ clearTimeout(showResultTimer);
+ if($('#info').open)$('#info').close();
  g=selectStation();
- run=g?(sessions.get(g)||(valid(history.state)?history.state:start())):null;
+ run=null; pass=null;
+ if(g){
+  pass=readPass();
+  const previous=[sessions.get(g),history.state].find(valid);
+  if(previous)run=previous;
+  else if(pass)run={v:3,g,day:day(Date.now()),demo:rehearsal,id:pass.id,variant:pass.variant,order:[0,1,2],spotOrder:[0,1,2],missed:[],tries:0,phase:'pass'};
+  else{
+    run=start();
+    if(rehearsal){issue();run.phase='pass'}
+  }
+ }
  save();render()
+}
+function refreshReceipt(){
+ if(!g)return;
+ if(run.day!==day(Date.now()))return setView();
+ const latest=readPass();
+ if(!latest||latest.issued===pass?.issued&&latest.used===pass.used)return;
+ pass=latest;
+ if($('#info').open)$('#info').close();
+ run.phase='pass';save();render()
+}
+window.addEventListener('storage',e=>{if(e.key===redeemedKey())refreshReceipt()});
+window.addEventListener('pageshow',refreshReceipt);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshReceipt()});
+function nextPhase(name){
+ clearTimeout(showResultTimer);
+ run.phase=name;save();render();
+ $('h1').focus({preventScroll:true})
 }
 function navigate(n){
  const url=new URL(location.href);url.search='';url.hash='';
  if(n)url.searchParams.set('g',n);
+ if(rehearsal)url.searchParams.set('demo','1');
  if(url.href===location.href)return;
  try{history.pushState({},'',url)}catch{location.assign(url.href);return}
  setView()
 }
 function cover(){
- return `<div class="start">
+ return `<div class="start">${rehearsal?demoMark():''}
   <div class="hero">${mascot}<h1 class="title">${t('防災<span>クイ<b>ズ</b></span>','Safety <span>Quiz</span>')}</h1></div>
   <p class="prompt"><span>${say('４人で１組。自分の番号をえらぼう！','One station each for your team of four')}</span></p>
-  <div class="grid">${[1,2,3,4].map(n=>`<a class="team t${n}" href="?g=${n}" data-g="${n}" aria-label="${station(n)} ${subject(n)}">
+  <div class="grid">${[1,2,3,4].map(n=>`<a class="team t${n}" href="?g=${n}${rehearsal?'&amp;demo=1':''}" data-g="${n}" aria-label="${station(n)} ${subject(n)}">
     <div><div class="name">${en?'Station':''}<span class="num">${n}</span>${en?'':'番'}</div><div class="topic">${read(subject(n))}</div></div>
     <div class="pic">${art[n]}</div></a>`).join('')}</div>
   <button class="how" type="button" data-action="help">${book}${t('あそびかた','How to play')}</button>
@@ -467,25 +672,10 @@ function quiz(){
  const off=run.missed.includes(v);
  return `<button type="button" data-a="${v}" class="choice" ${off?'disabled':''}><span class="num">${off?'×':'ABC'[i]}</span><span>${read(q[v+1])}</span>${picture(entry().pictures?.[v])}</button>`}).join('')}</div>
  <div aria-live="polite" id="feedback">${run.missed.length?hint():''}</div>
- ${run.pass?`<button type="button" class="pass-return" data-action="pass">${jigsaw}<span>${say('引換券にもどる','View my puzzle pass')}</span></button>`:''}
+ ${linkBack()}
  </div>`
 }
 function hint(){return `<div class="hint" role="status"><b>${t('おしい！ ヒントだよ','Almost! Here’s a hint.')}</b>${read(question()[4])}</div>`}
-function ticket(){
- return `<div class="claim"><div class="proof">${jigsaw}<span>${say(g+'番のピース引換券','Station '+g+' · Puzzle pass')}</span></div>
- <p>${say('奥のパズル台でこの画面を見せて、ピースを１つもらおう。４人で絵を完成させてね！','Show this to staff at the back table for your piece. Join your three teammates and finish the puzzle!')}</p>
- <button class="mini" type="button" data-action="map">${mapIcon}<span>${say('パズル台の場所','Find the puzzle table')}</span></button></div>`
-}
-function certificate(){
- const q=entry();
- return `<div class="pad">
- <div class="winhead">${mascot}<h1 class="win" tabindex="-1">${say('正解！','Correct!')}</h1></div>
- <p class="explain">${read(question()[5])}</p>
- ${ticket()}
- <div class="links"><button type="button" data-action="again">${say('ほかの問題もとく','Try another question')}</button>
- <a class="ref" href="${q.src}" target="_blank" rel="noopener noreferrer">${t('出典　','Source · ')}${q.publisher[+en]}</a></div>
- </div>`
-}
 function render(){
  document.documentElement.lang=t('ja','en');
  document.title=(g?station(g)+' · '+subject(g)+' | ':'')+t('防災ピースコネクト','Safety Puzzle Quiz');
@@ -495,21 +685,327 @@ function render(){
  $('#mapButton').setAttribute('aria-label',t('会場マップ','Venue map'));
  $('#language span').textContent=t('English','日本語');
  $('#language').setAttribute('lang',t('en','ja'));
- $('#view').innerHTML=g?`<article class="card t${g} ${run.solved?'success':'playing'}"><div class="band"><span class="badge">${station(g)}</span><span>${read(subject(g))}</span></div>${run.solved?certificate():quiz()}</article>`:cover();
+ $('#view').innerHTML=content();
  $('#confetti').replaceChildren();
  window.scrollTo(0,0);
 }
 function showInfo(help){
- const steps=t(['４人で１組。１〜４番に１人ずつわかれよう。','自分の番号のQRを読んで、１問とこう。まちがえても、またえらべるよ。','奥のパズル台で引換券を見せて、１人１つピースをもらおう。','４人でピースを合わせて絵を完成させよう！'],['Form a team of four. Each person goes to a different station.','Scan your own QR code and answer one question. You can try again.','Show your pass at the back table. Collect one piece per person.','Meet up and join your four pieces to finish the picture!']);
- const info=$('#info');
+ const steps=t(['４人で１組。１〜４番に１人ずつわかれよう。','自分の番号のQRを読もう。１問目は３つからえらぶクイズ、２問目はまちがいさがしだよ。','２問とけたら、奥のパズル台でスタッフに引換券を見せよう。１人１つピースをもらえるよ。','４人でピースを合わせて絵を完成させよう！'],['Form a team of four. Each person goes to a different station.','Scan your QR code. Pick one of three answers, then spot one difference between the pictures.','After both questions, show your pass to staff at the back table. Collect one piece per person.','Meet up and join your four pieces to finish the picture!']);
+ const info=$('#info');info.className='';
  info.innerHTML=`<div class="dialogtop"><h2 id="infoTitle">${help?t('あそびかた','How to play'):say('会場マップ','Venue map')}</h2><button class="close" type="button" aria-label="${t('閉じる','Close')}"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
   ${help?`<ol>${steps.map((s,i)=>`<li><span class="num">${i+1}</span><span>${read(s)}</span></li>`).join('')}</ol>`:''}
   <div class="floor"><div class="goal">${jigsaw}<span>${say('パズル台','Puzzle table')}</span></div>
   ${[3,1,4,2].map(n=>`<div class="marker t${n} ${n===g?'here':''}">${art[n]}${station(n)}</div>`).join('')}
   <div class="entry">${say('入口','Entrance')}</div></div>
-  <p class="mapnote">${g && run.pass?say('会場の奥のパズル台で合流しよう！','Meet your team at the back table!'):say('入口から見た会場だよ。','The room as seen from the entrance.')}</p>`;
+  <p class="mapnote">${g && pass?say('会場の奥のパズル台で合流しよう！','Meet your team at the back table!'):say('入口から見た会場だよ。','The room as seen from the entrance.')}</p>`;
  info.querySelector('button').onclick=()=>info.close();
  info.showModal()
+}
+
+function roomArt(station,variant,changed){
+ const quake=station===1,a=changed&&!variant,b=changed&&variant;
+ const navy='#193451',sky='#97e3ff',snow='#fff',sun='#ffcf31',red='#ff5a48',mint='#4ed4a0';
+ const p=(d,f='none',s=navy,w=2.5)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,
+ r=(x,y,w,h,c,rx=2,s=navy)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" stroke="${s}"/>`,
+ c=(x,y,d,f,s=navy)=>`<circle cx="${x}" cy="${y}" r="${d}" fill="${f}" stroke="${s}"/>`,
+ shape=(d,f)=>p(d,f,'none'),line=(d,s,w)=>p(d,'none',s,w),rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const wall=quake?'#fff2c6':'#e6fbf7',floor=quake?'#fed099':'#b8e7f5';
+ let art=shape('M0 0H360V162H0Z',wall)+shape('M0 113H360V162H0Z',floor)
+ +line('M0 134H360M0 154H360M72 113l-30 49M144 113l-9 49M216 113l9 49M288 113l30 49',quake?'#eeb67d':'#99cfdf',1.5);
+ if(quake){
+  art+=rep(12,i=>line('M'+(i*31+10)+' 0v110','#ffeaba',10))
+  +r(-4,107,368,10,'#f6b56d',0,'#ad7960')
+  // Window, hills and curtains
+  +r(15,17,117,63,snow,3)+r(21,22,105,52,sky,1)
+  +c(88,39,11,sun,'none')+shape('M35 48q-7-10 6-11c3-14 20-11 21-2q13 0 9 13Z',snow)
+  +shape('M22 57q24-16 62 2t41 0v14H22Z','#78d496')
+  +shape('M22 68q32 3 54-8t49-7v20H22Z','#b0e97d')
+  +line('M73 23V72',snow,5)
+  +p('M14 17h29q0 25-15 39l5 26H9l6-26ZM133 17h-29q0 25 15 39l-5 26h24l-6-26Z',mint)
+  +line('M27 25l-5 20m97-20 6 20','#aef6bf',4)
+  +r(12,53,18,7,sun)+r(117,53,18,7,sun)+r(6,11,135,7,'#df956a',4)
+  +c(184,32,21,'#58c2f7')+c(184,32,16,snow)+line('M184 21v11l9 5',navy,3)
+  // Desk and hard hat
+  +shape('M15 133h158l-4 9H8Z','#e3ab76')
+  +r(23,103,13,36,'#dd8651')+r(145,103,13,36,'#dd8651')+r(35,106,110,12,'#ffb461')
+  +r(14,95,154,12,'#ffc371',4)+line('M22 99h138','#ffe4a6',3)
+  +(a?'':p('M55 86q2-31 32-31t32 31Z',sun)+line('M65 74l6-8','#fff59b',5)
+   +p('M52 86q35-7 70 0q6 1 3 8H49q-3-6 3-8Z',sun)
+   +line('M87 64v12m-6-6h12','#148a68',5))
+  // Plant
+  +shape('M184 144h59l4 6h-67Z','#e3ab76')
+  +p('M211 108Q183 113 179 86Q202 80 211 108M212 107Q213 79 239 81Q242 105 212 107','#6cd789')
+  +p('M211 101Q190 74 211 61Q233 74 211 101',mint)+line('M211 80v35m0-7-18-13m18 13 16-15')
+  +p('M189 117h44l-6 28h-32Z','#fa8363')+r(186,109,50,11,'#ffac78',4)
+  // Anchored bookcase
+  +shape('M244 135h101l10 7H237Z','#e3ab76')+r(256,5,12,20,sky)+r(318,5,12,20,sky)
+  +r(247,14,96,123,'#ffad58',4)+r(255,22,80,107,'#ffe5af')
+  +r(265,32,60,21,sky)+r(261,27,68,8,'#70b5ef')+line('M289 42h12',navy,3)
+  +rep(2,i=>r(254,54+i*37,82,7,'#e1985c'))
+  +rep(4,i=>r(261+11*i,65+i*2,11,26-i*2,[red,sun,mint,sky][i]))
+  +p('M306 69l10-4 10 22-10 4Z','#bba7ff')
+  +rep(b?2:5,i=>r(259+i*14,102,14,27,[sky,red,sun,mint,'#aa97ff'][i])+line('M'+(263+i*14)+' 108h6',snow));
+ }else{
+  art+=r(-4,71,368,43,'#90dfcf',0,'#60b9ad')+r(-4,106,368,10,'#5bb4b4',0,'#367e86')
+  +shape('M90 120h180l15 15H75Z','#91cbdc')
+  // Glass doors and sign
+  +r(97,46,166,76,'#739bb8',2)
+  +rep(2,i=>`<g transform="translate(${104+i*76} 53)">`+r(0,0,76,69,'#fffcdf')+r(6,6,64,42,sky)
+   +shape('M8 35L36 8H50L10 46H8ZM21 46L60 8H66L27 46Z','#cef4ff')
+   +r(i?7:61,33,8,23,sun,4)+'</g>')
+  +(b?'':r(141,6,78,35,snow,4)+r(145,10,70,27,'#008963',2,'none')
+   +shape('M152 34V13h20v21Z',snow)+c(168,17,3,'#008963','none')
+   +line('M157 24l4-4 5 1-4 7h-7m7-1 6 5','#008963',3)
+   +line('M166 21l6 4h5M187 23h20m-7-7 7 7-7 7',snow,3))
+  // Alarm box
+  +r(15,24,64,84,'#fff5db',5)+c(47,45,14,red)+line('M41 42l4-3','#ffd8bb',3)
+  +r(28,65,38,19,red,5)+c(47,74,6,snow)
+  +line('M33 92h28m-28 6h28',navy,2)
+  // Wall map and extinguisher
+  +r(279,11,65,38,snow)+shape('M284 16h25v12h-25ZM325 16h14v28h-14ZM284 34h14v10h-14Z','#9bd8ec')
+  +line('M305 42v-9h11V19','#00a483',4)+c(305,40,4,red,'none')
+  +(a?'':shape('M280 135h62l9 5h-75Z','#88c0d4')
+   +line('M315 76Q289 68 289 91v14',navy,5)+r(284,96,10,20,'#567795')
+   +r(311,63,10,17,'#e5edf5')+p('M304 62h26l7 7-33-1Z',red)+line('M324 69l11 6')
+   +r(299,76,34,59,red,12)+r(298,126,36,10,'#466487')
+   +r(305,90,22,29,snow)+r(309,94,14,9,sun,1,'none')+line('M310 108h12m-12 5h8',navy,2)
+   +line('M305 85l4-4','#ffb999',3));
+ }
+ const [target,labels,clue,answer]=[
+  [[46,42,84,56],[['ヘルメット','Helmet'],['ほん','Books'],['とけい','Clock']],['つくえの うえを みてね。','Look on the desk.'],['きいろい ヘルメットが きえたよ！','The yellow helmet is gone!']],
+  [[251,89,88,52],[['ほん','Books'],['ヘルメット','Helmet'],['うえきばち','Plant pot']],['ほんだなの いちばん しただよ。','Check the bottom shelf.'],['したの ほんが ５さつから ２さつに！','Just two books on the bottom shelf now!']],
+  [[273,55,81,89],[['しょうかき','Fire extinguisher'],['ドア','Doors'],['ちず','Map']],['ドアの みぎがわを みてね。','Look to the right of the doors.'],['あかい しょうかきが きえたよ！','The red extinguisher is gone!']],
+  [[133,0,94,50],[['でぐちの マーク','Exit sign'],['しょうかき','Fire extinguisher'],['ちず','Map']],['ドアの うえを みてね。','Look above the doors.'],['みどりの でぐちの マークが きえたよ！','The green exit sign is gone!']]
+ ][(quake?0:2)+Number(variant)];
+ return {svg:`<g stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${art}</g>`,targets:[target],labels,clue,answer}
+}
+function outdoorArt(station,variant,changed){
+ const sea=station===3,a=!variant&&changed,b=variant&&changed,
+ ink='#193451',w='#fff',red='#ff4f49',gold='#ffd447',none='none',
+ p=(fill,d,s=ink,n=2.4)=>`<path fill="${fill}" d="${d}" stroke="${s}" stroke-width="${n}"/>`,
+ line=(d,s=ink,n)=>p(none,d,s,n),
+ flat=(f,d)=>p(f,d,none),
+ r=(x,y,l,h,f,t=3,s=ink)=>`<rect x="${x}" y="${y}" width="${l}" height="${h}" rx="${t}" fill="${f}" stroke="${s}"/>`,
+ c=(x,y,l,f,s=ink,n=2.4)=>`<circle cx="${x}" cy="${y}" r="${l}" fill="${f}" stroke="${s}" stroke-width="${n}"/>`,
+ bottle=x=>`<g transform="translate(${x} 34)">`+
+ p('#eaffff','M-8 9v7q-12 7-12 18v9l2 6-2 6v28q0 8 8 8h24q8 0 8-8V55l-2-6 2-6v-9q0-11-12-18V9Z')+
+ r(-11,0,22,10,'#268eeb',2)+line('M-5 4v2M0 4v2M5 4v2','#91ebff',1.8)+
+ flat('#6fdcff','M-18 33q9-5 18-1t18 0v48q0 9-7 9h-22q-7 0-7-9Z')+
+ r(-20,40,40,32,w)+p('#40c0fe','M0 46q-15 19 0 20 15-1 0-20Z',ink,2)+
+ line('M-14 32l5-7M-12 78v4',w,3.5)+line('M-4 79h17M-4 84H8','#2ca7e4',2)+'</g>';
+ let svg='<g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">';
+ if(sea){
+  svg+=r(0,0,360,162,'#9be1ff',0,none)+
+  line('M39 8v5m0 42v5M13 34h5m42 0h5M20 15l4 4m34-4-4 4M20 53l4-4m34 4-4-4','#ef9b1d',3)+
+  c(39,34,16,gold,'#ef9b1d')+
+  flat(w,'M0 43q12-2 15 9 14-4 17 9 13-2 16 9H0ZM168 62q3-9 13-8 4-15 19-11 9-20 31-12 11 3 13 18 14 0 16 13ZM322 45q2-10 14-9 6-12 24-10v19Z')+
+  line('M179 22q9-2 13 5 2-9 12-10m35 3q7-3 12 4 3-7 10-7','#32749d')+
+  flat('#68ccbd','M0 61q33-7 54 7 30-9 58 16H0ZM186 84q36-28 64-17 29-20 71 17Z')+
+  p(w,'M292 72l6-41h19l6 41Z')+flat(red,'M297 44h21l1 10h-24Z')+
+  r(298,20,19,12,gold,1)+p(red,'M293 20l14-11 15 11Z')+line('M292 32h31m-16-11v9')+
+  p('#72ce7c','M241 85q28-25 50-21 26-10 42 1 13-11 28-9v29Z','#438d7a')+
+  flat('#38b8f1','M0 82h360v80H0Z')+
+  line('M0 82h360','#1872b3')+line('M6 93h26m8 0h4m59 8h32m43-10h17m13 12h19m10-11h12m45 6h42','#cfffff',3)+
+  p('#ffe3a3','M-3 114Q28 105 75 116T165 117T253 116T363 110V165H-3Z',w,6)+
+  flat('#edbc6c','M48 141q18-9 60-5t-60 5M215 144q30-9 83-4t-83 4')+
+  line('M17 147h4m14-18h7m83 15h4m35-15h6m23 20h8m117-20h9m-9 19h3','#e2aa56',4)+
+  r(76,16,7,119,'#fffcec')+c(79.5,15,5,gold)+
+  (a?'':r(83,22,78,50,w,0)+flat('#e32b3a','M84 23h38v24H84Zm38 24h38v24h-38Z'))+
+  line('M204 132l9-44m83 43 9-43M211 99q41 23 91-2','#995e37',4)+
+  c(253,107,27,none,ink,20)+c(253,107,27,none,red,15)+
+  (b?'':line('M246 81q7-2 14 0m0 52q-7 2-14 0m-19-19q-2-7 0-14m52 0q2 7 0 14',w,15))+
+  p('#ff9671','M146 128l4 8 9 2-6 6 1 8-8-4-8 4 2-9-7-6 10-1Z','#b45947',1.8)+
+  flat('#5ab876','M0 162v-28l12 16 2-23 9 25 17-14-11 24ZM328 162l-9-16 17 6 5-19 5 17 14-16v28Z');
+ }else{
+  svg+=r(0,0,360,162,'#fff1d4',0,none)+
+  line('M17 0v113M66 0v113M115 0v113M164 0v113M213 0v113M262 0v113M311 0v113','#ffe3b4',9)+
+  p('#ecac68','M-2 0h364v13H-2ZM-2 109h364v55H-2Z','#aa693e')+
+  flat('#ffcf90','M0 111h360v25H0Z')+
+  line('M0 136h360M22 150h49m12 0h6m102-1h24m49 4h76','#ca834c',3)+
+  flat('#dc9556','M11 125q45-11 81-3t-81 3M100 124h146q-15 12-146 0M246 125h104q-30 10-104 0')+
+  line('M30 60V46a22 22 0 0 1 44 0v14',ink,5)+
+  r(30,63,44,40,'#fffbbd')+flat('#ffe06a','M32 85l40-18v13l-40 18Z')+
+  p(red,'M23 67q1-11 15-16v-7h28v7q13 5 15 16Z')+
+  line('M38 52h28M37 68v30m30-30v30M52 94V73')+
+  r(24,97,56,28,red,7)+r(21,96,62,9,'#f98d51')+c(52,115,6,gold)+
+  line('M30 111v6M36 61l5-3','#ffc1a8',3)+
+  bottle(120)+bottle(166)+(a?'':bottle(212))+
+  r(277,24,35,39,'#258a7a',12)+r(286,32,17,19,'#fff1d4',6)+
+  r(241,79,106,41,'#43ac89',9)+r(250,42,88,84,'#61d6a1',21)+
+  line('M259 70q0-19 19-19h33q18 0 18 19M263 66v7')+
+  r(279,61,30,13,'#fff4ba',4)+
+  (b?'':r(260,82,68,35,'#f8c34f',8)+line('M261 94h66m-14 0v8')+c(313,103,3,w))+
+  line('M268 57l-4 4M255 85v16','#c6ffda',3);
+ }
+ const [target,labels,clue,answer]=sea?variant?
+ [[211,65,84,84],[['うきわ','Life ring'],['はた','Flag'],['たいよう','Sun']],['まるい ものを よくみてね。','Look at the round shapes.'],['うきわの しまもようが きえたね！','The stripes on the life ring are gone!']]:
+ [[68,12,103,70],[['はた','Flag'],['うきわ','Life ring'],['とうだい','Lighthouse']],['そらの ほうを みくらべよう。','Look at the sky.'],['あかと しろの はたが きえたね！','The red and white flag is gone!']]:variant?
+ [[251,70,86,61],[['リュック','Backpack'],['ランタン','Lantern'],['みず','Water']],['みぎの ほうを よくみてね。','Look on the right.'],['リュックの ポケットが きえたね！','The backpack pocket is gone!']]:
+ [[182,24,58,111],[['みず','Water'],['リュック','Backpack'],['ランタン','Lantern']],['ボトルを かぞえてみよう。','Count the bottles.'],['みずが ３ぼんから ２ほんに なったね！','There are two water bottles instead of three!']];
+ return {svg:svg+'</g>',targets:[target],labels,clue,answer}
+}
+
+const forward='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>';
+const linkBack=()=>pass?`<button type="button" class="pass-return" data-action="pass">${jigsaw}<span>${say('引換券にもどる','View my puzzle pass')}</span></button>`:'';
+function correct(){
+ const q=entry();
+ return `<div class="pad rightscreen">
+ <div class="winhead">${mascot}<h1 class="win" tabindex="-1">${say('正解！','Correct!')}</h1></div>
+ <p class="explain">${read(question()[5])}</p>
+ <button type="button" class="go" data-action="next"><span>${say('２問目のまちがいさがしへ','Next · Spot the difference')}</span>${forward}</button>
+ <div class="links"><a class="ref" href="${q.src}" target="_blank" rel="noopener noreferrer">${t('出典　','Source · ')}${q.publisher[+en]}</a></div>${linkBack()}</div>`
+}
+const board=changed=>(g<3?roomArt:outdoorArt)(g,run.variant,changed);
+function spot(){
+ const a=board(false),b=board(true);
+ return `<div class="pad hunt">
+  <h1 class="hunt-title" tabindex="-1">${t('まちがいさがし','Spot the difference')}</h1>
+  <p class="hunt-prompt">${say('ちがうところを１つタップ！','Tap the one difference in either picture.')}</p>
+  <div class="pair">${[a,b].map((pic,i)=>`<button type="button" class="board" data-pic="${i}" aria-label="${t((i?'した':'うえ')+'のえ。ちがうところをタップ', (i?'Bottom':'Top')+' picture. Tap the difference.')}"><svg class="scene" aria-hidden="true" viewBox="0 0 360 162">${pic.svg}</svg></button>`).join('')}</div>
+  <div class="hunt-note" id="spotMsg" aria-live="polite">${run.tries?spotHint():say('どちらの絵をタップしてもいいよ。','Look closely at both pictures.')}</div>
+  <details class="alt" id="wordMode"><summary>${t('ことばでえらぶ','Choose by name')}</summary>
+   <p>${t('どれが かわったかな？','Which item changed?')}</p>
+   <div>${run.spotOrder.map(x=>`<button type="button" class="mini" data-obj="${x}">${a.labels[x][+en]}</button>`).join('')}</div>
+  </details>${linkBack()}
+ </div>`
+}
+function spotHint(){
+ return `<span class="hint-text">${t('ヒント　','Hint · ')}${board(false).clue[+en]}</span>`
+}
+function spotHit(x,y){
+ return board(false).targets.some(([l,top,w,h])=>x>=l&&x<=l+w&&y>=top&&y<=top+h)
+}
+function trySpot(win,button,x,y){
+ if(run.phase!=='spot')return;
+ if(!win){
+  run.tries++;save();
+  $('#spotMsg').innerHTML=spotHint();
+  if(button){
+   const mark=document.createElement('span');
+   mark.className='cross';mark.textContent='×';mark.setAttribute('aria-hidden','true');
+   mark.style.left=(x/3.6)+'%';mark.style.top=(y/1.62)+'%';
+   button.append(mark);setTimeout(()=>mark.remove(),660)
+  }
+  $('#spotMsg').scrollIntoView({block:'nearest'});return;
+ }
+ issue();run.phase='pass';save();
+ const a=board(false);
+ $('#wordMode').open=false;
+ $('#spotMsg').innerHTML=`<strong>${t('みつけた！ ','You found it! ')}${a.answer[+en]}</strong>`;
+ document.querySelectorAll('.board').forEach(el=>{
+  for(const [x,y,w,h] of a.targets){
+   const mark=document.createElement('i');
+   mark.className='ring';mark.style.cssText=`left:${x/3.6}%;top:${y/1.62}%;width:${w/3.6}%;height:${h/1.62}%`;el.append(mark)
+  }
+ });
+ showResultTimer=setTimeout(()=>{nextPhase('pass');celebrate()},850)
+}
+function band(){
+ const {phase}=run;
+ const a=phase==='quiz',b=phase==='spot',done=phase==='pass';
+ return `<div class="band"><span class="badge">${station(g)}</span><span>${read(subject(g))}</span>
+ <span class="step" aria-label="${done?t('クリア','Cleared'):t(b?'２問目':'１問目',b?'Question 2':'Question 1')}"><i class="${a?'current':'checked'}">${a?'1':tick}</i><i class="${b?'current':done?'checked':''}">${done?tick:'2'}</i></span></div>`
+}
+function content(){
+ if(!g)return cover();
+ const phase=run.phase;
+ return `<article class="card t${g} ${phase==='pass'?'success':phase}">${band()}${rehearsal?demoMark():''}${({quiz,right:correct,spot,pass:certificate})[phase]()}</article>`
+}
+function demoMark(){return `<div class="demo-label">${t('練習用 ・ ピースと交換できません','Practice only · Not valid for a piece')}</div>`}
+
+
+const scissors=`<svg viewBox="0 0 40 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 14l15 26M25 14 10 40" stroke-width="4"/><circle cx="11.5" cy="9" r="6.8"/><circle cx="28.5" cy="9" r="6.8"/><circle cx="20" cy="22" r="2.3" fill="#fff" stroke-width="1.7"/></svg>`;
+const down=`<svg viewBox="0 0 24 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="m5 6 7 7 7-7M5 17l7 7 7-7"/></svg>`;
+function ticketBody(showUsed){
+ return `<div class="passbody">
+ <div class="passname">${jigsaw}<span>${t('ピース引換券','Puzzle pass')}</span></div>
+ <div class="passno">${en?'<small>Station</small>':''}<b>${g}</b>${en?'':'<small>番</small>'}</div>
+ ${showUsed?`<div class="stamp">${tick}${t('引換済み','Redeemed')}</div>`:`<div class="passinfo">${rehearsal?t('練習用','Practice'):subject(g)}</div>`}
+ <div class="issued">${showUsed?t('引換','Used'):t('発行','Issued')}　${clock(showUsed?pass.used:pass.issued)}</div></div>`
+}
+function ticket(){
+ const used=pass.used>0;
+ return `<div class="voucher ${used?'used':''}">${ticketBody(used)}${used?'':`<button type="button" class="stub" data-action="cut"><span>${scissors}</span><b>${t('スタッフ用','Staff only')}</b></button>`}</div>`
+}
+function certificate(){
+ const used=pass.used>0;
+ return `<div class="pad award">
+ <div class="winhead">${mascot}<h1 class="win" tabindex="-1">${used?t('ひきかえたよ！','Redeemed!'):say('２問クリア！','Both correct!')}</h1></div>
+ <p class="reveal">${board(false).answer[+en]}</p>
+ ${ticket()}
+ <p class="directions">${used?say('４人でピースを合わせて、絵を完成させよう！','Meet your team and put all four pieces together!'):say('奥のパズル台でスタッフにこの画面を見せて、ピースを１つもらおう！','Show this pass to the staff at the back table to get your piece!')}</p>
+ <button class="mini" type="button" data-action="map">${mapIcon}<span>${say('パズル台の場所','Find the puzzle table')}</span></button>
+ <div class="links">${rehearsal?`<button type="button" data-action="training">${t('もぎりを練習する','Reset practice pass')}</button>`:''}
+ <button type="button" data-action="again">${say('ほかの問題もとく','Play again')}</button></div></div>`
+}
+function staffView(){
+ refreshReceipt();
+ if(!pass||pass.used||run.phase!=='pass')return;
+ const dlg=$('#info');
+ dlg.className='staff t'+g;
+ dlg.innerHTML=`<div class="dialogtop"><h2 id="infoTitle">${t('スタッフ用','Staff only')}</h2>
+ <button type="button" class="cancel">${t('もどる','Cancel')}</button></div>
+ ${rehearsal?demoMark():''}
+ <p class="cutnote">${t('ハサミを点線にそって、下までスライドしてください。','Slide the scissors down the dotted line to tear off the stub.')}</p>
+ <div class="cutbox">
+ <div class="voucher cutting">${ticketBody(false)}
+ <div class="offcut"><b>${t('引換用','Staff')}</b></div>
+ <div class="rail"><div class="seam"></div><span class="end">${down}</span>
+ <button type="button" class="handle" aria-label="${t('下まで動かして引き換える','Slide down to redeem')}">${scissors}</button>
+ </div></div></div>
+ <p class="status" role="status">${t('最後まで切ると引換済みになります。','A full swipe marks this pass as redeemed.')}</p>
+ <button type="button" class="mini keycut" hidden>${t('引き換えを確定する','Confirm redemption')}</button>`;
+ const handle=$('.handle'),rail=$('.rail'),voucher=$('.cutting'),status=$('.status'),confirm=$('.keycut');
+ const stationNumber=g,issued=pass.issued;
+ let id=null,origin=0,distance=0,progress=0,cut=false;
+ function reset(){
+  id=null;progress=0;voucher.classList.remove('dragging');voucher.style.setProperty('--progress','0%');voucher.style.setProperty('--angle','0deg');
+  status.textContent=t('ハサミを下まで動かしてください。','Drag the scissors all the way down.')
+ }
+ function drop(){
+  if(cut||!dlg.open||run.phase!=='pass'||stationNumber!==g)return;
+  const current=readPass();
+  if(!current||current.issued!==issued||current.used){dlg.close();setView();refreshReceipt();return}
+  cut=true;id=null;
+  remember({...current,used:Date.now()});save();
+  voucher.style.setProperty('--progress','100%');
+  voucher.classList.add('torn');handle.disabled=true;confirm.hidden=true;
+  status.textContent=t('引換済み','Redeemed');render();
+  const finish=()=>{
+   if(!dlg.querySelector('.torn'))return;
+   if(dlg.open)dlg.close();
+   dlg.className='';dlg.innerHTML='';
+   if(g===stationNumber&&run.phase==='pass'){render();$('h1').focus({preventScroll:true})}
+  };
+  setTimeout(finish,matchMedia('(prefers-reduced-motion: reduce)').matches?0:520)
+ }
+ const drag=e=>{
+  if(e.pointerId!==id||cut)return;
+  progress=Math.max(0,Math.min(1,(e.clientY-origin)/distance));
+  voucher.style.setProperty('--progress',progress*100+'%');voucher.style.setProperty('--angle',(progress*progress*6)+'deg');
+  status.textContent=progress>=.96?t('指を離して引き換えます。','Release to redeem.'):t('そのまま下までスライド','Keep sliding down.')
+ };
+ handle.onpointerdown=e=>{
+  if(cut||id!==null||e.button!==0||!e.isPrimary)return;
+  e.preventDefault();confirm.hidden=true;
+  id=e.pointerId;origin=e.clientY;distance=Math.max(1,rail.getBoundingClientRect().height);
+  handle.setPointerCapture(id);voucher.classList.add('dragging')
+ };
+ handle.onpointermove=drag;
+ handle.onpointerup=e=>{
+  if(e.pointerId!==id||cut)return;
+  drag(e);
+  if(progress>=.96)drop();else reset()
+ };
+ handle.onlostpointercapture=handle.onpointercancel=e=>{if(e.pointerId===id&&!cut)reset()};
+ handle.onclick=e=>{
+  if(e.detail!==0||e.pointerType||cut)return;
+  confirm.hidden=false;confirm.focus()
+ };
+ confirm.onclick=drop;
+ $('.cancel').onclick=()=>dlg.close();
+ dlg.showModal()
 }
 
 function celebrate(){
@@ -521,17 +1017,28 @@ $('#mapButton').onclick=()=>showInfo(false);
 $('#info').onclick=e=>{if(e.target===$('#info')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
 $('#language').onclick=()=>{en=!en;try{localStorage.setItem('pc-language',t('ja','en'))}catch{}render()};
 $('#home').onclick=()=>navigate(0);
+
 $('#view').onclick=e=>{
  const btn=e.target.closest('button,a');if(!btn||btn.disabled)return;
- const {g:next,a,action}=btn.dataset;
+ const {g:next,a,action,pic,obj}=btn.dataset;
  if(next){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate(Number(next));return}
  if(action==='map'||action==='help')return showInfo(action==='help');
- if(action==='again'&&run?.pass){const lastWin=run;run=start(lastWin);run.lastWin=lastWin;save();render();$('h1').focus({preventScroll:true});return}
- if(action==='pass'&&run?.pass){run=run.lastWin||run;run.solved=true;save();render();return}
- if(a===undefined||!g||run.solved||run.missed.includes(+a))return;
- if(+a===entry().correct){
-  run.solved=true;run.pass=true;delete run.lastWin;save();render();celebrate();$('h1').focus({preventScroll:true})
- }else{
+ if(!g)return;
+ if(action==='training'&&rehearsal&&pass){remember({...pass,issued:Date.now(),used:0});save();render();return}
+ if(action==='again'&&pass){run=start(run);nextPhase('quiz');return}
+ if(action==='pass'&&pass){run.id=pass.id;run.variant=pass.variant;nextPhase('pass');return}
+ if(action==='cut'&&run.phase==='pass')return staffView();
+ if(action==='next'&&run.phase==='right')return nextPhase('spot');
+ if(run.phase==='spot'){
+  if(obj!==undefined)return trySpot(+obj===0);
+  if(pic===undefined)return;
+  if(!e.detail&&!e.pointerType){$('#wordMode').open=true;$('.alt button').focus();return}
+  const bounds=btn.querySelector('svg').getBoundingClientRect(),x=(e.clientX-bounds.left)*360/bounds.width,y=(e.clientY-bounds.top)*162/bounds.height;
+  return trySpot(spotHit(x,y),btn,x,y)
+ }
+ if(a===undefined||run.phase!=='quiz'||run.missed.includes(+a))return;
+ if(+a===entry().correct)nextPhase('right');
+ else{
   run.missed.push(+a);save();btn.disabled=true;btn.querySelector('.num').textContent='×';$('#feedback').innerHTML=hint();
   $('#feedback').scrollIntoView({block:'nearest',behavior:'auto'})
  }
