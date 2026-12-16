@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF9F3">
 <meta name="robots" content="noindex,nofollow">
@@ -417,6 +418,134 @@ dialog.staff{padding:19px 22px 20px;background:#fff;text-align:center;overflow-x
  .quiz .poster{max-width:446px;padding-block:5px}
 }
 
+.live-note{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:18px;font-size:.72rem;line-height:1.5;color:#53534d;font-weight:600}
+.live-note b{font:700 .79rem var(--latin);white-space:nowrap;letter-spacing:.05em}
+.mirrored *{pointer-events:none!important;transition:none!important;animation:none!important}
+.mirrored,.mirrored body{scrollbar-width:none}
+.mirrored ::-webkit-scrollbar{display:none}
+.monitor,.monitor body{background:#18191b;color:#f9f9f5;overflow:hidden;min-height:0}
+.monitor header{display:none}
+.monitor .console{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0 12px max(12px,env(safe-area-inset-bottom));max-width:3000px;margin:auto}
+.deskhead,.deskbrand,.metrics,.panelhead,.channel,.state,.record,.trylinks{display:flex;align-items:center}
+.deskhead{min-height:clamp(50px,7.8vh,76px);gap:clamp(14px,2vw,35px);padding-inline:6px;font-size:14px}
+.deskbrand{gap:10px;margin-right:auto;white-space:nowrap}
+.deskbrand svg,.lockpage svg{width:30px;filter:brightness(0) invert(1)}
+.deskbrand h1{font-size:clamp(16px,1.48vw,27px);line-height:1;font-weight:900;letter-spacing:-.04em}
+.deskbrand span{color:#bdbec0;font-size:12px;border-left:1px solid #55585b;padding-left:14px;margin-left:6px}
+.metrics{gap:1.7em;white-space:nowrap;color:#d3d4d5}
+.metrics b{font:800 1.5em var(--latin);color:white;padding-left:.25em;vertical-align:-.06em}
+.metrics #ready{color:var(--yellow)}
+#wire{display:flex;gap:.5em;align-items:center;font-size:.94em;flex:none}
+#wire:before{content:'';width:.66em;height:.66em;background:#ffda05;border-radius:100%}
+#wire.good:before{background:var(--green)}#wire.bad:before{background:var(--red)}
+#wide,.zoom{display:grid;place-items:center;width:32px;height:32px}
+#wide svg{width:21px}
+.trylinks{justify-content:center;gap:1.8em;font-size:14px;padding-bottom:9px}
+.trylinks a,.lockpage a{color:var(--yellow);text-decoration:underline;text-underline-offset:.18em}
+.wall{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:10px}
+.panel{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0;background:#000;overflow:hidden;container-type:inline-size}
+.panelhead{height:clamp(32px,5.2vh,54px);background:#282a2c;gap:.8em;font-size:clamp(12px,2.3cqw,19px);white-space:nowrap}
+.channel{height:100%;gap:.6em;color:#0e0e0e;background:var(--paint);padding:0 1.12em 0 .8em;clip-path:polygon(0 0,100% 0,calc(100% - .5em) 100%,0 100%)}
+.channel .numeral{width:2.45em}
+.channel h2{margin:0;font-size:1.1em;letter-spacing:.015em;line-height:1;font-weight:900}
+.tag{font:700 .97em var(--latin);letter-spacing:.06em;color:#dbdddf}
+.state{font-weight:760;margin-left:auto;color:#b5b6b7;letter-spacing:.015em;gap:.43em}
+.occupied .state{color:white}.occupied .state:before{content:'';background:var(--paint);border-radius:50%;width:.57em;height:.57em}
+.waiting .state{color:var(--yellow)}.quiet .state{color:#c6c7c8}
+.quiet .state:before{background:#888}
+.pending:empty{display:none}
+.pending{font-size:.9em;background:white;color:black;padding:0 5px;font-weight:800}
+.zoom{height:100%;width:2.6em;font-size:1em}.zoom svg{width:1.1em}
+.zoom:disabled{visibility:hidden}.zoom:hover,#wide:hover{background:#414245}
+.screen{min-height:0;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);position:relative;overflow:hidden}
+.panel:not(.occupied) .screen>*{visibility:hidden}
+.glass{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;justify-items:center;position:relative;overflow:hidden;background:#000;cursor:zoom-in}
+.glass iframe{border:none;pointer-events:none;max-width:none;max-height:none;background:var(--paper);transform-origin:center center;flex:none;display:block}
+.detail{min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow:auto;gap:clamp(7px,2.3vh,26px);padding:2.5cqw 3cqw 2.5cqw 2cqw;background:#101112;font-size:clamp(12px,min(2.42cqw,2.1vh),26px);line-height:1.44}
+.deskquestion{font-size:1.13em;font-weight:800;line-height:1.53}
+.option{display:grid;align-items:center;gap:.65em;grid-template-columns:1.55em 1fr 1.1em;border-top:1px solid #363739;padding:.52em 0;color:#c7c9cb}
+.option b{font:700 .9em var(--latin);text-align:center;border:1px solid #535456;line-height:1.6}
+.option.hit{color:#41ecc0}.option.miss{color:#ff8a78}.option.hit b,.option.miss b{border-color:currentColor}
+.option strong{font:800 1.35em/1 var(--latin)}
+.record{justify-content:space-between;font-size:.95em;color:#e7e8e8}
+.record b{font:700 .88em var(--latin);color:#a7a9ab;letter-spacing:.1em}
+.focusOne .panel:not(.solo){display:none}
+.wall.focusOne{grid-template:1fr/1fr}
+.solo .glass{cursor:zoom-out}.solo .zoom{font-size:22px}
+.lockpage{background:#111;display:grid;place-items:center;min-height:100svh;padding:28px}
+.lockpage div{max-width:435px}.lockpage h1{font-size:clamp(36px,7vw,68px);margin:.22em 0}
+.lockpage p{margin-bottom:28px}
+@container(max-width:434px){
+ .screen{grid-template-columns:1fr}
+ .detail{display:none}
+ .panelhead{gap:5px;font-size:11px}
+ .channel{gap:3px;padding:0 8px 0 5px}
+ .channel .numeral{width:2em}
+ .state{font-size:11px}
+ .zoom{width:25px}
+}
+@container(max-width:306px){
+ .tag,.channel h2,.occupied .state:before{display:none}
+ .pending{font-size:10px;padding:0 3px}
+ .panelhead{gap:3px}
+ .zoom{width:21px}
+}
+@media(max-width:750px),(max-height:555px){
+ .monitor .console{padding:0 5px max(5px,env(safe-area-inset-bottom))}
+ .wall{gap:5px}
+ .deskhead{gap:12px;font-size:12px;min-height:42px}
+ .deskbrand{gap:6px}
+ .deskbrand svg{width:21px}
+ .deskbrand h1{font-size:14px}
+ .deskbrand span{display:none}
+ .metrics{gap:10px}
+ .trylinks{font-size:12px;gap:1em;padding-bottom:6px}
+}
+@media(max-width:550px){
+ .deskhead{gap:9px;padding-inline:3px}
+ .deskbrand h1{font-size:12px}
+ .deskbrand svg{display:none}
+ .metrics{gap:7px;font-size:11px}
+ #wide{display:none}
+ .deskhead #wire{font-size:10px}
+}
+@media(max-width:370px){.deskbrand h1{display:none}.deskbrand svg{display:block}}
+@media(max-height:500px){.panelhead{height:25px}.channel .numeral{width:1.9em}.detail{font-size:11px}}
+
+
+[data-screen=language] .tools{display:none}
+.welcome .legend{display:block;font-size:7.7cqw}
+.welcome .legend small,.greeting span{display:block;font:750 .58em/1.2 var(--latin);letter-spacing:-.02em;margin-top:.2em}
+.greeting{font-size:clamp(24px,3.95vw,64px);font-weight:900;letter-spacing:-.06em;line-height:1.35}
+.greeting span{font-size:.57em;letter-spacing:-.03em;margin-top:.28em}
+.langchoices{display:grid;gap:clamp(12px,2.2vh,25px);margin-block:clamp(24px,5vh,60px) 26px}
+.langchoices button{border:3px solid var(--ink);background:var(--paint);padding:0 6%;display:flex;justify-content:space-between;align-items:center;text-align:left;min-height:clamp(82px,8.3vw,137px);box-shadow:5px 5px 0 var(--ink);font-weight:900;font-size:clamp(26px,3.2vw,52px);letter-spacing:-.04em;line-height:1.18;transition:background .16s,transform .16s,box-shadow .16s}
+.langchoices button:lang(en){font-family:var(--latin);font-size:clamp(31px,3.6vw,58px)}
+.langchoices button rt{font-size:.4em;letter-spacing:.05em}
+.langchoices button svg{position:static;transform:none;width:.85em;height:auto;right:auto;bottom:auto}
+.langchoices button:focus-visible{outline-offset:8px}
+.langchoices button:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+@media(hover:hover){.langchoices button:hover{color:var(--paint);background:#111}}
+@media(max-width:860px){
+ .welcome .poster{padding-block:clamp(14px,3.3vh,35px)}
+ .welcome .legend{font-size:min(6.8cqw,38px);line-height:1.33;margin-top:3.5cqw}
+ .welcome .legend small{font-size:.69em}
+ .greeting{font-size:clamp(26px,7.98vw,46px)}
+ .greeting span{font-size:.62em}
+ .langchoices{gap:16px;margin-block:clamp(22px,3.7vh,40px) 26px}
+ .langchoices button{min-height:clamp(76px,10.7vh,112px);font-size:clamp(26px,7.6vw,41px)}
+ .langchoices button:lang(en){font-size:clamp(29px,8.3vw,46px)}
+}
+@media(max-height:700px) and (max-width:860px){
+ .welcome .poster{padding-block:10px}
+ .welcome .legend{margin-top:2cqw;font-size:min(6.1cqw,30px)}
+ .welcome .legend small{margin:0}
+ .greeting{font-size:clamp(24px,7vw,36px)}
+ .langchoices{margin-block:17px 20px;gap:12px}
+ .langchoices button{min-height:68px;border-width:2px;box-shadow:4px 4px 0 var(--ink)}
+ .welcome .live-note{font-size:.65rem}
+}
+
 </style>
 </head>
 <body>
@@ -441,6 +570,165 @@ const book='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="curr
 const arrow='<svg class="arrow" viewBox="0 0 16 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="m5 4 6 6-6 6"/></svg>';
 const bulb='<svg aria-hidden="true" viewBox="0 0 28 30" fill="none" stroke="#874516" stroke-width="2" stroke-linecap="round"><path d="M10 22c0-4-4-4-4-9a8 8 0 0 1 16 0c0 5-4 5-4 9Z" fill="#ffcd3b"/><path d="M11 25h6m-4 3h2M3 5l2 2m18 0 2-2M14 0v2"/></svg>';
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>';
+
+// Only signed consoles receive progress. The ticket credential stays on the phone.
+const festivalKey={"kty":"EC","x":"aHMBdVqwkr04FJ9c6pwz8kl8wBCAGT4C0KWXEgfNzPY","y":"QyKEV6tA6GS3VlcnSuvEJ2_BjGKpNZ1ArZUdFR8YoT8","crv":"P-256"};
+const opts=new URLSearchParams(location.search);
+const isConsole=opts.has('staff'),isMirror=opts.has('mirror'),trial=opts.get('trial')||'';
+const simulated=!!trial;
+const roomFor=(key,test)=>'pcj4-'+(test?'practice-':'event-')+key.x.slice(0,24);
+const ec={name:'ECDSA',namedCurve:'P-256'},signAlg={name:'ECDSA',hash:'SHA-256'};
+const rsa={name:'RSA-OAEP',hash:'SHA-256'};
+const encodeText=s=>new TextEncoder().encode(s);
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const binary=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const asleep=()=>document.visibilityState==='hidden';
+function relay(room,ondata,status){
+ let ws,retry,attempt=0,closed=false,alive=0;
+ function send(data){
+  if(ws?.readyState===1&&ws.bufferedAmount<65536){ws.send(JSON.stringify(data));return true}
+  return false
+ }
+ function reconnect(){
+  if(closed)return;
+  clearTimeout(retry);const old=ws;ws=null;
+  if(old)old.close();
+  status(false);
+  retry=setTimeout(connect,Math.min(10000,500*2**Math.min(attempt++,5))*(.7+.6*Math.random()))
+ }
+ function connect(){
+  if(closed||ws)return;
+  alive=Date.now();
+  try{ws=new WebSocket('wss://itty.ws/c/'+room+'?echo=true&announce=false')}catch{return reconnect()}
+  const current=ws;
+  ws.onopen=()=>{if(ws===current){alive=Date.now();status(true)}};
+  ws.onmessage=e=>{
+   if(ws!==current||typeof e.data!=='string'||e.data.length>2200)return;
+   try{
+    const box=JSON.parse(e.data),m=box?.message;
+    if(!m||typeof m!=='object')return;
+    alive=Date.now();attempt=0;
+    Promise.resolve(ondata(m)).catch(()=>{})
+   }catch{}
+  };
+  ws.onclose=()=>{if(ws===current)reconnect()};
+  ws.onerror=()=>{if(ws===current)reconnect()}
+ }
+ const tick=setInterval(()=>{
+  if(!ws)return;
+  if(Date.now()-alive>24000)reconnect();
+  else if(Date.now()-alive>12000&&ws.readyState===1)send({hello:1})
+ },4000);
+ function online(){if(!ws){clearTimeout(retry);connect()}else if(Date.now()-alive>18000)reconnect();else send({hello:1})}
+ window.addEventListener('online',online);
+ window.addEventListener('pageshow',online);
+ connect();
+ return {send,close(){closed=true;clearInterval(tick);clearTimeout(retry);window.removeEventListener('online',online);window.removeEventListener('pageshow',online);ws?.close();ws=null}}
+}
+function validFeed(a){
+ if(!Array.isArray(a)||a.length!==15)return false;
+ const [id,n,q,order,missed,p,e,issued,modal,x,y,scroll,cut,rev,away]=a;
+ const choice=v=>Number.isInteger(v)&&v>=0&&v<=2;
+ const range=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
+ return tokenValid(id)&&range(n,4)&&n>0&&range(q,12)&&!!bank[n]?.[q]&&
+  Array.isArray(order)&&order.length===3&&order.every(choice)&&new Set(order).size===3&&
+  Array.isArray(missed)&&missed.length<=2&&missed.every(v=>choice(v)&&v!==bank[n][q].correct)&&new Set(missed).size===missed.length&&
+  range(p,3)&&range(e,2)&&range(issued,8e15)&&range(modal,2)&&range(x,4096)&&range(y,4096)&&x>=240&&y>=200&&
+  range(scroll,15000)&&range(cut,100)&&range(rev,8e15)&&range(away,1)
+}
+function canLink(){
+ return typeof WebSocket!=='undefined'&&!!globalThis.crypto?.subtle&&location.protocol==='https:'
+}
+function watchRound(){
+ if(rehearsal||isMirror||isConsole||!canLink())return;
+ let key=festivalKey;
+ if(simulated){
+  if(!/^[\w-]{43}\.[\w-]{43}$/.test(trial))return;
+  const [x,y]=trial.split('.');key={...key,x,y}
+ }
+ const verifier=crypto.subtle.importKey('jwk',key,ec,false,['verify']);
+ verifier.catch(()=>{});
+ const peers=new Map(),done=new Map();
+ let link=null,prev=null,seq=Date.now()*100,away=false;
+ const bound=(v,min,max)=>Math.min(max,Math.max(min,Math.round(v)));
+ function readScreen(){
+  if(!g||!run||!tokenValid(run.live))return null;
+  const info=$('#info'),modal=info.open?(info.classList.contains('staff')?2:1):0;
+  const pos=modal===2?parseFloat($('.cutting')?.style.getPropertyValue('--progress'))||0:0;
+  return [run.live,g,run.id,run.order.slice(),run.missed.slice(),pass?(pass.used?2:1):0,run.choosing?2:+en,pass?.issued||0,modal,
+   bound(innerWidth,240,4096),bound(innerHeight,200,4096),bound(window.scrollY||0,0,15000),bound(pos,0,100),0,+asleep()]
+ }
+ async function report(peer,s){
+  const raw=encodeText(JSON.stringify(s));
+  if(raw.length>190||Date.now()-peer.at>11500)return;
+  const cipher=await crypto.subtle.encrypt(rsa,peer.key,raw);
+  if(link?.send({to:peer.code,body:b64(cipher)}))peer.sent=Date.now()
+ }
+ function update(peer,s){
+  if(!s||!validFeed(s))return;
+  const out=s.slice();out[13]=seq=Math.max(seq+1,Date.now()*100);
+  report(peer,out).catch(()=>{})
+ }
+ async function receive(msg){
+  if(!msg.n||typeof msg.n!=='string'||!/^[\w-]{342}$/.test(msg.n)||!Number.isSafeInteger(msg.t)||Math.abs(msg.t-Date.now())>180000||
+    typeof msg.sig!=='string'||msg.sig.length!==88)return;
+  const ok=await crypto.subtle.verify(signAlg,await verifier,binary(msg.sig),encodeText('pc4.'+msg.t+'.'+msg.n));
+  if(!ok||!link)return;
+  let peer=peers.get(msg.n);
+  if(!peer){
+   if(peers.size>=8)return;
+   const pub=await crypto.subtle.importKey('jwk',{kty:'RSA',n:msg.n,e:'AQAB'},rsa,false,['encrypt']);
+   peer={key:pub,code:msg.n.slice(0,16),sent:0,seen:0};
+   peers.set(msg.n,peer)
+  }
+  if(peer.seen>=msg.t)return;
+  peer.at=Date.now();peer.seen=msg.t;
+  if(prev&&peer.at-peer.sent>3500)update(peer,prev);
+  for(const d of done.values())if(!d.sent.has(peer.code)){
+   update(peer,d.s);d.sent.add(peer.code)
+  }
+ }
+ function stop(){link?.close();link=null;peers.clear()}
+ function finish(s,phase){
+  const end=s.slice();end[5]=phase;
+  const d={s:end,t:Date.now(),sent:new Set()};
+  done.set(s[0],d);
+  for(const peer of peers.values()){
+   update(peer,end);d.sent.add(peer.code)
+  }
+  for(const ms of [700,2100])setTimeout(()=>{
+   if(done.get(s[0])===d)for(const peer of peers.values())update(peer,end)
+  },ms)
+ }
+ function sync(){
+  if(away)return;
+  const next=readScreen(),now=Date.now();
+  for(const [k,p] of peers)if(now-p.at>11500)peers.delete(k);
+  for(const [k,d] of done)if(now-d.t>15000)done.delete(k);
+  if(prev&&prev[0]!==next?.[0]){finish(prev,3);prev=null}
+  if(next?.[5]===2){
+   if(prev){finish(next,2);prev=null}
+  }else if(next){
+   done.delete(next[0]);
+   if(!link)link=relay(roomFor(key,simulated),receive,open=>{
+    if(open)link.send({hello:1});else{peers.clear();for(const d of done.values())d.sent.clear()}
+   });
+   if(JSON.stringify(prev)!==JSON.stringify(next)){
+    prev=next;
+    for(const p of peers.values())update(p,next)
+   }
+  }
+  if(!prev&&!done.size&&link)stop()
+ }
+ const tick=()=>{try{sync()}catch{}};
+ syncLive=tick;
+ window.addEventListener('pagehide',()=>{away=true;stop()});
+ window.addEventListener('pageshow',()=>{away=false;tick()});
+ document.addEventListener('visibilitychange',tick);
+ setInterval(tick,300);tick()
+}
+let syncLive=()=>{};
+
 const bank=[null,[{"ja":["台所で大きな地震！ 火にかけたおなべは遠くに、じょうぶな机はすぐそばにあるよ。まずどうする？","火をけしに行く","机の下で頭を守る","外に走って出る","ゆれていると、おなべのお湯がこぼれるかも。","まずは机の下で頭を守ろう。火をけすのは、ゆれがおさまってから、安全にできるときだよ。"],"en":["A big quake hits. The stove is across the kitchen and a sturdy table is right next to you. What comes first?","Go turn off the stove","Get under the table and cover my head","Run outside","Hot water might spill from the pot.","Protect your head under the sturdy table. Turn off the stove only after the shaking stops and it is safe to do so."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["バスに立って乗っていたら、地震を知らせる音が！ まずどうする？","後ろの席まで歩く","ドアの前に行く","近くの手すりをにぎる","バスが急に止まったら、何につかまれるかな？","バスは急に止まることがあるよ。近くの手すりや、つりかわにしっかりつかまろう。"],"en":["You are standing on a bus when an earthquake alert sounds. What should you do first?","Walk to a seat in the back","Go to the door","Hold the nearest rail","The bus could stop suddenly. What can you hold on to?","Hold on tight to a nearby rail or strap so you do not fall if the bus stops suddenly."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["本棚を壁にとめたよ。たおれにくくするには、重い本をどこに置く？","下のだん","真ん中のだん","上のだん","おもちゃをつみかさねるとき、重いものをどこに置くとくずれにくいかな？","重い本は下に置くと、たおれにくくなるよ。ドアをふさがない場所に本棚を置こう。"],"en":["Your bookshelf is fixed to the wall. Where should heavy books go to make it more stable?","On the bottom shelf","On the middle shelf","On the top shelf","When you stack toys, where do you put the heavy ones?","Putting heavy books low helps keep the shelf stable. Keep shelves away from exits, too."],"correct":0,"src":"https://www.tfd.metro.tokyo.lg.jp/content/000010483.pdf","publisher":["東京消防庁","Tokyo Fire Department"],"pictures":["low","middle","high"]},{"ja":["エレベーターで上の階に行くとちゅうに、地震のお知らせ！ どこでおりる？","行きたい階","１階にもどってから","いちばん近くで止まれる階","長く乗っていると、とじこめられるかも。","いちばん近くの階で止めて、ドアが開いたらすぐにおりよう。"],"en":["You are going up in an elevator when an earthquake alert sounds. Where should you get out?","At my original stop","Back on the ground floor","At the nearest possible stop","What if the elevator gets stuck?","Stop at the nearest floor and get out as soon as the doors open."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["人がいっぱいのホールで地震！ 上からものが落ちてこない所にいるよ。どうする？","出口にむかって走る","頭を守り、係の人の話を聞く","友だちをさがしに行く","みんながいっせいに出口に行くと、どうなるかな？","出口に人が集まると、おされてころぶかも。頭を守って、係の人の話を聞こう。"],"en":["A quake hits a busy hall. You are safe from falling objects. What do you do?","Run to the exit","Cover my head and listen to staff","Go look for my friends","What happens if everyone rushes to the exit?","A crowd at the exit could knock you over. Protect your head where you are and follow staff instructions."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["道を歩いていたら地震！ 頭を守るなら、どこがいちばん安全？","ものが落ちてこない広場","ブロックの壁のそば","大きな窓のすぐ下","上から落ちたり、たおれたりするものはあるかな？","ブロックの壁がたおれたり、ガラスが落ちたりするよ。壁や窓からはなれ、頭を守ろう。"],"en":["An earthquake hits while you are outside. Which nearby spot is safest to protect your head?","An open space clear of falling objects","Beside a block wall","Under a big window","What could fall on you?","Block walls can collapse and glass can fall. Stay clear of walls and windows and protect your head."],"correct":0,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]}],[{"ja":["駅の前で火事！ 安全な公園から119番に電話したよ。お店の住所がわからないときは？","今いる公園だけを教える","駅の名前とお店の近くの目じるしを言う","自分の家の住所を言う","消防車にきてほしいのは、どこかな？","火事のお店の場所がわかるように、駅の名前や、そばにある建物を伝えよう。"],"en":["A shop by a station is on fire. You call 119 from a safe park. You do not know the shop’s address. What helps most?","Just the name of the park","The station name and a landmark by the shop","My home address","Where do you need the fire truck to go?","Give the station name and a landmark near the fire so firefighters can find the shop."],"correct":1,"src":"https://www.city.saitama.lg.jp/001/011/014/003/p094130.html","publisher":["さいたま市","Saitama City"]},{"ja":["お店で火事！ 近い階段はけむりでいっぱい。遠い階段とそこまでの道は、けむりがないよ。どうする？","近い階段を走っておりる","エレベーターに乗る","けむりのない階段へ","近い道と、けむりのない道。どちらが安全かな？","けむりでいっぱいの場所にははいらないでね。けむりのない道を通って、階段で逃げよう。"],"en":["A shop is on fire. The nearest stairs are full of smoke. Another staircase and the way to it are clear. Which way do you go?","Run down the nearest stairs","Take the elevator","Use the stairs away from the smoke","Is the shortest way always the safest?","Stay out of smoke-filled areas. Take the clear route to the smoke-free stairs."],"correct":2,"src":"https://www.tfd.metro.tokyo.lg.jp/content/000064625.pdf#page=19","publisher":["東京消防庁","Tokyo Fire Department"]},{"ja":["火事で逃げているとき、けむりが近づいてきた！ どんなかっこうで逃げる？","体を低くする","せのびする","まっすぐ立つ","けむりは上にのぼるよ。","ゆかの近くはけむりが少ないよ。体を低くして、けむりのないほうへ逃げよう。"],"en":["Smoke is coming your way as you escape a fire. How should you move?","Stay low","Go up on tiptoe","Stand up straight","Smoke rises.","There is usually less smoke near the floor. Stay low and move away from the smoke."],"correct":0,"src":"https://www.tfd.metro.tokyo.lg.jp/content/000064625.pdf#page=19","publisher":["東京消防庁","Tokyo Fire Department"]},{"ja":["ホテルに着いたら、逃げるための出口が２つあったよ。ねる前にしておくといいのは？","近いほうだけ見に行く","地図の写真だけとる","両方の出口まで歩いてみる","近い出口が使えなくなったらどうしよう？","おうちの人と、２つの出口まで歩いてみよう。ひとつの道が通れなくても、別の道がわかるよ。"],"en":["Your hotel has two emergency exits. What is the best way to get ready before bed?","Find only the closer exit","Just take a photo of the map","Walk to both exits","What if the closer exit is blocked?","Walk both routes with a grown-up. Then you will know another way out if one path is blocked."],"correct":2,"src":"https://www.pref.hiroshima.lg.jp/uploaded/attachment/268850.pdf#page=3","publisher":["広島県","Hiroshima Prefecture"]},{"ja":["モバイルバッテリーから火が出て、逃げて119番に電話したよ。火がきえたように見えたら？","近くでよく見る","さわらず、はなれて待つ","手で外に運ぶ","火がまた出てくることがあるよ。","火がきえたように見えても、またもえることがあるよ。消防の人が来るまで、安全な所で待とう。"],"en":["A power bank caught fire. You got away and called 119. The flames seem to be gone. Now what?","Take a closer look","Stay away and do not touch it","Carry it outside","Could it catch fire again?","A battery can catch fire again. Stay somewhere safe and leave it alone until firefighters arrive."],"correct":1,"src":"https://www.fdma.go.jp/relocation/lithium-ion/accident/","publisher":["総務省消防庁","Fire and Disaster Management Agency"]},{"ja":["服のせなかに火がついた！ 水は近くにないよ。走らずに止まったら、次はどうする？","地面にねて、顔を手で守ってころがる","立ったまま服をふる","服を頭からぬぐ","もえている所を地面にぴったりつけるには？","止まる、地面にねる、ころがる！ 手で顔を守って、右に左にころがり、火をけそう。"],"en":["The back of your shirt catches fire. No water is nearby. You stop moving. What next?","Drop, cover my face and roll","Stand and shake my shirt","Pull the shirt over my head","How could you press the flames against the ground?","Stop, drop and roll! Lie down, cover your face with your hands and roll from side to side to put out the fire."],"correct":0,"src":"https://www.town.kumiyama.lg.jp/0000005744.html","publisher":["久御山町","Kumiyama Town"]}],[{"ja":["海のそばで、弱いゆれが長くつづいたよ。もう動けるけど、警報はまだ。いつ逃げる？","警報が出てから","今すぐ高い所へ逃げる","海の水が引いてから","ゆれが弱くても、長くつづいたのがポイントだよ。","警報が間に合わないこともあるよ。強くゆれたり、弱くても長くゆれたりしたら、すぐ高い所へ逃げよう。"],"en":["You feel gentle shaking for a long time by the sea. You can move safely now. There is no warning yet. When do you leave?","When a warning comes","Go to higher ground now","After the water pulls back","The shaking was gentle, but how long did it last?","Warnings can come too late. Near the sea, move to higher ground right away after strong or long shaking."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/joho/tsunamiinfo.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["川のそばで遊んでいたら、津波の警報！ 海は見えないよ。どこへ逃げる？","川のそばの広場","川にかかる低い橋","川からはなれた高い所","海と川はつながっているよ。","津波は川をのぼってくることもあるよ。海や川からはなれて、すぐに高い所へ逃げよう。"],"en":["A tsunami warning sounds while you play near a river. You cannot see the sea. Where do you go?","A field on the riverbank","A low bridge over the river","High ground away from the river","Rivers connect to the sea.","A tsunami can travel up a river. Move to high ground away from the sea and rivers right away."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["海辺で放送が聞こえないよ。津波から逃げる合図の旗はどれ？","赤と白のチェック","赤と黄色のしま","白い旗に赤い丸","四つの四角がならんでいるよ。","赤と白のチェックもようが「津波フラッグ」だよ。見たらすぐに海からはなれて、高い所へ逃げよう。"],"en":["It is too noisy to hear announcements at a beach in Japan. Which flag tells you to escape a tsunami?","Red and white checks","Red and yellow stripes","A red circle on white","Look for a pattern of four squares.","The red and white checkered flag is Japan’s tsunami signal. Leave the beach and go to higher ground right away."],"correct":0,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/tsunami_bosai_p2.html","publisher":["気象庁","Japan Meteorological Agency"],"pictures":["check","stripe","circle"]},{"ja":["高い所に逃げたよ。津波のあと、海は静かに見える。いつ海に近づいていい？","波が一度引いたら","警報も注意報も終わり、安全とわかったら","３０分たったら","津波は何度も来ることがあるよ。","あとから大きな波が来ることもあるよ。警報や注意報が終わり、安全がわかるまで海に近づかないでね。"],"en":["You escaped to high ground. The sea looks calm again after a tsunami. When can you go back?","When the first wave pulls back","When all alerts end and it is safe","After 30 minutes","Can a tsunami come more than once?","Later waves may be bigger. Stay away until all warnings and advisories are lifted and it is safe to return."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["津波が何度も来るとき、いちばん大きな波はいつ来るの？","かならず１回目","かならず２回目","何回目かは決まっていない","はじめの波が小さくても、次の波はどうかな？","あとから大きな波が来ることがあるよ。警報や注意報が終わるまで、安全な高い所にいよう。"],"en":["A tsunami can bring many waves. Which one will be the biggest?","Always the first one","Always the second one","It could be any of them","What if the first wave is small?","A later wave can be bigger. Stay on high ground until all warnings and advisories are lifted."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["海の近くで大きな地震！ 「海の水が引いてから逃げよう」と言われたよ。どうする？","水が引くのを待たず高い所へ","水が引いてから高い所へ","波の音が大きくなってから逃げる","津波の前に、海の水はいつも引くのかな？","海の水が引かずに津波が来ることもあるよ。動けるようになったら、海を見に行かず、すぐ高い所へ逃げよう。"],"en":["A big quake hits near the beach. A friend says to wait for the sea to pull back. What should you do?","Go uphill as soon as I can move safely","Wait for the water to pull back","Wait until I hear loud waves","Does the sea always pull back before a tsunami?","The sea may not pull back at all. As soon as you can move safely, head to higher ground without going to look."],"correct":0,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]}],[{"ja":["もしものときの水は、１人１日３リットルが目安。飲むほかに、何に使う分かな？","おさらをあらう","ごはんを作る","手をあらう","お米をたくときに使う水は、ごはんの一部になるね。","飲む水と、料理に使う水を合わせて３リットルだよ。手やおさらをあらう水は、別に用意しよう。"],"en":["Plan on 3 liters of emergency water per person per day. Besides drinking, what does that cover?","Washing dishes","Cooking meals","Washing hands","Think about what happens to the water you cook rice in.","The 3 liters are for drinking and cooking. Store extra water for washing hands and dishes."],"correct":1,"src":"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html","publisher":["農林水産省","Ministry of Agriculture, Forestry and Fisheries"]},{"ja":["地震で家の階段が使えなくなるかも。もしものときの水はどこに置く？","１階だけ","２階だけ","１階と２階にわける","１階にいるときも、２階にいるときも、水がほしいよね。","１階と２階に水をわけておくと、階段が通れなくても、今いる階で水が使えるよ。"],"en":["Your stairs might be blocked after an earthquake. Where can your family store water so you can reach it from either floor?","Only downstairs","Only upstairs","On both floors","Could you reach the water without the stairs?","Keeping water on both floors means you can reach some even if you cannot use the stairs."],"correct":2,"src":"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html","publisher":["農林水産省","Ministry of Agriculture, Forestry and Fisheries"]},{"ja":["もしものためにとっておいた水を今日２本飲んだよ。もとの本数にもどすには？","使った２本を買い足す","あと１本だけ買う","全部なくなるまで待つ","いつ地震がきても、同じ数のボトルがあるといいね。","使った分をすぐに買い足すと、水をいつも同じくらい用意しておけるよ。"],"en":["You used two bottles from your emergency supply today. How can you keep the same amount ready?","Replace both bottles","Buy just one bottle","Wait until all the water is gone","You want the same number ready for any day.","Buy replacements for what you use so you always have enough emergency water."],"correct":0,"src":"https://www.city.sanda.lg.jp/kurashi/jogesuido/josuido/suidoukurashi/29808.html","publisher":["三田市","City of Sanda"]},{"ja":["きれいなボトルに、水道の水をためておくよ。空気がはいりにくい入れ方はどれ？","半分まで入れてふたをする","口までいっぱいにしてすぐふたをする","いっぱいにして、一晩ふたを開ける","水がはいっていない所には、何がはいっているかな？","きれいなボトルの口まで水道の水を入れ、すぐにふたをしよう。中に空気が残りにくいよ。"],"en":["How can you store tap water in a clean bottle in Japan with as little air inside as possible?","Half fill it and close it","Fill to the top and close it right away","Fill it and leave it open overnight","What fills the part without water?","Fill the clean bottle right to the top with tap water and close it straight away to keep air out."],"correct":1,"src":"https://www.waterworks.metro.tokyo.lg.jp/kurashi/shinsai/sonae/kumioki","publisher":["東京都水道局","Tokyo Waterworks"],"pictures":["half","full","open"]},{"ja":["１人が１日に飲んだり、料理に使ったりする水は約３リットル。１リットルのボトルなら何本？","１本","２本","３本","１本で１リットル。２本で２リットルだね。","１リットルのボトル３本で、１人の１日分だよ。おうちの人と、水がどこにあるか見てみよう。"],"en":["One person needs about 3 liters of water for drinking and cooking each day. How many 1-liter bottles is that?","One bottle","Two bottles","Three bottles","One bottle holds 1 liter. Two hold 2 liters.","Three 1-liter bottles make a day’s supply for one person. Ask a grown-up where your family keeps water."],"correct":2,"src":"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html","publisher":["農林水産省","Ministry of Agriculture, Forestry and Fisheries"],"pictures":["water1","water2","water3"]},{"ja":["おうちの人と水をもらいに行くよ。水のボトルを運ぶとき、両手があくのはどれ？","リュックに入れてせおう","手さげぶくろに入れて持つ","わきにかかえて持つ","ころびそうになったとき、手を使えるかな？","リュックに入れてせおう。水は重いから、むりをせず、大人といっしょに運んでね。"],"en":["You go to collect water with a grown-up. How can you carry the bottles with both hands free?","Wear a backpack","Carry a shopping bag","Hold them under my arms","Could you use your hands if you tripped?","A backpack keeps both hands free. Water is heavy, so carry only what you can manage with a grown-up."],"correct":0,"src":"https://www.waterworks.metro.tokyo.lg.jp/kurashi/shinsai/kyoten","publisher":["東京都水道局","Tokyo Waterworks"]}]];
 const kana={"台所":"だいどころ","大":"おお","地震":"じしん","火":"ひ","遠":"とお","机":"つくえ","行":"い","下":"した","頭":"あたま","守":"まも","外":"そと","走":"はし","出":"で","湯":"ゆ","安全":"あんぜん","立":"た","乗":"の","知":"し","音":"おと","後":"うし","席":"せき","歩":"ある","前":"まえ","近":"ちか","手":"て","急":"きゅう","止":"と","何":"なに","本棚":"ほんだな","重":"おも","本":"ほん","置":"お","真":"ま","中":"なか","上":"うえ","場所":"ばしょ","階":"かい","長":"なが","開":"あ","人":"ひと","落":"お","所":"ところ","出口":"でぐち","係":"かかり","話":"はなし","聞":"き","友":"とも","集":"あつ","道":"みち","広場":"ひろば","駅":"えき","火事":"かじ","公園":"こうえん","番":"ばん","電話":"でんわ","店":"みせ","住所":"じゅうしょ","今":"いま","教":"おし","名前":"なまえ","目":"め","言":"い","自分":"じぶん","家":"いえ","消防車":"しょうぼうしゃ","来":"く","建物":"たてもの","伝":"つた","階段":"かいだん","通":"とお","体":"からだ","低":"ひく","少":"すく","着":"つ","見":"み","地図":"ちず","写真":"しゃしん","両方":"りょうほう","使":"つか","別":"べつ","待":"ま","運":"はこ","消防":"しょうぼう","服":"ふく","水":"みず","次":"つぎ","地面":"じめん","顔":"かお","右":"みぎ","左":"ひだり","海":"うみ","弱":"よわ","動":"うご","警報":"けいほう","高":"たか","引":"ひ","間":"ま","合":"あ","強":"つよ","川":"かわ","遊":"あそ","津波":"つなみ","橋":"はし","合図":"あいず","旗":"はた","赤":"あか","白":"しろ","黄色":"きいろ","丸":"まる","四":"よっ","四角":"しかく","静":"しず","波":"なみ","一度":"いちど","注意報":"ちゅういほう","終":"お","何度":"なんど","回目":"かいめ","何回目":"なんかいめ","決":"き","小":"ちい","１人":"ひとり","１日":"いちにち","目安":"めやす","飲":"の","分":"ぶん","作":"つく","米":"こめ","一部":"いちぶ","料理":"りょうり","用意":"ようい","今日":"きょう","２本":"にほん","１本":"いっぽん","３本":"さんぼん","買":"か","足":"た","全部":"ぜんぶ","同":"おな","数":"かず","水道":"すいどう","空気":"くうき","入":"い","方":"かた","半分":"はんぶん","口":"くち","一晩":"ひとばん","残":"のこ","約":"やく","何本":"なんぼん","両手":"りょうて","持":"も","大人":"おとな","逃":"に","壁":"かべ","窓":"まど","海辺":"うみべ","放送":"ほうそう","３０分":"さんじゅっぷん","１階":"いっかい","２階":"にかい","備蓄":"びちく","問題":"もんだい","正解":"せいかい","奥":"おく","台":"だい","画面":"がめん","４人":"よにん","１組":"ひとくみ","完成":"かんせい","番号":"ばんごう","１問":"いちもん","会場":"かいじょう","入口":"いりぐち","引換券":"ひきかえけん","絵":"え","休":"やす","選":"えら","考":"かんが","一緒":"いっしょ","受":"う","組":"く","何人":"なんにん","楽":"たの","再挑戦":"さいちょうせん","挑戦":"ちょうせん","復習":"ふくしゅう","読":"よ","合流":"ごうりゅう","場":"ば","取":"と","本数":"ほんすう","１回目":"いっかいめ","２回目":"にかいめ"};
 const words=new RegExp(Object.keys(kana).sort((a,b)=>b.length-a.length).join('|'),'g');
@@ -488,7 +776,7 @@ function newToken(){
  return Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join('')
 }
 function validPass(p,token){
- return p?.token===token && p.g===g && p.demo===rehearsal && Number.isInteger(p.issued) && Math.abs(p.issued)<8e15 &&
+ return p?.token===token && p.g===g && p.demo===rehearsal && !!p.test===simulated && Number.isInteger(p.issued) && Math.abs(p.issued)<8e15 &&
  day(p.issued)===day(Date.now()) && Number.isInteger(p.id) && !!bank[g]?.[p.id] &&
  (p.used===0||Number.isSafeInteger(p.used)&&p.used>0&&p.used<8e15)
 }
@@ -514,11 +802,11 @@ function cleanUp(){
  }catch{}
 }
 function issue(){
- remember({g,token:newToken(),issued:Date.now(),used:0,id:run.id,demo:rehearsal});
+ remember({g,live:run.live,order:run.order.slice(),missed:run.missed.slice(),test:simulated,token:newToken(),issued:Date.now(),used:0,id:run.id,demo:rehearsal});
  run.phase='pass'
 }
 function start(){
- return {v:4,g,day:day(Date.now()),demo:rehearsal,id:rehearsal?0:pick(g),order:shuffle([0,1,2]),missed:[],phase:'quiz'}
+ return {v:4,g,day:day(Date.now()),demo:rehearsal,live:newToken(),choosing:!rehearsal&&!history.state?.skipPick,id:rehearsal?0:pick(g),order:shuffle([0,1,2]),missed:[],phase:'quiz'}
 }
 function validQuiz(r){
  return r?.v===4&&r.phase==='quiz'&&r.g===g&&r.day===day(Date.now())&&r.demo===rehearsal&&
@@ -526,6 +814,7 @@ function validQuiz(r){
 }
 function save(){
  if(!g)return;
+ run.english=en;
  const url=new URL(location.href);
  // The printed QR remains a fresh start. Only a completed round gets a ticket URL.
  if(pass)url.searchParams.set('ticket',pass.token);else url.searchParams.delete('ticket');
@@ -539,15 +828,19 @@ function setView(){
  if(g){
   const token=new URLSearchParams(location.search).get('ticket');
   pass=readPass(token);
-  if(pass)run={v:4,g,day:day(Date.now()),demo:rehearsal,id:pass.id,order:[0,1,2],missed:[],phase:'pass'};
+  if(pass&&typeof history.state?.english==='boolean')en=history.state.english;
+  if(pass)run={v:4,g,day:day(Date.now()),demo:rehearsal,id:pass.id,live:pass.live||newToken(),order:pass.order||[0,1,2],missed:pass.missed||[],phase:'pass'};
   else{
    run=validQuiz(history.state)?history.state:start();
+   if(!tokenValid(run.live))run.live=newToken();
+   if(run.choosing)en=false;else if(typeof run.english==='boolean')en=run.english;
    if(rehearsal)issue()
   }
  }
  save();render()
 }
 function refreshReceipt(){
+ if(isMirror||isConsole)return;
  if(!g)return;
  if(run.day!==day(Date.now()))return setView();
  if(!pass)return;
@@ -563,12 +856,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRec
 function navigate(n){
  const url=new URL(location.href);url.search='';url.hash='';
  if(n)url.searchParams.set('g',n);
+ if(simulated)url.searchParams.set('trial',trial);
  if(rehearsal)url.searchParams.set('demo','1');
  if(url.href===location.href)return;
- try{history.pushState({},'',url)}catch{location.assign(url.href);return}
+ try{history.pushState({skipPick:true},'',url)}catch{location.assign(url.href);return}
  setView()
 }
-cleanUp();
+if(!isMirror&&!isConsole)cleanUp();
 
 function picture(id){
  if(!id)return '';
@@ -593,6 +887,22 @@ function picture(id){
  }
  return `<svg class="choice-art" viewBox="0 0 60 48" aria-hidden="true">${body}</svg>`
 }
+function welcome(){
+ const jp=['','地震','火事','津波','水の備蓄'][g],eng=['','Earthquake','Fire','Tsunami','Water supply'][g];
+ return `<article class="layout t${g} welcome">
+ <div class="flyer"><div class="poster"><div class="ident">
+ ${numberArt(g)}<div class="legend"><span class="sr-only">${g}番 </span><span>${read(jp)}</span><small lang="en">${eng}</small></div></div>
+ ${paperArt(g)}</div>${banner}</div>
+ <div class="paper"><div class="sheet">
+ ${simulated?demoMark():''}
+ <h1 class="greeting">ことばをえらぼう<span lang="en">Choose your language</span></h1>
+ <div class="langchoices">
+ <button type="button" data-lang="ja" lang="ja"><span><ruby>日本語<rt>にほんご</rt></ruby></span>${incline}</button>
+ <button type="button" data-lang="en" lang="en"><span>English</span>${incline}</button></div>
+ <div class="live-note"><span>クイズの進み具合を匿名でスタッフに共有します。<br><span lang="en">Quiz progress is shared anonymously with staff.</span></span><b>#${run.live.slice(-4).toUpperCase()}</b></div>
+ </div></div></article>`
+}
+
 const incline = '<svg class="jump" viewBox="0 0 26 26" aria-hidden="true"><path fill="currentColor" d="M2 19.6 15.6 6H4V1h21v21h-5V10.3L5.8 24.1Z"/></svg>';
 const paperArt=n=>`<span class="iconprint" aria-hidden="true">${art[n]}${art[n]}</span>`;
 const numberArt=n=>`<span class="numeral" aria-hidden="true">${numbers[n]}</span>`;
@@ -603,9 +913,9 @@ function cover(){
  <h1 aria-label="${t('防災クイズ','Safety Quiz')}"><span>${t('<small>ぼうさい</small>防災','Safety')}</span><span>${t('クイズ','Quiz')}</span></h1>
  ${banner}</div>
  <div class="chooser">
- ${rehearsal?demoMark():''}
+ ${rehearsal||simulated?demoMark():''}
  <p class="prompt">${say('自分の番号をえらぼう','Choose your station')}</p>
- <div class="grid">${[1,2,3,4].map(n=>`<a class="team t${n}" href="?g=${n}${rehearsal?'&amp;demo=1':''}" data-g="${n}" aria-label="${station(n)} ${subject(n)}">
+ <div class="grid">${[1,2,3,4].map(n=>`<a class="team t${n}" href="?g=${n}${rehearsal?'&amp;demo=1':simulated?'&amp;trial='+encodeURIComponent(trial):''}" data-g="${n}" aria-label="${station(n)} ${subject(n)}">
  ${numberArt(n)}${paperArt(n)}
  <div class="topic">${read(subject(n))}</div>${incline}</a>`).join('')}</div>
  <button class="how" type="button" data-action="help">${book}<span>${t('あそびかた','How to play')}</span>${arrow}</button>
@@ -624,10 +934,14 @@ function stagePoster(){
  ${heroIcon}</div>${banner}</div>`
 }
 function content(){
+ if(g&&run.choosing&&!pass){
+  document.documentElement.setAttribute('data-screen','language');
+  return welcome()
+ }
  document.documentElement.setAttribute('data-screen',g?(pass?'success':'quiz'):'cover');
  if(!g)return cover();
  return `<article class="layout t${g} ${pass?.used?"used-title":""} ${pass?'success':'quiz'}">${stagePoster()}<div class="paper">
- <div class="sheet">${rehearsal?demoMark():''}${pass?certificate():quiz()}</div></div></article>`
+ <div class="sheet">${rehearsal||simulated?demoMark():''}${pass?certificate():quiz()}${rehearsal||pass?.used?'':`<div class="live-note"><span>${t('クイズの進み具合を匿名でスタッフに共有します','Quiz progress is shared anonymously with staff.')}</span><b>#${run.live.slice(-4).toUpperCase()}</b></div>`}</div></div></article>`
 }
 function demoMark(){return `<div class="demo-label">${t('練習用 ・ ピースと交換できません','Practice · Not redeemable')}</div>`}
 function quiz(){
@@ -655,7 +969,7 @@ function render(){
  $('#language').setAttribute('lang',t('en','ja'));
  $('#view').innerHTML=content();
  $('#confetti').replaceChildren();
- window.scrollTo(0,0);
+ window.scrollTo(0,0);syncLive();
 }
 function showInfo(help){
  const steps=t(['４人で１組。１〜４番に１人ずつわかれよう。','自分の番号のQRを読んで、１問とこう。３つの中から１つえらんでね。','正解したら、奥のパズル台でスタッフに引換券を見せよう。１人１つピースをもらえるよ。','４人でピースを合わせて絵を完成させよう！'],['Form a team of four. Each person goes to a different station.','Scan your QR code and answer one question. Pick one of three answers.','Get it right and show your pass to staff at the back table. Collect one piece per person.','Meet up and join your four pieces to finish the picture!']);
@@ -678,7 +992,7 @@ function ticketBody(showUsed){
  return `<div class="passbody">
  <div class="passname">${jigsaw}<span>${t('ピース引換券','Puzzle pass')}</span></div>
  <div class="identity"><div class="passno"><span class="sr-only">${station(g)}</span>${numberArt(g)}</div>
- ${showUsed?`<div class="stamp">${tick}${t('引換済み','Redeemed')}</div>`:`<div class="passinfo">${art[g]}<span>${rehearsal?t('練習用','Practice'):subject(g)}</span></div>`}</div>
+ ${showUsed?`<div class="stamp">${tick}${t('引換済み','Redeemed')}</div>`:`<div class="passinfo">${art[g]}<span>${rehearsal||simulated?t('練習用','Practice'):subject(g)}</span></div>`}</div>
  <div class="issued">${showUsed?t('引換','Used'):t('発行','Issued')}　${clock(showUsed?pass.used:pass.issued)}</div></div>`
 }
 function ticket(){
@@ -702,7 +1016,7 @@ function staffView(){
  dlg.className='staff t'+g;
  dlg.innerHTML=`<div class="dialogtop"><h2 id="infoTitle">${t('スタッフ用','Staff only')}</h2>
  <button type="button" class="cancel">${t('もどる','Cancel')}</button></div>
- ${rehearsal?demoMark():''}
+ ${rehearsal||simulated?demoMark():''}
  <p class="cutnote">${t('ハサミを点線にそって、下までスライドしてください。','Slide the scissors down the dotted line to tear off the stub.')}</p>
  <div class="cutbox">
  <div class="voucher cutting">${ticketBody(false)}
@@ -724,7 +1038,7 @@ function staffView(){
   const current=readPass();
   if(!current||current.token!==token||current.used){dlg.close();setView();refreshReceipt();return}
   cut=true;id=null;
-  remember({...current,used:Date.now()});save();
+  remember({...current,used:Date.now()});save();syncLive();
   voucher.style.setProperty('--progress','100%');
   voucher.classList.add('torn');handle.disabled=true;confirm.hidden=true;
   status.textContent=t('引換済み','Redeemed');render();
@@ -766,6 +1080,217 @@ function staffView(){
  dlg.showModal()
 }
 
+
+// The console keeps four permanent positions. No issued ticket or phone image is sent.
+function mountMirror(){
+ if(window.parent===window)return;
+ document.documentElement.classList.add('mirrored');
+ const dlg=$('#info');let last='',modal=-1;
+ window.reflectQuiz=s=>{
+  if(!s){if(dlg.open)dlg.close();last='';modal=-1;g=0;run=pass=null;$('#view').replaceChildren();dlg.replaceChildren();return}
+  if(!validFeed(s)||s[5]>1)return;
+  const scene=JSON.stringify(s.slice(0,8));
+  if(last!==scene){
+   if(dlg.open)dlg.close();modal=-1;
+   g=s[1];en=s[6]===1;
+   run={choosing:s[6]===2,id:s[2],order:s[3],missed:s[4],phase:s[5]?'pass':'quiz',live:s[0],day:day(Date.now())};
+   pass=s[5]?{g,issued:s[7],used:0,id:run.id}:null;
+   render();last=scene
+  }
+  if(modal!==s[8]){
+   if(dlg.open)dlg.close();
+   modal=s[8];
+   if(modal===1)showInfo(false);
+   if(modal===2&&pass)staffView()
+  }
+  if(modal===2&&pass){
+   $('.cutting').style.setProperty('--progress',s[12]+'%');
+   $('.cutting').style.setProperty('--angle',6*(s[12]/100)**2+'deg');
+   if(s[12])$('.status').textContent=s[12]===100?t('指を離して引き換えます。','Release to redeem.'):t('そのまま下までスライド','Keep sliding down.')
+  }
+  window.scrollTo(0,s[11])
+ }
+}
+function makeWall(testId){
+ const mount=$('#view');
+ const titles=['','地震','火事','津波','水の備蓄'];
+ const all=[1,2,3,4],rows=new Map(),closed=new Map(),slots=[];
+ const trialLinks=testId?all.map(n=>`<a href="?g=${n}&amp;trial=${testId}" target="_blank" rel="noopener">テスト ${n} ↗</a>`).join(''):'';
+ const expand='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg>';
+ mount.innerHTML=`<section class="console">
+ <div class="deskhead"><div class="deskbrand">${$('#home svg').outerHTML}<h1>${testId?'通信テスト':'防災ピースコネクト'}</h1><span>スタッフ用</span></div>
+ <div class="metrics"><span>挑戦中 <b id="playing">0</b></span><span>引換待ち <b id="ready">0</b></span></div>
+ <div id="wire" role="status">接続中</div>
+ <button type="button" id="wide" aria-label="全画面表示" title="全画面表示">${expand}</button></div>
+ ${testId?`<nav class="trylinks">${trialLinks}</nav>`:''}
+ <div class="wall">${all.map(n=>`<section class="panel t${n}" id="slot${n}">
+ <div class="panelhead"><div class="channel">${numberArt(n)}<h2>${titles[n]}</h2></div>
+ <span class="tag"></span><span class="state">待機中</span><span class="pending"></span>
+ <button type="button" class="zoom" title="拡大する" aria-label="${n}番を拡大">${expand}</button></div>
+ <div class="screen"><div class="glass"><iframe tabindex="-1" inert aria-hidden="true" title="${titles[n]}クイズ画面"></iframe></div>
+ <div class="detail"></div></div></section>`).join('')}</div>
+ </section>`;
+ const fullscreen=$('#wide');
+ if(!document.fullscreenEnabled)fullscreen.hidden=true;
+ fullscreen.onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}
+ };
+ document.addEventListener('fullscreenchange',()=>{fullscreen.title=document.fullscreenElement?'全画面を終了':'全画面表示';fullscreen.setAttribute('aria-label',fullscreen.title)});
+ function toggle(target){
+  const plus=target&&!target.classList.contains('solo');
+  for(const item of slots){
+   const on=plus&&item.el===target;
+   item.el.classList.toggle('solo',!!on);
+   item.zoom.title=on?'4分割に戻す':'拡大する';
+   item.zoom.setAttribute('aria-label',on?'4分割に戻す':item.n+'番を拡大');
+   item.zoom.innerHTML=on?'×':expand
+  }
+  $('.wall').classList.toggle('focusOne',!!plus)
+ }
+ window.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(null)});
+ for(const n of all){
+  const el=$('#slot'+n),find=k=>el.querySelector(k),frame=find('iframe'),glass=find('.glass'),zoom=find('.zoom');
+  const item={n,el,find,frame,glass,zoom,id:'',last:'',data:null,blank:0};
+  slots.push(item);
+  function fit(){
+   const s=item.data;if(!s)return;
+   const w=glass.clientWidth,h=glass.clientHeight;if(!w||!h)return;
+   frame.style.width=s[9]+'px';frame.style.height=s[10]+'px';
+   frame.style.transform='scale('+Math.min(w/s[9],h/s[10])+')';
+  }
+  item.paint=()=>{fit();frame.contentWindow?.reflectQuiz?.(item.data)};
+  frame.onload=item.paint;
+  frame.src='?mirror=1&rev=10'+(testId?'&trial=preview':'');
+  new ResizeObserver(fit).observe(glass);
+  zoom.onclick=()=>toggle(el);
+  glass.onclick=()=>toggle(el)
+ }
+ function drop(item,dark){
+  if(!item.id)return;
+  if(item.el.classList.contains('solo'))toggle(null);
+  item.id='';item.data=null;item.last='';
+  item.el.classList.remove('occupied');item.paint();item.find('.detail').replaceChildren();
+  if(dark){item.blank=Date.now()+850;setTimeout(draw,880)}
+ }
+ function draw(){
+  const now=Date.now();
+  for(const [id,end] of closed)if(now>end.until)closed.delete(id);
+  for(const [id,r] of rows)if(now-r.at>120000)rows.delete(id);
+  const people=Array.from(rows.values());
+  $('#playing').textContent=people.filter(r=>r.s[5]===0).length;
+  $('#ready').textContent=people.filter(r=>r.s[5]===1).length;
+  for(const item of slots){
+   const {n,el,find,zoom}=item;
+   const line=people.filter(r=>r.s[1]===n),current=rows.get(item.id);
+   if(item.id&&!current)drop(item,false);
+   const live=line.find(r=>now-r.at<22000&&!r.s[14]);
+   const head=now<item.blank?null:(current&&now-current.at<22000?current:live||line[0]);
+   const s=head?.s;
+   if(item.id&&s?.[0]!==item.id)drop(item,false);
+   const idle=!!s&&(now-head.at>22000||!!s[14]);
+   const more=line.length-(s?1:0);
+   find('.pending').textContent=more?'次 '+more+'人':'';
+   find('.tag').textContent=s?'#'+s[0].slice(-4).toUpperCase():'';
+   find('.state').textContent=!s?'待機中':idle?(now-head.at>22000?'更新待ち':'離席中'):s[6]===2?'言語選択中':s[8]===2?'引換操作中':s[5]?'引換待ち':s[8]===1?'マップ表示中':s[4].length?'ヒント表示中':'回答中';
+   el.classList.toggle('quiet',idle);el.classList.toggle('waiting',!!s?.[5]);
+   zoom.disabled=!s;
+   if(!s)continue;
+   item.id=s[0];item.data=s;el.classList.add('occupied');
+   const signature=JSON.stringify([...s.slice(0,13),idle]);
+   if(item.last!==signature){
+    item.last=signature;
+    const q=bank[n][s[2]],order=s[3],missed=s[4],answers=missed.concat(s[5]?[q.correct]:[]);
+    const shown=order.map((v,i)=>{
+     const sel=answers.indexOf(v);
+     return `<div class="option ${sel===-1?'':v===q.correct?'hit':'miss'}"><b>${'ABC'[i]}</b><span>${q.ja[1+v]}</span><strong>${sel===-1?'':v===q.correct?'○':'×'}</strong></div>`
+    }).join('');
+    const historyText=answers.map(v=>'ABC'[order.indexOf(v)]+(v===q.correct?' ○':' ×')).join(' → ');
+    find('.detail').innerHTML=s[6]===2?'<p class="deskquestion">言語を選んでいます</p><div class="record">日本語　 /　 English</div>':`<p class="deskquestion">${q.ja[0]}</p><div>${shown}</div>
+     <div class="record"><span>${historyText||'未回答'}</span><b>${s[6]?'EN':'JP'}</b></div>`;
+    item.paint()
+   }
+  }
+ }
+ function accept(s){
+  if(!validFeed(s))return;
+  const id=s[0],now=Date.now(),tomb=closed.get(id),r=rows.get(id);
+  if(tomb&&(tomb.used||tomb.rev>=s[13]))return;
+  if(r&&(r.s[1]!==s[1]||r.s[2]!==s[2]||r.s[13]>=s[13]&&s[5]!==2))return;
+  if(s[5]>=2){
+   closed.set(id,{used:s[5]===2,rev:s[13],until:now+240000});
+   rows.delete(id);
+   const item=slots[s[1]-1];if(item.id===id)drop(item,true)
+  }else{
+   if(!r&&rows.size>=180)return;
+   rows.set(id,{s,at:now})
+  }
+  draw()
+ }
+ function status(state){
+  const wire=$('#wire');wire.textContent=state;wire.className=state==='受信中'?'good':state==='再接続中'?'bad':''
+ }
+ setInterval(draw,2000);
+ draw();return {accept,status}
+}
+async function bootStaff(){
+ document.documentElement.lang='ja';document.documentElement.classList.add('monitor');
+ document.title='スタッフ用｜防災ピースコネクト';
+ const secret=location.hash.slice(1);
+ if(secret)history.replaceState(null,'',location.pathname+location.search);
+ function locked(reason){
+  $('#view').innerHTML=`<div class="lockpage"><div>${$('#home svg').outerHTML}<h1>スタッフ用</h1><p>${reason}</p><a href="?staff=1&amp;trial=1">通信テストを開く ↗</a></div></div>`
+ }
+ if(!canLink())return locked('通信に対応したブラウザで開いてください。');
+ if(window.top!==window)return locked('新しいタブで開いてください。');
+ if(!simulated&&!/^[\w-]{43}$/.test(secret))return locked('スタッフ専用PDFのボタンかQRから開いてください。');
+ let auth,verifyKey=festivalKey,publicKey,privateKey,modulus;
+ try{
+  if(simulated){
+   const pair=await crypto.subtle.generateKey(ec,true,['sign','verify']);
+   auth=pair.privateKey;const {x,y}=await crypto.subtle.exportKey('jwk',pair.publicKey);
+   verifyKey={...festivalKey,x,y}
+  }else auth=await crypto.subtle.importKey('jwk',{...festivalKey,d:secret},ec,false,['sign']);
+  const data=encodeText(newToken());
+  const self=await crypto.subtle.importKey('jwk',verifyKey,ec,false,['verify']);
+  if(!await crypto.subtle.verify(signAlg,self,await crypto.subtle.sign(signAlg,auth,data),data))throw Error('verification');
+  ({publicKey,privateKey}=await crypto.subtle.generateKey({...rsa,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},false,['encrypt','decrypt']));
+  modulus=(await crypto.subtle.exportKey('jwk',publicKey)).n
+ }catch{return locked('専用PDFからもう一度開いてください。')}
+ const wall=makeWall(simulated?verifyKey.x+'.'+verifyKey.y:'');
+ const code=modulus.slice(0,16);
+ let wire=null,last=0,verified=0,online=false,lock=null;
+ async function requestWake(){
+  if(document.hidden||!navigator.wakeLock||lock&&!lock.released)return;
+  try{lock=await navigator.wakeLock.request('screen')}catch{}
+ }
+ async function signal(){
+  const t=Date.now();if(!online||t-last<350)return;
+  last=t;
+  const sig=b64(await crypto.subtle.sign(signAlg,auth,encodeText('pc4.'+t+'.'+modulus)));
+  wire?.send({n:modulus,t,sig})
+ }
+ async function receive(m){
+  if(m.n===modulus&&m.t===last){verified=Date.now();wall.status('受信中');return}
+  if(m.hello===1){signal();return}
+  if(m.to!==code||typeof m.body!=='string'||m.body.length!==344)return;
+  const data=await crypto.subtle.decrypt(rsa,privateKey,binary(m.body));
+  const s=JSON.parse(new TextDecoder().decode(data));
+  if(validFeed(s)){verified=Date.now();wall.status('受信中');wall.accept(s)}
+ }
+ function start(){
+  if(wire)return;
+  wire=relay(roomFor(verifyKey,simulated),receive,open=>{
+   online=open;last=0;verified=0;
+   wall.status(open?'接続中':'再接続中');if(open)signal()
+  });requestWake()
+ }
+ window.addEventListener('pagehide',()=>{online=false;wire?.close();wire=null;lock?.release()});
+ window.addEventListener('pageshow',start);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){requestWake();signal()}});
+ setInterval(()=>{if(online){if(verified&&Date.now()-verified>13000)wall.status('再接続中');signal()}},4000);
+ start()
+}
+
 function celebrate(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const target=$('#confetti');const colors=['#ffda05','#ff553d','#479bff','#00d8a0','#111111'];
@@ -773,12 +1298,18 @@ function celebrate(){
 }
 $('#mapButton').onclick=()=>showInfo(false);
 $('#info').onclick=e=>{if(e.target===$('#info')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
-$('#language').onclick=()=>{en=!en;try{localStorage.setItem('pc-language',t('ja','en'))}catch{}render()};
+$('#language').onclick=()=>{en=!en;save();try{localStorage.setItem('pc-language',t('ja','en'))}catch{}render()};
 $('#home').onclick=()=>navigate(0);
 
 $('#view').onclick=e=>{
  const btn=e.target.closest('button,a');if(!btn||btn.disabled)return;
- const {g:next,a,action}=btn.dataset;
+ const {g:next,a,action,lang}=btn.dataset;
+ if(run?.choosing){
+  if(lang!=='ja'&&lang!=='en')return;
+  en=lang==='en';run.choosing=false;
+  try{localStorage.setItem('pc-language',lang)}catch{}
+  save();render();$('h1').focus({preventScroll:true});return
+ }
  if(next){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate(Number(next));return}
  if(action==='map'||action==='help')return showInfo(action==='help');
  if(!g)return;
@@ -790,11 +1321,15 @@ $('#view').onclick=e=>{
   issue();save();render();celebrate();$('h1').focus({preventScroll:true})
  }else{
   run.missed.push(+a);save();btn.disabled=true;btn.querySelector('.num').textContent='×';$('#feedback').innerHTML=hint();
-  $('#feedback').scrollIntoView({block:'nearest',behavior:'auto'})
+  $('#feedback').scrollIntoView({block:'nearest',behavior:'auto'});syncLive()
  }
 };
-window.addEventListener('popstate',setView);
-setView();
+if(isMirror)mountMirror();
+else if(isConsole)bootStaff();
+else{
+ window.addEventListener('popstate',setView);
+ setView();watchRound()
+}
 </script>
 </body>
 </html>
