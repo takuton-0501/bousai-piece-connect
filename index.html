@@ -1,253 +1,225 @@
 <!DOCTYPE html>
 <html lang="ja">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#aaebff">
+<meta name="theme-color" content="#77d9fd">
 <meta name="robots" content="noindex,nofollow">
 <title>防災ピースコネクト｜防災クイズ</title>
 <style>
-:root{--ink:#193451;--white:#fff;--blue:#b7edff;--ground:#8adc7a;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;color:var(--ink);font-weight:600;line-height:1.5;letter-spacing:.01em;-webkit-text-size-adjust:100%}
-*{box-sizing:border-box}
-body,h1,h2,p{margin:0}body{isolation:isolate;background:#cfedfa;min-height:100svh}
-button,a{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
-button{background:none;border:none;padding:0;letter-spacing:inherit}
-a{text-underline-offset:.22em}button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #6936d2;outline-offset:5px}
-svg{display:block;width:100%;height:auto}b,strong,h1,h2,.bold{font-weight:900}button{transition:transform .16s,box-shadow .16s}
-.bg{z-index:-2;position:fixed;inset:0;overflow:hidden;background:linear-gradient(#9ae3ff 0%,#c3f0ff 55%,#f5ffed 82%)}
-.bg:before{content:"";position:absolute;inset:0;background:radial-gradient(#fff8 1.6px,transparent 1.7px) 0 0/23px 23px;opacity:.44;mask-image:linear-gradient(#000,transparent 60%)}
-.town{width:100%;position:absolute;bottom:-1px;left:0;height:clamp(180px,33svh,365px)}.town svg{height:100%}
-.cloud{position:absolute;width:clamp(100px,16vw,295px);height:clamp(25px,4vw,72px);border-radius:100px;background:white;opacity:.89;box-shadow:inset 0 -6px #ebfbff}
-.cloud:before,.cloud:after{content:"";position:absolute;border-radius:50%;width:42%;aspect-ratio:1;background:white;bottom:23%;left:12%}
-.cloud:after{left:45%;width:35%}
-.c1{top:23%;left:-3%}.c2{top:32%;right:-4%;transform:scale(1.1)}.c3{top:55%;left:10%;transform:scale(.55);opacity:.77}.c4{top:56%;right:14%;transform:scale(.52);opacity:.73}
-.gulls{position:absolute;width:4.6rem;left:19%;top:31%;opacity:.65}.g2{left:auto;right:16%;top:21%;transform:scaleX(-1) scale(.77)}
-header{max-width:1320px;margin:auto;display:flex;justify-content:space-between;align-items:center;height:var(--hh);padding:0 clamp(16px,4vw,54px);gap:10px}
-body{--hh:88px}
-.brand,.tools,.pill,.line,.num,.mini,.badge,.how,.which,.pass,.mapkey{display:flex;align-items:center;justify-content:center}
-.brand{gap:9px;font-size:1.08rem;font-weight:900;letter-spacing:.01em;white-space:nowrap}
-.brand svg{width:38px}.tools{gap:12px}.pill,.how,.mini{background:#fff;border:2.5px solid var(--ink);box-shadow:0 3px var(--ink);min-height:42px;padding:7px 15px;gap:7px;font-size:.94rem;font-weight:800;border-radius:40px}
-.pill svg,.how svg,.mini svg{width:1.25em;flex-shrink:0}
-main{display:flex;align-items:center;justify-content:center;min-height:calc(100svh - var(--hh));padding:12px 20px clamp(40px,8svh,122px)}
-#view{width:100%;display:grid;place-items:center}
-.start{width:min(100%,728px);text-align:center}
-.hero{display:flex;position:relative;align-items:center;justify-content:center;gap:10px;margin:0 auto 14px;padding-right:22px}
-.dog{flex:none;width:clamp(106px,17.6svh,151px);filter:drop-shadow(0px 5px 0px #3b89a42d);transform:rotate(-4deg);transform-origin:bottom center;animation:hello .7s ease-in-out both}
-.title{font-size:clamp(3.8rem,min(7.2vw,10svh),6rem);line-height:1.13;letter-spacing:-.045em;position:relative;font-weight:1000;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:.155em white;filter:drop-shadow(0 5px #26548936);transform:rotate(-2deg);margin:0 10px}
-.title span{color:#fc593f}.title span b{display:inline-block;transform:rotate(7deg) translateY(.04em)}
-.title:before,.title:after{content:"";position:absolute;display:block;background:#ffbf12;clip-path:polygon(50% 0,63% 32%,99% 50%,65% 63%,50% 100%,36% 65%,0 50%,34% 35%);right:-.34em;top:-.19em;height:.39em;width:.39em}
-.title:after{right:-.53em;top:.27em;width:.23em;height:.23em;background:white}
-.prompt{font-size:1.23rem;letter-spacing:.05em;font-weight:800;display:flex;align-items:center;justify-content:center;gap:15px;margin:0 auto clamp(18px,3.1svh,32px)}
-.prompt:before,.prompt:after{content:"";width:3.5px;border-radius:10px;height:20px;background:var(--ink);transform:rotate(-27deg)}
-.prompt:after{transform:rotate(27deg)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px;width:100%}
-.t1{--c:#ffcb42;--edge:#e69a2b;--wash:#fff4c9}.t2{--c:#ff7c69;--edge:#e05249;--wash:#ffe7dc}.t3{--c:#63c9fc;--edge:#279ece;--wash:#e1f5ff}.t4{--c:#56d6aa;--edge:#1bb18b;--wash:#daf8ed}
-.team{isolation:isolate;text-decoration:none;background:var(--c);border:3.5px solid var(--ink);box-shadow:inset 0 5px #ffffff50,inset 0 -8px var(--edge),0 5px var(--ink);border-radius:29px;position:relative;display:flex;align-items:center;justify-content:space-between;padding:14px 21px 20px 25px;min-height:clamp(118px,17svh,154px);text-align:left;overflow:hidden;transition:transform .18s,box-shadow .18s}
-.team:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#ffffff66 1.9px, transparent 2px) 100% 0/13px 13px;mask-image:linear-gradient(90deg,transparent 28%,#000)}
-.team:after{content:"";position:absolute;top:8px;left:17px;width:14%;height:5px;border-radius:18px;background:#ffffffa6}
-.team .pic{width:37%;max-width:119px;flex-shrink:0;filter:drop-shadow(0px 4px 0px #1934511c)}
-.team .name{display:flex;align-items:baseline;gap:6px;font-size:1.65rem;font-weight:900;line-height:1.07;margin-bottom:7px;white-space:nowrap}
-.num{font:1000 2.13rem/1 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;width:1.55em;height:1.55em;border-radius:50%;background:white;box-shadow:0 3px #28446238;border:2.5px solid var(--ink)}
-.topic{font-size:1.21rem;font-weight:900;white-space:nowrap;margin-left:3px}
-.how{display:inline-flex;margin:clamp(28px,4.2svh,45px) auto 0;font-size:1rem;padding:11px 24px;gap:10px}
-.how svg{width:24px}
-.card{background:#fff;box-shadow:0 6px var(--ink),0 12px 0 #2844621a;border:3px solid var(--ink);border-radius:30px;text-align:center;width:min(100%,535px);overflow:hidden}
-.band{background:var(--c);display:flex;align-items:center;gap:16px;justify-content:center;padding:12px 20px 14px;border-bottom:3px solid var(--ink);font-size:1.28rem;font-weight:900;background-image:radial-gradient(#ffffff60 1.8px,transparent 2px);background-size:16px 16px}
-.badge{background:white;border:2.5px solid var(--ink);border-radius:50px;font-weight:900;font-size:1.04rem;padding:4px 15px;white-space:nowrap}
-.pad{padding:20px clamp(20px,4vw,35px) 29px}
-.qpic{width:clamp(80px,15svh,134px);margin:0 auto 10px;position:relative;isolation:isolate}
-.qpic:after{content:"";position:absolute;width:117%;height:90%;border-radius:50%;background:var(--wash);transform:rotate(-12deg);left:-9%;top:8%;z-index:-1}
-.question{font-size:clamp(1.22rem,3vw,1.53rem);letter-spacing:.015em;line-height:1.53;word-break:auto-phrase;text-wrap:balance}
-.lead{font-size:1rem;margin-top:8px;color:#476176;font-weight:600}
-.answers{display:grid;gap:15px;margin-top:21px}
-.choice{display:flex;gap:15px;align-items:center;text-align:left;border-radius:18px;font-size:1.16rem;font-weight:800;background:#fff;border:2.5px solid var(--ink);padding:12px 16px;box-shadow:0 4px var(--ink);min-height:67px}
-.choice .num{background:var(--wash);font-size:1.12rem;width:2em;height:2em;flex-shrink:0;border-width:2px;box-shadow:none}
-.choice[disabled]{background:#f1f2f5;color:#506579;box-shadow:0 2px #8694a2;border-color:#8694a2;cursor:default}
-.choice[disabled] .num{border-color:#8694a2;background:white}
-.hint{background:var(--wash);padding:13px 15px;border-radius:17px;margin-top:22px;line-height:1.6;text-align:left}
-.hint b{display:block;font-size:1.08rem}
-.success .pad{padding-top:14px}
-.winhead{display:flex;align-items:center;justify-content:center;gap:10px;margin:3px auto 16px}
-.winhead .dog{width:clamp(84px,14svh,123px)}
-h1.win{font-size:clamp(2rem,5vw,3rem);color:#00815e;font-weight:1000;line-height:1.25;transform:rotate(-3deg)}
-.explain{font-size:1.04rem;line-height:1.7;text-align:left;max-width:410px;margin:0 auto;word-break:auto-phrase}
-.claim{position:relative;border-radius:20px;margin:18px auto 0;padding:14px;background:var(--wash);border:2px dashed var(--ink)}
-.claim .proof{font-size:1.42rem;font-weight:900;display:flex;align-items:center;justify-content:center;gap:7px}
-.claim svg{width:37px}
-.claim p{font-weight:700;font-size:1rem;margin:5px auto 13px;text-wrap:balance}
-.mini{margin:auto;min-height:42px}.links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;margin:18px auto 0}
-.links button,.ref{font-size:.88rem;text-underline-offset:4px;text-decoration:underline;font-weight:700;min-height:40px;display:flex;align-items:center}
-.fireworks{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:3}
-.fireworks i{width:11px;height:17px;position:absolute;top:-45px;animation:drop 2.35s ease-in forwards}
-dialog{color:inherit;background:#fffdf5;border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px var(--ink);width:min(440px,92vw);max-height:90svh;padding:24px;overflow:auto}
-dialog::backdrop{background:#10294277;backdrop-filter:blur(4px)}
-.dialogtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:12px}.dialogtop h2{font-size:1.42rem}
-.close{background:#fff;border:2.5px solid;border-radius:50%;width:42px;height:42px;flex-shrink:0;display:grid;place-items:center}.close svg{width:22px}
-ol{padding:0;margin:0 0 18px;list-style:none;display:grid;gap:13px}
-li{display:flex;gap:11px;align-items:center;font-size:1rem;font-weight:700}
-li .num{flex-shrink:0;font-size:1rem;width:2em;height:2em;background:#ffdf61;border-width:2px;box-shadow:none}
-.floor{border:3px solid #587692;background:#e5f7ff;border-radius:17px;display:grid;grid-template-columns:1fr 1fr;gap:10px 15%;padding:14px 13px 20px;text-align:center;position:relative}
-.goal{grid-column:1/3;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px;font-weight:900;margin:0 3% 5px;border-radius:13px;background:#fff;border:2px solid var(--ink)}
-.goal svg{width:30px}
-.marker{display:flex;gap:5px;justify-content:center;align-items:center;padding:7px 2px;background:var(--c);font-weight:900;border:2px solid var(--ink);border-radius:14px}
-.marker svg{width:35px}.marker.here{outline:3px solid #193451;outline-offset:3px}
-.entry{grid-column:1/3;position:absolute;background:#fffdf5;padding:1px 14px;justify-self:center;bottom:-14px;left:50%;transform:translateX(-50%);font-weight:800;border-radius:20px;white-space:nowrap}
-.mapnote{margin:25px 0 0;font-size:1rem;line-height:1.65;text-align:center}
-@keyframes hello{0%{transform:rotate(-13deg) scale(.85)}55%{transform:rotate(5deg) scale(1.04)}100%{transform:rotate(-4deg)}}
-@keyframes drop{100%{transform:translate(var(--dx),112svh) rotate(670deg)}}
-@media(hover:hover){button:not(:disabled):hover,.team:hover{transform:translateY(-3px)}.choice:not(:disabled):hover{background:var(--wash)}}
-button:active:not(:disabled),.team:active{transform:translateY(3px);box-shadow:none}
-:lang(en) .title{font-size:clamp(3rem,min(6.2vw,9svh),5rem);letter-spacing:-.04em}
-:lang(en) .name{font-size:1.32rem;gap:9px;align-items:center}
-:lang(en) .topic{font-size:1.15rem}
-:lang(en) .question{font-size:1.3rem;line-height:1.4}
-@media(max-height:755px){body{--hh:68px}.hero{margin-bottom:9px}.team{padding-block:10px 16px}.team .pic{max-width:99px}main{padding-top:15px;padding-bottom:35px}.pad{padding-top:13px;padding-bottom:22px}.qpic{width:87px}}
-@media(max-width:760px){
-body{--hh:72px}.town{height:23svh;min-height:126px;max-height:215px;width:118%;left:-9%}
-.brand{font-size:.94rem;gap:6px}.brand svg{width:32px}.tools{gap:9px}.pill{padding:6px 12px;min-height:39px;font-size:.88rem;border-width:2px}
-.hero{gap:0;padding-right:12px}.title{font-size:10vw}.dog{width:20vw}
-.prompt{font-size:1.08rem;gap:10px}.grid{gap:18px 15px}
-.team{min-height:115px;border-radius:22px;padding:14px 13px 19px}.team .name{font-size:1.4rem}.num{font-size:1.79rem}.topic{font-size:1.05rem}
-:lang(en) .name{font-size:1.13rem}:lang(en) .topic{font-size:.99rem}
-:lang(en) .title{font-size:8.4vw}.gulls{display:none}
-}
-@media(max-width:560px){
-body{--hh:66px}.brand{font-size:.86rem;gap:5px;letter-spacing:-.025em}.brand svg{width:29px}.tools{gap:7px}header{gap:6px;padding:0 13px}.pill{padding:6px 10px;gap:5px;font-size:.875rem}
-#mapButton{width:41px;padding:5px}#mapButton span{display:none}#mapButton svg{width:22px}
-main{padding:10px 16px max(42px,7svh)}.hero{margin-bottom:19px}.dog{width:min(24vw,118px)}.title{font-size:11.2vw;margin:0 4px}
-:lang(en) .title{font-size:9.8vw}.prompt{font-size:1rem;margin-bottom:18px;letter-spacing:.02em}.prompt:before,.prompt:after{height:16px;width:3px}
-.grid{gap:17px 14px}.team{flex-direction:column;min-height:0;justify-content:center;gap:2px;padding:12px 8px 16px;text-align:center;border-width:3px;border-radius:22px;box-shadow:inset 0 4px #ffffff50,inset 0 -6px var(--edge),0 4px var(--ink)}
-.team:after{display:none}.team .pic{width:clamp(65px,10.8svh,94px);order:-1}.team>div:first-child{display:flex;flex-direction:column;align-items:center}
-.team .name{font-size:1.22rem;gap:4px;align-items:center;margin:3px 0}.team .num{font-size:1.52rem;border-width:2px}.topic{font-size:1rem;margin:1px 0 0}
-.how{margin-top:26px;font-size:.95rem;padding:8px 19px}
-.cloud{transform:scale(.95)}.c1{left:-9%;top:19%}.c2{top:31%;right:-16%}.c3{top:62%;left:-13%}.c4{right:-13%}
-.town{height:21svh;width:152%;left:-26%}.town svg{width:100%}
-.band{font-size:1.12rem;gap:10px}.pad{padding:18px 18px 23px}.question{font-size:1.26rem}.qpic{width:clamp(89px,14.7svh,128px)}
-.choice{padding:11px 12px;min-height:63px;font-size:1.05rem;gap:11px}.choice .num{font-size:1.03rem}.lead{font-size:.97rem}
-.explain{font-size:1rem}.claim{padding:13px 10px 17px}.claim .proof{font-size:1.22rem}.claim p{font-size:.96rem}
-:lang(en) .question{font-size:1.19rem}:lang(en) .win{font-size:1.89rem}
-dialog{padding:18px}.floor{gap:10px 12%}.marker{font-size:.94rem}.marker svg{width:27px}}
-@media(max-width:365px){header{padding:0 9px}.brand{font-size:.77rem}.brand svg{width:25px}.pill{padding:5px 8px}.prompt{font-size:.91rem}.pad{padding-inline:12px}.topic{font-size:.94rem}.team .pic{width:68px}.marker svg{display:none}:lang(en) .topic{font-size:.87rem}.band{gap:8px}.badge{padding:3px 11px}.winhead .dog{width:75px}}
-@media(max-height:700px) and (max-width:560px){main{padding-bottom:26px}.hero{margin-bottom:9px}.team .pic{width:62px}.how{margin-top:22px}.qpic{width:78px}.answers{margin-top:17px}.pad{padding-top:13px}.winhead .dog{width:74px}.winhead{margin-bottom:9px}.claim{margin-top:10px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.fireworks{display:none}}
 
-ruby{ruby-align:center}
-rt{font-weight:600;font-size:.55em;line-height:1.1;letter-spacing:0}
-#view{grid-template-columns:minmax(0,1fr)}
-.question:lang(ja),.choice:lang(ja),.hint:lang(ja),.claim p:lang(ja),.explain:lang(ja),dialog li:lang(ja){line-height:1.94}
-.choice{min-width:0;padding:11px 15px;gap:12px;line-height:1.45}
-.choice-art{flex:none;width:56px;margin-left:auto}
-.choice:disabled .choice-art{opacity:.52}
-.hint b{margin-bottom:4px}
-.band{padding-block:12px;line-height:1.75}
-.band .badge{line-height:1.4}
-.qpic{width:clamp(70px,12svh,107px)}
-h1:focus{outline:none}
-.claim .proof{font-size:1.34rem;line-height:1.65}
-.claim p{margin-top:10px}
-.claim .mini{line-height:1.65}
-.claim .mini svg{width:22px}
-:lang(ja) .mini,:lang(ja) .proof{gap:2px}
-.claim svg{flex:none;margin-right:6px}
-.claim .proof svg{width:34px}
-.pass-return{display:flex;align-items:center;justify-content:center;margin:22px auto 0;font-weight:800;text-decoration:underline;text-underline-offset:4px;min-height:44px;}
-.pass-return svg{width:28px;margin-right:8px}
-.links{margin-top:14px;gap:4px 20px}
-:lang(ja) .links button{line-height:1.85}
-.card .pad{padding-bottom:23px}
-.card.success .pad{padding-bottom:15px}
-.explain{max-width:none}
-.topic{line-height:1.55}
-:lang(en) .marker{font-size:.92rem}
-:lang(en) .floor{column-gap:9%}
-:lang(en) .team .name{font-size:1.1rem;align-items:center}
-.prompt{line-height:1.75}
-.winhead .dog{width:clamp(80px,13svh,114px)}
-@media(max-width:560px){
- .prompt{font-size:clamp(.88rem,4.12vw,1.1rem);gap:7px}
- .prompt:lang(en){font-size:.95rem;line-height:1.45;max-width:310px;text-wrap:balance}
- .team .pic{width:clamp(62px,9.6svh,90px)}
- .team .topic{margin-top:6px}
- .team .name{margin:3px 0}
- .card .pad{padding:14px 16px 25px}
- .answers{gap:13px;margin-top:17px}
- .choice{padding:10px 11px;gap:9px;min-height:61px}
- .choice .num{font-size:.98rem}
- .choice-art{width:48px}
- .question{font-size:1.17rem}
- .question:lang(ja){font-size:1.2rem;line-height:1.91}
- .claim .proof{font-size:1.18rem}
- .claim .proof svg{width:30px}
- .claim .mini{font-size:.95rem;padding:7px 13px}
- .hint{font-size:.98rem}
- .claim{padding:14px 10px 18px}
- .card.success .pad{padding-bottom:11px}
- .winhead{margin:7px auto 15px}
- .links{gap:2px 14px}
- :lang(en) .marker svg{width:23px}
- :lang(en) .floor{padding-inline:9px;column-gap:6%}
- .floor{margin-top:4px}
+:root{
+ --ink:#142f50;--navy:#103768;--blue:#1069bd;--orange:#f4502e;--paper:#fffcf5;
+ --display:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+ --rounded:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;
+ --digits:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+ --head:clamp(205px,31svh,352px);--bar:74px;--seam:clamp(14px,3svh,29px);
+ color:var(--ink);font:600 100%/1.65 var(--display);background:var(--paper);
+ -webkit-text-size-adjust:100%;color-scheme:light
 }
-@media(max-height:710px){
- .qpic{width:61px;margin-bottom:6px}
- .choice{min-height:55px;padding-block:9px}
- .winhead .dog{width:72px}
- .answers{margin-top:14px;gap:12px}
- .card .band{padding-block:9px}
- .claim{margin-top:12px}
- .winhead{margin-bottom:11px}
- .winhead h1{font-size:2rem}
- .claim .proof{font-size:1.1rem}
+:root[data-screen=cover]{--head:clamp(275px,39svh,468px)}
+:root:lang(en){--display:var(--digits);--rounded:var(--digits)}
+*,*:before,*:after{box-sizing:border-box}
+body,h1,h2,p,ol{margin:0}body{min-height:100svh;isolation:isolate}
+button,a{color:inherit;font:inherit;letter-spacing:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;text-decoration:none}
+button{background:none;border:none;padding:0}button:disabled{cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #7445df;outline-offset:4px}h1:focus{outline:none}
+svg{display:block;width:100%;height:auto;flex:none}
+ruby{ruby-align:center}rt{font-size:.54em;letter-spacing:0;line-height:1;font-weight:600}
+button,.team{transition:transform .14s,box-shadow .2s,background-color .15s}
+:where(button:not(:disabled),.team):active{transform:scale(.97)}
+.t1{--paint:#ffbf23;--color:#8b4803;--soft:#fff0bf;--edge:#efc76a;--wash:#fff8dd}
+.t2{--paint:#ff775a;--color:#b03720;--soft:#ffdfd5;--edge:#f1ae9e;--wash:#fff0eb}
+.t3{--paint:#57b8f5;--color:#115d9b;--soft:#d6efff;--edge:#93ccee;--wash:#edf8ff}
+.t4{--paint:#50cbaa;--color:#00684f;--soft:#d3f5e8;--edge:#8dd7be;--wash:#edfbf5}
+.scenery{position:absolute;top:0;left:0;z-index:-1;background:#92e2ff;height:var(--head);width:100%;overflow:hidden;pointer-events:none}
+.scenery svg{width:max(100%,calc(3.42857 * var(--head)));max-width:none;height:100%;position:absolute;left:50%;transform:translateX(-50%)}
+header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;max-width:1400px;padding:0 clamp(18px,3.7vw,62px);margin:auto;height:var(--bar);z-index:3}
+.brand,.tools,.tool,.how,.mini,.dialogtop,.close,.num,.goal,.marker,.mapnote,.station,.cancel{display:flex;align-items:center;justify-content:center}
+.brand{gap:7px;font-size:1.04rem;font-weight:900;letter-spacing:-.04em;color:#143e6d;white-space:nowrap;min-height:44px}
+.brand span{paint-order:stroke fill;-webkit-text-stroke:3.2px #fff;filter:drop-shadow(0 1px 1px #2b72a727)}
+.brand svg{width:34px;filter:drop-shadow(0 2px 1px #16578022)}
+.tools{gap:10px}
+.tool{gap:6px;font-size:.9rem;font-weight:700;color:var(--ink);height:42px;padding:0 15px;background:#fffe;box-shadow:0 2px 6px #185e8520;border-radius:40px}
+.tool svg{width:21px}
+#language{font-family:var(--digits)}
+#language:lang(ja){font-family:var(--display)}
+.poster{height:var(--head);overflow:hidden;position:relative}
+.cast{position:relative;height:100%;width:min(100%,calc(2.02 * var(--head)));margin:auto;container-type:inline-size}
+.character{position:absolute;right:9%;width:min(34%,calc(.76 * var(--head)));bottom:-5%;transform:rotate(3deg)}
+.character .dog{transform-origin:50% 85%;animation:greet .55s .07s both cubic-bezier(.28,1.28,.55,1)}
+.dog .eyes{transform-origin:210px 241px;animation:blink 6.8s infinite}
+.dog .paw{transform-origin:409px 380px;animation:wave 4.3s .61s infinite}
+.dog .happy{display:none}
+.success .dog .eyes{display:none}
+.success .dog .happy{display:inline}
+.success .dog .paw{animation-iteration-count:2}
+@keyframes greet{from{transform:translateY(32%) rotate(7deg);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes blink{0%,46%,49%,90%,93%,100%{transform:scaleY(1)}47.5%,91.5%{transform:scaleY(.07)}}
+@keyframes wave{0%,24%,100%{transform:rotate(14deg)}6%,18%{transform:rotate(5deg)}12%{transform:rotate(18deg)}}
+.rays,.glint,.curious{position:absolute}
+.glint{width:17%;right:4%;top:3%;animation:twinkle 4s 1s infinite}
+@keyframes twinkle{0%,45%,100%{transform:scale(1)}18%{transform:scale(.72) rotate(14deg)}30%{transform:scale(1.1)}}
+.rays{width:24%;top:3%;right:-3%;transform:rotate(9deg)}
+.success .character .glint{top:29%;left:-13%}
+.curious{right:1%;top:-4%;font:1000 9.5cqw/1 var(--digits);color:var(--navy);-webkit-text-stroke:.16em white;paint-order:stroke fill;transform:rotate(12deg);filter:drop-shadow(0 .055em #156da43b)}
+.lettering,.scene-label{position:absolute;left:6%;width:49%;text-align:center;top:55%;color:#133f78;transform:translateY(-50%) rotate(-5deg)}
+.lettering{font:1000 14.6cqw/.99 var(--display);letter-spacing:-.06em;filter:drop-shadow(0 .058em #2663994a)}
+.lettering span,.word>span{display:block;paint-order:stroke fill;-webkit-text-stroke:.165em white;white-space:nowrap}
+.lettering span{position:relative}
+.topline small{display:block;font-size:.236em;letter-spacing:.32em;line-height:1.04;padding-left:.27em;-webkit-text-stroke:.25em white;margin-bottom:.1em}
+.lettering .topline{left:-5%;z-index:1}
+.lettering .lowline{font-size:1.04em;color:#ef4f2a;letter-spacing:-.09em;left:3%;margin-top:-.01em}
+.lowline i{display:inline-block;font-style:normal;transform-origin:bottom center}
+.lowline i:first-child{transform:rotate(-5deg)}
+.lowline i:last-child{transform:rotate(6deg)}
+.lettering .rays{top:3%;right:-2%;width:18%;transform:rotate(13deg)}
+:lang(en) .lettering{font-family:var(--digits);font-size:13.7cqw;letter-spacing:-.055em;line-height:.94;left:4%}
+:lang(en) .lettering .lowline{font-size:1.1em;letter-spacing:-.04em;left:5%}
+:lang(en) .lettering .rays{right:-6%;top:-20%}
+:lang(en) .lettering span{-webkit-text-stroke:.14em white}
+.scene-label{top:calc(51% + var(--bar)*.25);left:6%;width:48%;transform:translateY(-50%) rotate(-3deg)}
+.station{gap:.4em;width:max-content;min-width:4.05em;background:var(--paint);margin:0 auto .3em;border-radius:50px;padding:.14em .8em .14em .36em;font-size:clamp(1rem,4cqw,1.33rem);line-height:1.17;font-weight:900;box-shadow:0 2px 0 #1c558328;border:3px solid white}
+.station .micro-icon{width:1.65em}
+.word{color:#123c71;line-height:1.48;font-size:11.7cqw;font-weight:900;white-space:nowrap;filter:drop-shadow(0 .06em #21568433);position:relative}
+.word rt{font-size:.34em;letter-spacing:.07em;-webkit-text-stroke:.27em white;paint-order:stroke fill;font-weight:900;line-height:1.14}
+.t4 .word{font-size:9.8cqw}
+:lang(en) .word{font-size:7.15cqw;line-height:1.2;font-family:var(--digits);letter-spacing:-.04em}
+:lang(en) .station{font-size:clamp(.94rem,3.9cqw,1.19rem);margin-bottom:.56em}
+.success .word{font-size:12cqw;color:#008358;letter-spacing:-.03em}
+.success .word .glint{left:-1%;top:0;width:13%}
+.success .word:lang(en){font-size:8.1cqw}
+.used-title .word{font-size:9.7cqw}
+.paper{position:relative;background:var(--paper);padding:clamp(13px,2.7svh,32px) clamp(19px,5.5vw,44px) max(29px,env(safe-area-inset-bottom));min-height:calc(100svh - var(--head))}
+.paper:before{content:"";position:absolute;bottom:calc(100% - 1px);width:100%;height:var(--seam);left:0;border-radius:55% 55% 0 0/100% 100% 0 0;background:var(--paper);pointer-events:none}
+.choose,.sheet{margin:auto;max-width:940px;text-align:center;position:relative}
+.sheet{max-width:610px}
+.prompt{font:800 1.35rem/1.92 var(--rounded);display:flex;align-items:center;justify-content:center;gap:19px;margin-bottom:clamp(15px,2.7svh,25px);letter-spacing:.05em}
+.prompt:before,.prompt:after{content:"";display:block;width:25px;height:3px;background:var(--orange);border-radius:6px;transform:rotate(58deg)}
+.prompt:after{transform:rotate(-58deg)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.team{position:relative;border-radius:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--soft);box-shadow:0 5px 0 var(--edge);padding:21px 10px 17px;gap:8px;isolation:isolate;overflow:hidden}
+.team:before{content:"";position:absolute;background:radial-gradient(#fff9 1.5px,transparent 1.65px) 0 0/11px 11px;width:57%;height:73%;right:0;top:0;mask-image:linear-gradient(-135deg,black 5%,transparent 61%);z-index:-1}
+.team .pic{width:clamp(74px,11.8svh,116px);transition:transform .25s;filter:drop-shadow(0 4px 0 #43577d15)}
+.number{position:absolute;left:9%;top:0;width:39px;height:43px;display:flex;align-items:baseline;justify-content:center;gap:1px;line-height:1;padding-top:7px;background:var(--paint);color:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
+.number strong{font:950 1.25rem/1 var(--digits)}
+.number small{font-size:.7rem;font-weight:900}
+.topic{font:800 1.32rem/1.74 var(--rounded);letter-spacing:.045em}
+.topic:lang(en){font:800 1.11rem/1.7 var(--digits);letter-spacing:0}
+.arrow{width:14px;flex:none}
+.team .arrow{position:absolute;right:9%;bottom:13.7%;width:12px;color:var(--color)}
+.how,.mini,.cancel{min-height:48px;gap:8px;font:700 1rem/1.7 var(--rounded);padding:6px 17px}
+.how{margin:clamp(19px,3.9svh,40px) auto 0;color:var(--navy)}
+.how>svg:first-child,.mini>svg:first-child{width:21px}
+.how .arrow,.mini .arrow{width:11px;margin-left:3px}
+@media(hover:hover){
+ .team:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--edge)}
+ .team:hover .pic{transform:rotate(-5deg) scale(1.06)}
+ .tool:hover{background:white;transform:translateY(-1px)}
+ .mini:hover,.how:hover{color:var(--blue)}
 }
-@media(max-width:365px){
- .card .pad{padding-inline:11px}
- .prompt{font-size:.86rem}
- .choice-art{width:40px}
- .choice{font-size:1rem}
- .question:lang(ja){font-size:1.1rem}
- .claim .proof{font-size:1.04rem}
- .claim{padding-inline:6px}
- .claim .mini{font-size:.9rem}
- :lang(en) .team .name{font-size:.98rem}
- .claim .proof svg{width:25px}
-}
+.team:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 
 
-.band{gap:12px;padding-inline:20px}
-.demo-label{background:#762461;color:#fff;font-size:.88rem;padding:6px 8px;line-height:1.55;font-weight:800;letter-spacing:.015em;text-align:center}
-.start .demo-label{margin-bottom:12px;border-radius:20px}
-.award .winhead{margin:0 0 7px}
-.award .dog{width:clamp(72px,11svh,96px)}
-.award h1.win{font-size:clamp(1.66rem,6.6vw,2.2rem);line-height:1.65;white-space:nowrap}
-.voucher{display:flex;position:relative;--tab:clamp(64px,23%,88px);margin:0 auto;isolation:isolate;width:100%;max-width:400px}
+/* Question and choices */
+.quiz .character{transform:rotate(9deg)}
+.quiz .dog{animation:none}
+.quiz .dog .paw{animation:none}
+.question{font:800 clamp(1.25rem,2.1vw,1.5rem)/1.93 var(--rounded);text-align:center;letter-spacing:.018em;word-break:auto-phrase;text-wrap:balance}
+.question rt,.answer-text rt,.explain rt,.directions rt{font-family:var(--display);color:#415670}
+.question:lang(en){font:800 1.38rem/1.35 var(--digits);letter-spacing:-.005em}
+.answers{display:grid;margin-top:clamp(22px,3.5svh,32px);gap:15px}
+.choice{display:flex;align-items:center;text-align:left;gap:18px;width:100%;min-width:0;min-height:76px;padding:13px 22px 13px 16px;background:white;border:1.5px solid #d5dee6;box-shadow:0 3px #cedae1,0 6px 14px #1b537607;border-radius:20px;transition:box-shadow .2s,border-color .2s,transform .14s}
+.choice .num{width:42px;height:42px;font:900 1.23rem/1 var(--digits);background:var(--soft);border-radius:50%;color:var(--color);flex:none}
+.answer-text{font:750 1.18rem/1.85 var(--rounded);letter-spacing:.02em;word-break:auto-phrase;overflow-wrap:anywhere}
+.answer-text:lang(en){font:700 1.15rem/1.4 var(--digits);letter-spacing:0}
+.choice .arrow{margin-left:auto;color:#889db0;width:13px}
+.choice-art{width:60px;margin-left:auto;flex:none}
+.choice-art+.arrow{margin-left:0}
+@media(hover:hover){.choice:hover:not(:disabled){border-color:var(--edge);box-shadow:0 4px var(--edge);transform:translateY(-2px)}.choice:hover:not(:disabled) .arrow{color:var(--color)}}
+.choice:active:not(:disabled){transform:translateY(3px);border-color:var(--edge);box-shadow:0 1px var(--edge);background:var(--wash)}
+.choice:disabled{background:#f0efeb;border-color:#e1e1de;color:#727880;box-shadow:none}
+.choice:disabled .num{background:#dededb;color:#6b737a}
+.choice:disabled .choice-art{opacity:.4}
+.choice:disabled .arrow{visibility:hidden}
+.hint{margin:20px auto 0;text-align:left;display:flex;gap:17px;align-items:baseline;padding:12px 15px;line-height:1.88;font-size:1rem;border-radius:17px;background:#fff0c9;color:#653917;animation:arrive .24s both}
+.hint b{display:flex;align-items:center;gap:6px;flex:none;color:#743c10}
+.hint svg{width:22px}
+.hint:lang(en){line-height:1.44}
+@keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.fireworks{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:6}
+.fireworks i{width:8px;height:13px;position:absolute;top:-30px;animation:fall 1.9s ease-in forwards}
+@keyframes fall{0%{opacity:.96}66%{opacity:.91}100%{transform:translate(var(--dx),95svh) rotate(620deg);opacity:0}}
+/* Paper pass */
+.demo-label{padding:7px 10px;background:#793262;border-radius:9px;color:white;font-size:.88rem;text-align:center;margin:0 auto 16px;max-width:440px}
+.success .sheet{max-width:520px}
+.explain,.directions{max-width:470px;margin:0 auto;font:700 1.07rem/1.9 var(--rounded);word-break:auto-phrase;text-wrap:balance}
+.explain:lang(en),.directions:lang(en){font:650 1.04rem/1.43 var(--digits)}
+.explain{margin-bottom:20px}
+.voucher{--tab:23%;display:flex;position:relative;isolation:isolate;width:100%;max-width:405px;margin:0 auto;filter:drop-shadow(0 4px 0 #1b39551a) drop-shadow(0 6px 10px #103b6310)}
 .voucher>*{flex:none}
-.passbody,.stub,.offcut{border:2.5px solid var(--ink);box-shadow:0 4px var(--ink);background:var(--c);overflow:hidden}
-.passbody{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#ffffffac 1.4px,transparent 1.5px) left top/13px 13px,var(--wash);width:calc(100% - var(--tab));padding:15px 2px 11px;border-radius:18px 13px 13px 18px;border-right:none;text-align:center}
-.passname{display:flex;align-items:center;justify-content:center;gap:6px;font-size:1.17rem;font-weight:900}
-.passname svg{width:28px;flex:none}
-.passno{display:flex;align-items:baseline;justify-content:center;line-height:1;gap:5px;margin:2px 0 4px}
-.passno b{font-size:4.45rem;font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;letter-spacing:-.03em;font-weight:1000}
-.passno small{font-size:1.25rem;font-weight:900}
-.passinfo{background:#fff;border:2px solid var(--ink);border-radius:50px;font-weight:900;font-size:1rem;line-height:1.55;padding:1px 14px}
-.issued{font:700 .79rem/1.3 ui-rounded,system-ui,sans-serif;color:#3d5569;margin-top:10px;font-variant-numeric:tabular-nums}
-.stub,.offcut{border-radius:13px 18px 18px 13px;border-left:2.5px dashed var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;width:var(--tab);background-image:repeating-linear-gradient(135deg,#fff2 0 6px,transparent 6px 12px);gap:9px;padding:10px 3px}
-.stub:focus-visible,.handle:focus-visible{outline-offset:-4px}
-.stub span{height:39px;width:39px;background:white;border:2px solid;border-radius:50%;display:grid;place-items:center}
+.passbody,.stub,.offcut{position:relative;overflow:hidden;border-radius:17px 9px 9px 17px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.passbody{border:1px solid #172f4c15;border-right:2px dashed #18345255;background:linear-gradient(0deg,#ffffff8c,#fff0),var(--wash);width:calc(100% - var(--tab));padding:14px 8px 12px;gap:8px}
+.passbody:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;background:radial-gradient(var(--paint) .95px,transparent 1.15px) center/9px 9px;mask-image:linear-gradient(113deg,black,transparent 38%,transparent 65%,black)}
+.passname{display:flex;position:relative;align-items:center;justify-content:center;gap:8px;font-size:1.13rem;letter-spacing:.025em;font-weight:900}
+.passname svg{width:22px;transform:rotate(-14deg);color:var(--color)}
+.identity{display:flex;align-items:center;justify-content:center;gap:20px;width:100%;position:relative}
+.passno{display:flex;gap:4px;align-items:baseline;line-height:1}
+.passno b{font:1000 4.4rem/1 var(--digits);letter-spacing:-.05em;color:var(--navy)}
+.passno small{font-size:1.15rem;font-weight:900}
+.passno:lang(en){flex-direction:column;align-items:center;gap:0}
+.passno:lang(en) small{font-size:.82rem}
+.passno:lang(en) b{font-size:3.57rem}
+.passinfo{font-size:.88rem;display:grid;place-items:center;gap:1px;line-height:1.33}
+.passinfo svg{width:50px}
+.issued{font:650 .78rem/1.5 var(--digits);letter-spacing:.035em;color:#506277;font-variant-numeric:tabular-nums}
+.stub,.offcut{border-radius:9px 17px 17px 9px;width:var(--tab);background:repeating-linear-gradient(-50deg,#ffffff1c 0 6px,transparent 6px 13px),var(--paint);gap:9px;min-height:166px}
+.stub span{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--ink)}
 .stub svg{width:23px}
-.stub b,.offcut b{writing-mode:vertical-rl;text-orientation:upright;font-size:1rem;letter-spacing:.11em;line-height:1.3}
-.stub b:lang(en),.offcut b:lang(en){writing-mode:horizontal-tb;text-orientation:mixed;letter-spacing:.01em;font-size:.94rem}
-.used .passbody{width:100%;border-radius:17px;border-right:2.5px dashed var(--ink);background:#eff5f5}
-.used .passno b{font-size:3.25rem}
-.stamp{display:flex;align-items:center;gap:6px;color:#08704f;border:3px solid;border-radius:10px;padding:3px 15px;transform:rotate(-4deg);font-weight:1000;letter-spacing:.08em;font-size:1.35rem;background:#fff}
-.stamp svg{width:23px}
-.award .directions{margin:19px auto 14px;line-height:1.95;text-wrap:balance;word-break:auto-phrase;font-size:1rem}
-.award .directions:lang(en){line-height:1.53}
-.award .mini{padding:8px 17px;font-size:.95rem;line-height:1.7}
-.award .mini svg{width:22px}
-.award .links button{min-height:44px}
+.stub b,.offcut b{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.12em;font-size:1rem;line-height:1.28;font-weight:800}
+.stub b:lang(en),.offcut b:lang(en){writing-mode:horizontal-tb;text-orientation:mixed;max-width:4em;letter-spacing:0;font:bold .96rem/1.16 var(--digits)}
+.stub:active{transform:none}
+.stub:focus-visible,.handle:focus-visible{outline-offset:-4px}
+.used .passbody{width:100%;background:#f3f4ec;border-radius:17px 0 0 17px;border-right-color:#89968c;gap:12px}
+.used .passbody:before{display:none}
+.used .passno b{font-size:3.26rem}
+.stamp{display:flex;align-items:center;gap:6px;color:#00815d;border:3px solid;border-radius:8px;padding:4px 12px;transform:rotate(-5deg);font-weight:900;font-size:1.25rem;line-height:1.45;background:#fff9;letter-spacing:.04em}
+.stamp svg{width:21px}
+.directions{margin:21px auto 12px;max-width:394px;font-size:.97rem}
+.mini{padding:10px 19px;border-radius:36px;background:#e4f2fb;color:#134e84;margin:auto;min-height:48px}
+.links{display:flex;align-items:center;justify-content:center;margin-top:10px}
+.links:empty{margin:0}
+.links button,.ref{min-height:44px;display:flex;align-items:center;justify-content:center}
+.ref{color:#53687a;font-weight:500;text-decoration:underline;font-size:.81rem;text-underline-offset:.18em}
+.links button{font-size:1rem;font-weight:800;text-decoration:underline;text-underline-offset:.24em}
+.links button ruby{display:inline}
+.award{animation:arrive .35s both}
+dialog{background:var(--paper);color:var(--ink);border:none;box-shadow:0 18px 64px #02234642;border-radius:28px;width:min(440px,calc(100% - 32px));padding:24px;max-height:91svh;overscroll-behavior:contain}
+dialog[open]{animation:arrive .19s both}
+dialog::backdrop{background:#0e2d50a3;backdrop-filter:blur(4px)}
+.dialogtop{justify-content:space-between;gap:8px;margin-bottom:17px}
+.dialogtop h2{font:800 1.3rem/1.5 var(--rounded)}
+.close,.cancel{background:#e9eef2;min-height:42px;border-radius:25px;font-size:.93rem}
+.close{width:42px}
+.close svg{width:22px}
+ol{margin:0;padding:0 0 17px;list-style:none;display:grid;gap:14px}
+li{display:flex;align-items:center;gap:12px;font-size:.97rem;line-height:1.88;font-weight:600}
+li:lang(en){line-height:1.4}
+li .num{width:32px;height:32px;border-radius:50%;flex:none;font:900 1rem/1 var(--digits);color:white;background:var(--navy)}
+.floor{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px 18%;padding:18px 14px 30px;text-align:center;border-radius:18px;background:#e4f2f8;border:2px solid #c7e1ea;isolation:isolate}
+.floor:before{content:"";position:absolute;height:58%;bottom:2%;left:calc(50% - 2px);border-left:4px dotted #8fb5cb;z-index:-1}
+.marker{gap:5px;padding:9px 4px;border-radius:13px;background:var(--soft);font-weight:800}
+.marker svg{width:34px}
+.marker.here{outline:3px solid var(--color);outline-offset:3px}
+.goal{grid-column:1/3;gap:9px;padding:8px 12px;border-radius:14px;background:#155d60;color:white;width:94%;margin:auto;font-weight:800}
+.goal svg{width:24px;transform:rotate(-12deg);color:#ffda66}
+.entry{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:2px 19px;border-radius:40px;font-size:.94rem;line-height:1.86;white-space:nowrap}
+.mapnote{display:block;text-align:center;font-size:.96rem;margin:28px 0 0;line-height:1.85;text-wrap:balance}
+
 dialog.staff{padding:19px 22px 20px;background:#fff;text-align:center;overflow-x:hidden;overscroll-behavior:contain}
 .staff .dialogtop{margin:0 auto 10px}
-.cancel{font-weight:800;min-height:42px;line-height:1.3;border:2px solid;border-radius:24px;padding:6px 15px;font-size:.94rem}
-.staff .demo-label{margin:0 -22px 10px}
+.cancel{font-weight:800;min-height:42px;line-height:1.3;border:0;border-radius:24px;padding:6px 15px;font-size:.94rem}
+.staff .demo-label{margin:0 auto 12px}
 .cutnote{line-height:1.68;font-weight:700;word-break:auto-phrase;text-wrap:balance}
 .cutbox{padding:34px 0 30px}
 .cutting{--progress:0%;--tab:26%;--track:calc(100% - 6px);user-select:none;-webkit-touch-callout:none}
@@ -255,11 +227,11 @@ dialog.staff{padding:19px 22px 20px;background:#fff;text-align:center;overflow-x
 .offcut{position:relative;border-left:0;transform-origin:bottom left;transform:rotate(var(--angle,0deg));padding-left:16px}
 .rail{width:60px;position:absolute;top:3px;left:calc(100% - var(--tab) - 30px);height:var(--track);touch-action:none;z-index:1}
 .seam{width:7px;left:calc(50% - 4.5px);height:var(--progress);position:absolute;background:white}
-.handle{width:58px;height:58px;position:absolute;top:calc(var(--progress) - 29px);left:1px;background:var(--ink);color:white;box-shadow:0 3px 0 #072135,0 0 0 3px white;display:grid;place-items:center;border-radius:50%;touch-action:none;cursor:grab;transition:top .17s}
+.handle{width:58px;height:58px;position:absolute;top:calc(var(--progress) - 29px);left:1px;background:var(--ink);color:white;box-shadow:0 3px 0 #072135,0 0 0 3px white;display:grid;place-items:center;border-radius:50%;touch-action:none;cursor:grab;transition:none}
 .handle svg{width:32px;pointer-events:none}
 .dragging .handle{transition:none;cursor:grabbing}
 .dragging .handle:active:not(:disabled){box-shadow:0 0 0 3px white}
-.rail .end{display:grid;position:absolute;bottom:-10px;left:13px;width:34px;height:47px;border-radius:16px;background:white;border:2px solid;place-items:center;pointer-events:none}
+.rail .end{display:grid;position:absolute;bottom:-10px;left:13px;width:34px;height:47px;border-radius:16px;background:white;border:0;place-items:center;pointer-events:none}
 .end svg{width:23px;animation:point 1.5s ease-in-out infinite}
 @keyframes point{50%{transform:translateY(4px)}}
 .torn .offcut{animation:tear .47s ease-in both}
@@ -267,112 +239,334 @@ dialog.staff{padding:19px 22px 20px;background:#fff;text-align:center;overflow-x
 @keyframes tear{0%{transform:translateX(5px)}100%{opacity:0;transform:translate(85%,65%) rotate(24deg)}}
 .status{font-size:.9rem;line-height:1.5;color:#374e62;text-wrap:balance}
 .keycut{margin-top:14px}
+
+/* Handheld and compact layouts */
+.staff .passbody{padding-inline:4px 17px;min-height:172px}
+.staff .identity{gap:12px}
+.staff .passno b{font-size:3.7rem}
+.staff .passinfo svg{width:43px}
+.staff .passname{font-size:1rem}
+.staff .handle{transition:none}
+.staff .handle:active{transform:none}
+.staff .offcut{padding-left:12px}
+.staff .demo-label{margin:0 auto 10px}
+.staff .voucher{filter:drop-shadow(0 3px 3px #173c5a15)}
 [hidden]{display:none!important}
-@media(max-width:560px){
- .band{padding:10px 14px;gap:10px}
- .badge{padding:3px 11px}
- .band:lang(en){font-size:1rem;gap:6px;padding-inline:10px}
- .band:lang(en) .badge{font-size:.87rem}
- .passname{font-size:1.05rem;gap:4px}
- .passname svg{width:24px}
- .award .directions{font-size:.95rem}
- .award .links{margin-top:10px}
+@media(max-width:920px){
+ .grid{gap:15px}
+ .team{padding-inline:6px}
+ .number{left:8%;width:34px;height:39px;padding-top:6px}
+ .number strong{font-size:1.17rem}
+ .topic{font-size:1.16rem}
+ .topic:lang(en){font-size:1rem}
+ .team .arrow{right:8%;width:10px}
+ .team .pic{width:82px}
+}
+@media(max-width:760px){
+ :root{--bar:66px;--head:clamp(198px,min(31svh,65vw),280px)}
+ :root[data-screen=cover]{--head:clamp(228px,min(35svh,74vw),340px)}
+ header{padding-inline:18px}
+ .brand{font-size:.9rem;gap:5px}
+ .brand svg{width:30px}
+ .tool{font-size:.86rem;height:40px;padding:0 12px}
+ .tools{gap:8px}
+ #mapButton span{display:none}
+ #mapButton{padding:0;width:40px}
+ .character{width:min(38%,calc(.74 * var(--head)));right:7%;bottom:-4.2%}
+ .lettering{top:54%;font-size:14.9cqw}
+ .choose{max-width:478px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 14px}
+ .team{padding:14px 8px 13px;gap:5px;border-radius:21px;box-shadow:0 4px 0 var(--edge)}
+ .team .pic{width:clamp(65px,10svh,89px)}
+ .topic{font-size:1.18rem;letter-spacing:.055em;line-height:1.72}
+ .topic:lang(en){font-size:1.03rem;line-height:1.78}
+ .team .arrow{width:11px;right:9%;bottom:17%}
+ .team:lang(en) .arrow{right:7%;bottom:16%}
+ .prompt{font-size:1.18rem;gap:12px}
+ .how{margin-top:clamp(19px,3.1svh,30px)}
+ .question{font-size:1.26rem}
+ .question:lang(en){font-size:1.22rem}
+ .answers{gap:15px;margin-top:clamp(18px,3.1svh,27px)}
+ .choice{gap:14px;padding:12px 16px 12px 13px;min-height:70px;border-radius:18px}
+ .choice .num{width:38px;height:38px;font-size:1.1rem}
+ .choice .arrow{width:11px}
+ .answer-text{font-size:1.1rem}
+ .answer-text:lang(en){font-size:1.06rem}
+ .hint{font-size:.97rem;display:block}
+ .hint b{margin-bottom:4px}
+ .explain{font-size:1rem}
+ .directions{font-size:.96rem}
+ .paper{padding-top:clamp(11px,2.35svh,23px)}
+ .mini,.how{font-size:.96rem}
+ dialog{padding:20px}
+ .floor{gap:18px 13%}
+ .marker svg{width:30px}
+ .marker:lang(en){font-size:.87rem}
+}
+@media(max-width:500px){
+ :root{--bar:64px}
+ .header{gap:4px}
+ .scene-label{width:47%;left:6%}
+ .character{width:min(39%,calc(.75 * var(--head)));right:6%}
+ .question{font-size:1.22rem;letter-spacing:0;line-height:1.95}
+ .answer-text{font-size:1.065rem;letter-spacing:0}
+ .answer-text:lang(en){font-size:1.03rem}
+ .choice{gap:12px;padding:12px 15px 12px 12px}
+ .choice-art{width:52px}
+ .passname{font-size:1.04rem}
+ .voucher{max-width:360px}
+ .passno b{font-size:3.92rem}
+ .identity{gap:15px}
+ .passinfo:lang(en){font-size:.79rem}
+ .directions{max-width:320px}
+ .staff .passinfo{font-size:.8rem}
+ .choice:has(.choice-art) .arrow{display:none}
+ .prompt:after,.prompt:before{width:19px}
 }
 @media(max-width:365px){
- .band{gap:8px;padding-inline:10px;font-size:1rem}
- .band:lang(en){font-size:.91rem}
- .band:lang(en) .badge{font-size:.82rem;padding-inline:7px}
- .passname{font-size:.92rem}
- .passname svg{width:21px}
- .award .winhead h1{font-size:1.44rem}
- .award .dog{width:62px}
- .staff .cutting .passbody{padding-right:8px}
- dialog.staff{padding:16px}
- .cutnote{font-size:.94rem}
+ header{padding-inline:11px}
+ .brand{gap:4px;font-size:.8rem;letter-spacing:-.06em}
+ .brand svg{width:27px}
+ .tool{padding-inline:9px;gap:4px;font-size:.81rem}
+ .tool svg{width:18px}
+ .tools{gap:6px}
+ .paper{padding-inline:15px}
+ .team{padding:13px 5px 11px}
+ .team .pic{width:65px}
+ .topic:lang(en){font-size:.93rem}
+ .team:lang(en) .arrow{right:5%}
+ .topic{font-size:1.07rem}
+ .question{font-size:1.12rem}
+ .choice{gap:10px;min-height:63px}
+ .choice .num{width:34px;height:34px;font-size:1rem}
+ .answer-text,.answer-text:lang(en){font-size:1rem}
+ .choice-art{width:43px}
+ .marker:lang(en) svg{width:21px}
+ .floor{padding-inline:9px;gap:15px 8%}
+ dialog{padding:16px}
+ .station{font-size:.92rem}
+ .passname{font-size:1rem}
+ .passname svg{width:19px}
+ .passno b{font-size:3.6rem}
+ .passinfo svg{width:43px}
+ .staff .passbody{padding-inline:0 10px}
+ .staff .passname{font-size:.89rem;gap:4px}
+ .staff .issued{letter-spacing:0;font-size:.74rem}
+ .staff .passno b{font-size:3.1rem}
+ .staff .passinfo:lang(en){font-size:.73rem}
+ .staff .identity{gap:8px}
+ dialog.staff{padding:15px}
 }
-@media(max-height:710px){
- .award .dog{width:62px}
- .passbody{padding-block:10px}
- .passno b{font-size:3.68rem}
- .award .directions{margin:15px 0 10px}
- .card .award{padding-block:10px 7px}
- .award .links{margin-top:6px}
+@media(max-height:740px){
+ :root{--bar:61px;--head:clamp(174px,30svh,220px);--seam:15px}
+ :root[data-screen=cover]{--head:clamp(197px,34svh,251px)}
+ .paper{padding-top:12px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+ .prompt{margin-bottom:14px}
+ .answers{gap:12px;margin-top:16px}
+ .choice{min-height:62px;padding-block:9px}
+ .how{margin-top:19px}
+ .question{font-size:1.16rem}
+ .explain{font-size:.96rem;margin-bottom:14px}
+ .passbody{gap:6px;padding-block:10px}
+ .stub,.offcut{min-height:148px}
+ .directions{margin-block:15px 8px}
+ .links{margin-top:4px}
+ .staff .dialogtop{margin-bottom:8px}
+ .cutnote{font-size:.91rem}
 }
-@media(max-height:490px){
- dialog.staff{padding-block:9px}
- .staff .dialogtop{margin-bottom:4px}
- .staff .dialogtop h2{font-size:1.05rem}
- .cutnote,.status{font-size:.82rem}
- .cutting .passbody{min-height:136px;padding:6px 8px 5px 2px}
- .cutting .passno b{font-size:2.4rem}
- .cutting .issued{margin-top:6px}
- .cutbox{padding-block:27px}
- .staff .cancel{min-height:34px}
-}
-
-
 @media(max-height:625px){
- dialog.staff{padding-block:12px}
- .staff .dialogtop{margin-bottom:7px}
- .staff .demo-label{font-size:.79rem;letter-spacing:0;line-height:1.4}
- .staff .cutnote{font-size:.92rem;line-height:1.45}
- .staff .status{font-size:.82rem}
- .staff .cutting .passbody{min-height:156px}
+ .team .pic{width:55px}
+ .team{padding-block:9px;gap:3px}
+ .prompt{font-size:1.05rem;line-height:1.7}
+ .choice{min-height:56px}
+ .question{font-size:1.09rem}
+ .quiz .word{font-size:min(10.7cqw,40px)}
+ .quiz.t4 .word{font-size:9.4cqw}
+ .word:lang(en),.quiz .word:lang(en){font-size:7cqw}
+ .staff .dialogtop h2{font-size:1.15rem}
+ .staff .passbody{min-height:148px}
+ .staff .status{font-size:.83rem}
+ .staff .demo-label{font-size:.78rem;line-height:1.4}
+ .cutnote{line-height:1.5}
+ dialog.staff{padding-block:11px}
 }
-.award .explain{font-size:1rem;line-height:1.52;margin:0 auto 15px;max-width:400px}
-.award .explain:lang(ja){line-height:1.86}
-.award .winhead{margin-bottom:13px}
-.award .links:empty{margin-top:0}
-@media(max-width:560px){.award .explain{font-size:.94rem}}
+@media(max-height:450px) and (min-width:510px){
+ :root,:root[data-screen=cover]{--head:166px;--bar:52px}
+ .cast{width:325px}
+ .character{width:32%}
+ .station{font-size:.74rem}
+ .lettering{top:56%;font-size:12cqw}
+ .staff .cutbox{padding-block:28px}
+ .cutnote,.status{font-size:.82rem}
+ .staff .passbody{min-height:130px}
+ .staff .offcut{min-height:134px}
+ .staff .passinfo svg{width:32px}
+ .staff .passno b{font-size:2.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .fireworks{display:none}
+}
+
 </style>
+</head>
 <body>
-<div aria-hidden="true" class="bg">
- <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
- <svg class="gulls" viewBox="0 0 90 45"><path id="birds" stroke="#427fa1" fill="none" stroke-linecap="round" stroke-width="4" d="M4 7q15-3 22 11Q31 2 47 2m8 34q12-4 17 5 3-12 15-12"/></svg>
- <svg class="gulls g2" viewBox="0 0 90 45"><use href="#birds"/></svg>
- <div class="town"><svg viewBox="0 0 1440 325" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <defs>
-  <g id="house" stroke="#376282" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M9 50H104V114H9Z" fill="#fff8db"/>
-   <path d="M44 42H105V112H45Z" stroke="none" fill="#f7daae"/>
-   <path d="M54 50L28 17H88L112 51Z" fill="currentColor"/>
-   <path d="M6 50L28 17L55 50V114H6Z" fill="#fffbdf"/>
-   <path d="M1 51L28 14L59 51" stroke="#376282" stroke-width="10" fill="none"/>
-   <path d="M1 51L28 14L59 51" stroke="currentColor" stroke-width="4" fill="none"/>
-   <path d="M22 114V84H39V114M21 56H38V72H21ZM67 61H79V78H67ZM87 61H98V78H87Z" fill="#96e1f7"/>
-  </g>
-  <g id="tree" stroke="#387876" stroke-linejoin="round" stroke-width="3.5" stroke-linecap="round">
-   <path d="M-20 -40C-39-40-40-69-28-78C-30-92-24-110-10-113C-6-136 15-139 20-115C35-108 31-86 30-83C52-47 24-31 3-39Z" fill="#51cb8d"/>
-   <path d="M-19-83Q-21-101-8-103" stroke="#b5f483" fill="none" stroke-width="6"/>
-   <path d="M2-1V-88M2-55L16-70M2-66L-9-78" fill="none"/>
-  </g>
-  <g id="area">
-   <path fill="#a7d8e9" d="M0 150V46h90v55h14V80h29V49h58v34h14V36h17V29h38v7h16v56h28V70h50v33h40V78h80v90H0Z"/>
-   <path d="M0 98C100 47 175 175 270 115T550 152T750 142V220H0Z" fill="#8fdfa8"/>
-   <use href="#house" transform="translate(214,60) scale(.81)" color="#5599ef"/>
-   <use href="#tree" transform="translate(191,152) scale(.61)"/>
-   <use href="#house" transform="translate(48,44) scale(1.15)" color="#ff7d5c"/>
-   <use href="#tree" transform="translate(15,184) scale(1.12)"/>
-   <use href="#tree" transform="translate(305,173) scale(.63)"/>
-  </g>
-  <g id="sprig" stroke="#62be74" fill="none" stroke-width="4.5" stroke-linecap="round"><path d="M0 1l-4-10m15 11l5-7"/></g>
-  <g id="daisy"><path stroke="#589852" stroke-width="3.4" fill="none" d="M2 0v25M0 17l-10-8m12 12l8-5"/><path fill="white" d="M-6-5a6 6 0 1 1 12 0A6 6 0 1 1 8 5a6 6 0 1 1-8 4 6 6 0 1 1-8-4 6 6 0 1 1 2-10"/><circle r="5" fill="#ffbe31"/></g>
- </defs>
- <use href="#area"/><use href="#area" transform="translate(1440,13) scale(-1,.93)"/>
- <path fill="#a4e989" d="M0 142Q182 119 411 168T859 168T1440 135V325H0Z"/>
- <path fill="#8adc7a" d="M0 236Q171 170 429 233T1023 228T1440 207V325H0Z"/>
- <path d="M615 325Q717 226 705 175h30q-7 55 93 150Z" fill="#fff2bf"/>
- <use href="#sprig" x="80" y="194"/><use href="#sprig" x="141" y="269"/><use href="#sprig" x="319" y="222"/><use href="#sprig" x="480" y="302"/><use href="#sprig" x="926" y="267"/><use href="#sprig" x="1190" y="245"/><use href="#sprig" x="1385" y="193"/><use href="#sprig" x="1320" y="296"/>
- <use href="#daisy" x="78" y="263"/><use href="#daisy" x="214" y="180"/><use href="#daisy" x="269" y="257"/><use href="#daisy" x="1109" y="260"/><use href="#daisy" x="1221" y="186"/><use href="#daisy" x="1351" y="240"/>
+<div class="scenery" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="cst-sky" x2="0" y2="1">
+<stop stop-color="#55bbf6"/><stop offset=".35" stop-color="#83ddff"/><stop offset=".62" stop-color="#c9f8ff"/><stop offset=".74" stop-color="#fafff7"/></linearGradient>
+<linearGradient id="cst-sea" x2=".04" y2="1"><stop stop-color="#6ad4f6"/><stop offset=".34" stop-color="#2db2df"/><stop offset="1" stop-color="#27d5cf"/></linearGradient>
+<linearGradient id="cst-billow" x2="0" y2="1"><stop stop-color="#fffef9"/><stop offset=".64" stop-color="#fff"/><stop offset="1" stop-color="#d6f5ff"/></linearGradient>
+<linearGradient id="cst-hill" x2=".1" y2="1"><stop stop-color="#4ca3ae"/><stop offset="1" stop-color="#a4decd"/></linearGradient>
+<g id="cst-cloud">
+<path fill="url(#cst-billow)" d="M0 208c26-8 29-6 45-6 4-6 17-8 24-6 2-8 16-17 30-13-1-9 10-12 14-11 2-19 29-32 49-23-3-23 25-39 41-33-1-9 7-15 12-15-4-6 0-14 8-17-9-26 12-49 36-45 1-8 11-12 17-9 2-17 19-29 34-25 11-12 36-4 39 7 22-3 40 18 35 38 11 1 22 13 20 25 24 6 36 29 28 46 19-3 27 17 27 22 20-16 48-5 49 17 9-5 20 1 21 10 26-3 41 1 50 16 17-2 36 6 39 12 36 3 55 10 76 15-147 7-312 0-433-3Z"/>
+<path fill="#e1f4fe" d="M76 199q24-12 44-9-5-6 7-10 10-17 36-9 6-16 23-12-7-14 5-21 1 7 19 10-17-12-3-24 14-5 16-20 8-6 19 0-15-11-2-28-3 24 27 19 9-2 18 9 4-11 22-11-18-10-2-26 12-14 32-3 6-17 24-19-9-14-7-25 26 17 22 42 31 1 18 34 19 5 22 25 1 18 11 20 17-1 20 11 26-12 39 8 23 3 22 21 19-2 37 10l49 13Z"/>
+<path fill="#cadffb" d="M130 196q14-11 34-9-2-8 11-9 22-21 48-7c-9-20 9-36 28-33 3-11 16-14 25-12-9-11 5-20 10-22-2 12 12 9 30 13-15-20 14-32 16-40-3 25 15 6 21-7 25 6 19 31 7 39 11 4 18-3 18-8 28 18-1 40 17 48 18-12 44 2 43 19 27-13 54 3 55 16 31-8 41 9 63 10l-66 2-69-7-148 12Z"/>
+<path fill="#fff" d="M27 206q88-12 143-5 35-19 62-14 1-12 18-13 6-19 26-16 2-10 16-9c10-23 53-22 62 3 9-7 18 0 20 8 20-8 38 2 39 17 29-5 36 7 47 12 45-13 74 15 87 15l-165 2-140-4Z"/>
+<path fill="#e8f7ff" d="M164 208q40-7 97-11-1-9 17-12 13-17 34-5-6-5 2-13 6 14 25 3 15-2 17 14 20-4 30 9l100 12-190 3Z"/>
+<path fill="#fff" d="M200 103q4-24 12-30-2 13-12 30m54-71q3-12 20-14l-4 6zm-44 149q15-5 34 0H140l-92 3 78-6zm224-61q10 2 17 13l-4-2zm31 79 106 2 42 4-43-1-88 1Z"/>
+</g>
+<g id="cst-glint" fill="#fff"><path d="m0 0 26-1 17 1-26 2zm29 11 14-2 16 2zm29-8 30-2-10 2zm-48 5 13-1-4 2zm49 12 6-1 10 1zM-5 3h8v1h-8z"/><path d="M43-6q0 6 6 6-6 1-6 7-1-6-6-7 6 0 6-6"/></g>
+<g id="cst-tile">
+<path fill="#2c637c" d="M0 18 17 0h66l21 19v4H0Z"/>
+<path fill="currentColor" d="M0 18 17 0h66l21 19Z"/>
+<path stroke="#fff" stroke-width="1.8" d="M15 0h69M1 18h102"/>
+<path fill="none" stroke="#275065" opacity=".26" d="M12 5h75M8 9h84M4 14h94M23 1 10 17M31 1 21 17M39 1 33 17M47 1 44 17M55 1l1 16M63 1l6 16M70 1l11 16M77 1l15 16"/></g>
+<g id="cst-glass"><path d="M0 0H23V26H0Z" fill="#539bb8"/><path fill="#75cde4" d="M1 5H22V26H1Z"/><path fill="#b5e8fa" d="M1 22 17 5h5v5L7 26H1Zm10 4 11-12v4l-7 8z"/><path fill="none" stroke="#fefce4" stroke-width="2" d="M0 0H23V26H0ZM11 1V26"/></g>
+<g id="cst-flat"><path fill="#fdf5da" d="M0 12H108V86H0Z"/><path fill="#a2bfd0" d="M87 13h21v73H87Z"/><path fill="#7b9eba" d="M0 12H108V24H0ZM0 51H108V57H0Z"/>
+<use href="#cst-glass" x="6" y="22"/><use href="#cst-glass" x="33" y="22"/><use href="#cst-glass" x="60" y="22"/>
+<use href="#cst-glass" x="7" y="58"/><use href="#cst-glass" x="55" y="58"/>
+<path d="M30 57h18v29H30Z" fill="#5c7a84"/><path fill="#4f8299" d="M92 28h9v14h-9zm0 33h9v14h-9Z"/>
+<path fill="#fffcdf" d="M-5 40h88v10H-5Z"/><path fill="#dcd4bd" d="M-4 45h86v5H-4Z"/>
+<path stroke="#699298" fill="none" d="M-5 39h89M-5 36h88M0 36v5m18-5v5m22-5v5m20-5v5m20-5v5"/>
+<use href="#cst-tile" transform="translate(-6) scale(1.165 1)"/></g>
+<g id="cst-home">
+<path fill="#ffefd2" d="M5 21H97V82H5Z"/>
+<path fill="#8daec4" d="M5 21H97L67 35H5ZM5 60h59l-8 5H5Z"/>
+<path fill="#9cbccf" d="M62 27 79 5 97 26V82H62Z"/>
+<use href="#cst-glass" x="9" y="27"/><use href="#cst-glass" x="35" y="27"/>
+<path stroke="#4785a1" d="M72 26h13v15H72z" fill="#4a88a6"/><path stroke="#ccf3fa" d="M79 26v16M72 33h13"/>
+<path fill="#70bacc" d="M10 64h26v14H10Z"/><path fill="#915f4c" d="M44 64h10v18H44Z"/>
+<path fill="#487d94" d="M0 59 4 53H63L66 59Z"/><path d="M0 59h66" stroke="#fffbd9" stroke-width="2"/>
+<path fill="#2b5e73" d="M-4 24 14 0H80l24 24-3 4L79 7 61 28H-4Z"/><path fill="currentColor" d="M-4 23 14 0h65L60 23Z"/>
+<path fill="none" stroke="#284d68" opacity=".27" stroke-width=".9" d="M0 18H64M4 13H69M7 8H73M12 4H75M23 1 5 23M32 1 14 23M42 1 24 23M52 1 34 23M62 1 44 23M72 1 54 23"/>
+<path fill="none" stroke="#fffee7" stroke-width="2" d="M12 0H80L104 24M-4 24H60L80 0"/>
+</g>
+<g id="cst-town">
+<use href="#cst-home" x="-18" y="3" color="#599cb1"/><use href="#cst-home" x="76" y="-3" color="#59b0c8"/>
+<use href="#cst-flat" x="175" y="-23" color="#387ea7"/><use href="#cst-flat" x="259" color="#dc7d61"/>
+<use href="#cst-home" x="38" y="46" color="#dc8364"/><use href="#cst-home" x="153" y="31" color="#4399aa"/>
+<use href="#cst-home" x="231" y="47" color="#4276a3"/>
+</g>
+<g id="cst-tree">
+<path fill="#247d77" d="M0 68q-7-7-1-13-7-8 3-14-4-12 9-12-5-8 7-11 4-12 16-8 9-11 19-3 16-4 16 9 14-1 11 11 14 1 9 14 14 6 7 20 3 14-14 14-18 14-36 7-33 6-48-14"/>
+<path fill="currentColor" d="M0 54q-3-9 4-12-5-14 9-13-7-9 7-11-4-7 6-6-2-5 11-4 8-11 19-3 12-2 15 11 14-1 11 11 10 2 6 10-9-8-13-2-5-11-12-4-8-6-9 5-6 0-9 6-8-7-13 2-12-3-15 6-10-6-17 4Z"/>
+<path fill="#c5e75a" d="M4 37q0-9 10-8-6-12 8-11-1-9 13-10 3-8 15-5l-7 6q7 1 2 5-12-4-13 8l-4-5-6 10q-14 3-18 10m52-25q13-4 11 9l-8-4zm-45 31q7-9 16-5l-12 5zm26-8q-3-6 6-6Z"/>
+<path fill="#379469" d="m48 52 11-9-2 6 12-2-10 9zm-21 8 9-8 8 7-6-1zm52-1 6-8-1 7-9 7Z"/>
+</g>
+<g id="cst-trees">
+<use href="#cst-tree" x="0" y="24" color="#83c743"/><use href="#cst-tree" x="64" y="0" color="#64bc4d"/><use href="#cst-tree" x="125" y="16" color="#8dcf36"/>
+<use href="#cst-tree" x="22" y="68" color="#5bbe52"/><use href="#cst-tree" x="103" y="66" color="#49b45a"/>
+</g>
+<g id="cst-pole" fill="#44697c">
+<path d="M-3 0H3L6 250H-6Z"/><path d="M-3 0h2v250h-5Z" fill="#9aafb6"/>
+<path fill="none" stroke="#355772" stroke-width="2.5" d="M-23 9H23M-10 43H23M-26 67H9M-17 24H5"/>
+<path fill="none" stroke="#4e7593" stroke-width="1.2" d="M-22 9 -2 27 20 9M-20 68 -4 87 7 68M16 43 3 57M-22 6Q-25 28-14 29V72"/>
+<path fill="none" stroke="#355772" stroke-width="3" d="M-21 9V3M-9 9V3M19 9V3M12 43v-6M-21 68v-6M-16 22V17M21 43v-6"/>
+<path fill="none" stroke="#e7f9f8" stroke-width="1.6" d="M-23 4h4m8 0h4m24 0h4M9 38h5m-37 25h4M-18 18h4m32 20h4"/>
+<rect x="6" y="46" width="12" height="17" rx="2" fill="#809eab"/><rect x="-17" y="38" width="11" height="20" rx="2" fill="#bacdc4"/><path fill="none" stroke="#e4f5ed" stroke-width="2" d="M7 48h11M-16 41h10"/>
+<path d="M-5 92H5V95H-5ZM-5 109H4V113H-5ZM-5 154H6V166H-5Z"/>
+</g>
+<g id="cst-antenna" stroke="#57717b" stroke-width="1.45"><path d="M0 0V41m-16-38 32-4M-13-4V9M-8-4V8M-3-5V7M5-6V6M13-6V5"/></g>
+<path id="cst-twig" d="M0 0Q-1-15 13-29Q15-9 0 0Q-4-27-23-31Q-21-8 0 0M-2-5Q-22-15-29-10Q-12 3-2-5M-2 3Q17 4 24-10Q0-8-2 3"/>
+</defs>
+<path fill="url(#cst-sky)" d="M0 0H1440V420H0Z"/>
+<g fill="#fff" opacity=".64">
+<path d="M73 93q123-12 190-31l-29 11 130-23Q201 92 73 93M495 94l98-11-29 4 84-8-89 13zM936 27l131 13-16-4 256 15-121-4 71 6-146-5zM824 83q-67 18-155 22l130-15-48 2zM351 147l166-19-11 5 130-8-102 14 4-4ZM1058 100l85-9 90 4-139 7Z"/>
+<path d="M285 223Q536 189 672 196l-96 4 45 2zm396 26 244-16 22 11z"/>
+</g>
+<use href="#cst-cloud" transform="translate(-193 74) scale(1.06 1)"/>
+<use href="#cst-cloud" transform="translate(142 133) scale(.8 .72)"/>
+<use href="#cst-cloud" transform="translate(1399 74) scale(-1.08 1)"/>
+<use href="#cst-cloud" transform="translate(1041 173) scale(.82 .56)"/>
+<use href="#cst-cloud" transform="translate(466 232) scale(.57 .24)"/>
+<use href="#cst-cloud" transform="translate(594 209) scale(.71 .36)"/>
+<path fill="#faffff" d="M150 273h1071v22H150Z"/>
+<path fill="#bbdff0" d="m167 288 426-11 47-14 14 2 20-8 53 19 15-3 32 9 39-10 23 4 33-11 34-2 82-30 118 70H176Z"/>
+<path fill="#91cbdf" d="M84 305 377 239l69 9 16-1 72 18 21-2 36 11 33-4 52 8 9 6 60 6 36 1 61-11 48 1 147-44 166 54Z"/>
+<path fill="url(#cst-sea)" d="M152 290H1322V420H152Z"/>
+<path fill="#e6ffff" d="M331 290h660l-142 2-87-1-36 2-41-1-154 3z"/>
+<path fill="#b1fcff" d="M447 310 679 304l-56 5 162 1-119 4 52 1-189 2zm556 11-230 5 12 2 119 1-22 2 103-3zM583 346l162-3-93 6 136 1-170 7zm86 47 193-5-55 6h66l-78 5z"/>
+<g opacity=".82" fill="#197fd0"><path d="m609 332 155-5-86 7 38 2-81 1zm205 15 102-11-30 10zm-90 36 63-5 33 3zm81-81 163-3-36 5z"/></g>
+<use href="#cst-glint" x="705" y="296"/><use href="#cst-glint" x="672" y="316"/><use href="#cst-glint" x="774" y="339"/><use href="#cst-glint" x="737" y="367"/><use href="#cst-glint" x="806" y="314"/>
+<path fill="#fffef3" d="m757 338 8-20v20zm11-22 11 21h-11zM754 340h28l-5 4h-18z"/>
+<path fill="url(#cst-hill)" d="M0 200 167 183l40 8 19-1 12 5 24 4 32 14 33-1 18 9 16-2 26 14 11-4 53 21 18-1 19 7 37 4 17 11 11 3 9 5 37-2 13 5 14 3 17 9 29 4 8 6H450l-33 19H0Zm1440-3-84-9-37 19-21-2-24 15-14 1-50 21-34 1-68 14-12-2-55 14-41-5-23 5-34-3-31 11-15-1-38 15-21 3-16 9h310v48h308Z"/>
+<path fill="#61bca5" d="M0 291q313-112 515 7l41 1 22-6 9 1 46 18 23 3 11 9H0zm1440 55H909l18-14 25-3 9-6 24 1 74-40 44 9 53-23 54 5 72-29 59-4 40-20h59Z"/>
+<g opacity=".76">
+<use href="#cst-town" transform="translate(411 280) scale(.37)"/>
+<use href="#cst-town" transform="translate(533 295) scale(.28)"/>
+<use href="#cst-town" transform="translate(573 311) scale(.34)"/>
+<use href="#cst-town" transform="translate(870 304) scale(.31)"/>
+<use href="#cst-town" transform="translate(974 279) scale(.4)"/>
+<use href="#cst-town" transform="translate(1041 295) scale(.51)"/>
+<use href="#cst-town" transform="translate(233 254) scale(.54)"/>
+</g>
+<use href="#cst-trees" transform="translate(405 281) scale(.72)"/>
+<use href="#cst-trees" transform="translate(543 307) scale(.43)"/>
+<use href="#cst-trees" transform="translate(959 281) scale(.72)"/>
+<use href="#cst-town" transform="translate(303 305) scale(.78)"/>
+<use href="#cst-town" transform="translate(552 335) scale(.5)"/>
+<use href="#cst-town" transform="translate(856 329) scale(.7)"/>
+<use href="#cst-town" transform="translate(1075 293) scale(.8)"/>
+<use href="#cst-trees" transform="translate(585 334) scale(.6)"/>
+<use href="#cst-trees" transform="translate(864 355) scale(.62)"/>
+<use href="#cst-trees" transform="translate(510 349) scale(.79)"/>
+<use href="#cst-trees" transform="translate(687 386) scale(.61)"/>
+<g stroke="#345578" stroke-width="1.55" fill="none" opacity=".72">
+<path d="M-4 40Q52 106 124 120 261 213 441 213 534 276 609 291M-4 81Q44 120 122 131 274 235 458 215M-2 152Q53 166 155 153 305 266 469 238M-2 166Q66 185 155 156 225 230 435 274M-15 189Q86 211 139 183 311 283 440 274 525 336 607 310"/>
+<path d="M1445 56Q1377 134 1299 139 1121 246 992 234 909 283 858 298M1445 88Q1377 135 1278 139 1130 230 971 233M1445 139Q1323 177 1286 158 1121 282 973 255M1445 156Q1358 212 1299 183 1190 242 1012 273M1445 196Q1368 238 1278 204 1121 293 976 272 926 316 873 323"/>
+</g>
+<use href="#cst-pole" transform="translate(615 288) scale(.45)"/>
+<use href="#cst-pole" transform="translate(864 296) scale(.41)"/>
+<use href="#cst-pole" transform="translate(451 210) scale(.86)"/>
+<use href="#cst-pole" transform="translate(990 231) scale(.75)"/>
+<use href="#cst-antenna" transform="translate(516 284) scale(.76)"/>
+<use href="#cst-antenna" transform="translate(1029 279) scale(.9)"/>
+<use href="#cst-home" transform="translate(399 306) scale(1.59)" color="#467d9f"/>
+<use href="#cst-flat" transform="translate(547 362) scale(1.08)" color="#ef8252"/>
+<use href="#cst-trees" transform="translate(625 387) scale(.76)"/>
+<use href="#cst-flat" transform="translate(916 342) scale(1.37)" color="#477ba7"/>
+<use href="#cst-home" transform="translate(840 381) scale(1.6)" color="#eb7559"/>
+<use href="#cst-home" transform="translate(1037 303) scale(1.62)" color="#e37858"/>
+<use href="#cst-trees" transform="translate(967 382) scale(1.1)"/>
+<use href="#cst-home" transform="translate(201 270) scale(1.92)" color="#eb7656"/>
+<use href="#cst-antenna" transform="translate(292 228) scale(1.08)"/>
+<use href="#cst-trees" transform="translate(305 337) scale(1.25)"/>
+<use href="#cst-flat" transform="translate(55 252) scale(1.72)" color="#4074a0"/>
+<use href="#cst-home" transform="translate(1173 257) scale(1.64)" color="#368e96"/>
+<use href="#cst-pole" transform="translate(137 108) scale(1.34)"/>
+<use href="#cst-pole" transform="translate(1288 131) scale(1.23)"/>
+<use href="#cst-trees" transform="translate(-145 163) scale(1.57)"/>
+<use href="#cst-trees" transform="translate(-17 317) scale(1.75)"/>
+<use href="#cst-trees" transform="translate(1107 339) scale(1.42)"/>
+<use href="#cst-trees" transform="translate(1301 195) scale(2.1)"/>
+<g fill="#137979"><use href="#cst-twig" transform="translate(33 326) scale(2.4)"/><use href="#cst-twig" transform="translate(30 419) scale(4.4)"/><use href="#cst-twig" transform="translate(173 437) scale(2.4)"/><use href="#cst-twig" transform="translate(413 437) scale(2.8)"/><use href="#cst-twig" transform="translate(999 441) scale(2.7)"/><use href="#cst-twig" transform="translate(1210 435) scale(2.3)"/><use href="#cst-twig" transform="translate(1398 444) scale(5.4)"/></g>
 </svg>
 </div>
-</div>
 <header>
-<button type="button" id="home" class="brand">
-<svg viewBox="0 0 50 50" aria-hidden="true"><g stroke="#193451" stroke-width="2.7" stroke-linejoin="round"><rect x="3" y="3" width="22" height="22" rx="5.5" fill="#63c9fc"/><rect x="25" y="3" width="22" height="22" rx="5.5" fill="#ffcb42"/><rect x="3" y="25" width="22" height="22" rx="5.5" fill="#56d6aa"/><rect x="25" y="25" width="22" height="22" rx="5.5" fill="#ff7c69"/></g></svg><span>防災ピースコネクト</span></button>
+<button id="home" class="brand" type="button">
+<svg viewBox="0 0 40 40" aria-hidden="true">
+<g transform="rotate(-9 20 20)" fill-rule="evenodd">
+<rect x="2" y="2" width="36" height="36" rx="10" fill="#fff"/>
+<path fill="#176eb9" d="M5 19V12a7 7 0 0 1 7-7h7v4a3.3 3.3 0 1 1 0 6v4h-4a3.3 3.3 0 1 0-6 0Z"/>
+<path fill="#ffb514" d="M21 5h7a7 7 0 0 1 7 7v7h-4a3.3 3.3 0 1 1-6 0h-4v-1.8a5.3 5.3 0 0 0 0-10.4Z"/>
+<path fill="#ff6947" d="M35 21v7a7 7 0 0 1-7 7h-7v-4a3.3 3.3 0 1 1 0-6v-4h1.8a5.3 5.3 0 0 0 10.4 0Z"/>
+<path fill="#06a884" d="M19 35h-7a7 7 0 0 1-7-7v-7h4a3.3 3.3 0 1 1 6 0h4v1.8a5.3 5.3 0 0 0 0 10.4Z"/>
+</g></svg>
+<span>防災ピースコネクト</span></button>
 <div class="tools">
-<button type="button" class="pill" id="mapButton"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5 9 2l6 3 6-3v17l-6 3-6-3-6 3ZM9 2v17m6-14v17"/></svg><span>会場マップ</span></button>
-<button type="button" class="pill" id="language"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>English</span></button>
+<button class="tool" type="button" id="mapButton"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.6 7.3 6.8-3 7.3 3 6.7-3v14.4l-6.7 3-7.3-3-6.8 3zM9.4 4.3v14.4m7.3-11.4v14.4"/></svg><span>会場マップ</span></button>
+<button class="tool" type="button" id="language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg><span>English</span></button>
 </div>
 </header>
 <main><div id="view"></div></main>
@@ -396,10 +590,10 @@ const art=['',`<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" ari
 <path d="M32 67h50M33 94h48" stroke-width="3" stroke="#2ba1df"/><path fill="#349cef" d="M43 12h27q3 0 3 4v11H40V16q0-4 3-4Z"/><path d="M47 18v4m8-4v4m8-4v4" stroke="#bbedff" stroke-width="3"/>
 <rect x="28" y="60" width="58" height="32" rx="4" fill="white"/><path fill="#36bdff" stroke-width="3" d="M56 65q-16 17 0 20 16-2 0-20Z"/><path d="M41 51q1-4 7-8m-8 56v5" stroke="#fff" stroke-width="5"/></g>
 <path fill="#68d1ff" stroke-width="4" d="M104 53q-22 28 0 29 20 0 0-29Z"/><path d="M102 71v2M21 29v16m-8-8h16m66 57v14m-7-7h14" stroke-width="4" stroke="#fff"/></g></svg>`];
-const mascot=`<div class="dog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+const mascot=`<div class="dog" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
 
 <g stroke="#193451" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-  
+  <!-- Bandanna tails and chest -->
   <path fill="#ee4645" d="M170 386C113 355 64 394 15 413L53 437 34 477Q103 477 160 413Z"/>
   <path fill="#bd333d" stroke="none" d="M124 379Q83 388 49 405Q108 396 105 421Q93 455 47 469Q108 466 144 423Z"/>
   <path fill="none" stroke-width="7" d="M120 403Q88 406 69 420"/>
@@ -417,24 +611,24 @@ const mascot=`<div class="dog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="
   <path fill="none" stroke="#ff9982" stroke-width="9" d="M209 434Q235 449 251 442"/>
 
   <g transform="rotate(-6 210 231)">
-    
+    <!-- Ears -->
     <path fill="#ffa43e" d="M46 214C15 181 20 76 39 64Q59 52 132 124L135 216Z"/>
     <path fill="#ff8870" stroke-width="7" d="M51 181Q38 151 50 101Q79 119 97 154Z"/>
     <path fill="#ffa43e" d="M374 214C405 181 400 76 381 64Q361 52 288 124L285 216Z"/>
     <path fill="#ff8870" stroke-width="7" d="M369 181Q382 151 370 101Q341 119 323 154Z"/>
-    
+    <!-- Cheek tufts and head -->
     <path fill="#ffa43e" stroke="none" d="M53 165C38 187 33 217 34 236L16 230Q15 256 29 274L16 275C27 336 109 391 215 391C330 391 392 330 404 275L391 274Q405 256 404 230L386 236Q389 201 367 165Q198 65 53 165Z"/>
     <path fill="#eb7829" stroke="none" d="M53 165Q42 184 39 209C103 168 298 157 382 208Q380 192 367 165Q198 65 53 165Z"/>
     <path fill="#fff7df" stroke="none" d="M21 256C47 247 74 262 97 274Q131 297 163 263C183 240 235 240 257 263Q286 297 323 274C345 259 380 250 399 256L390 273 404 275C387 336 317 391 215 391C113 391 32 342 16 275L29 274Z"/>
     <path fill="#ffe0af" stroke="none" d="M30 304C128 392 305 392 389 304C360 366 268 395 189 390Q80 382 30 304Z"/>
     <path fill="none" d="M53 165C38 187 33 217 34 236L16 230Q15 256 29 274L16 275C27 336 109 391 215 391C330 391 392 330 404 275L391 274Q405 256 404 230L386 236Q389 201 367 165Q198 65 53 165Z"/>
-    
+    <!-- Brows, eyes and blush -->
     <g stroke="none">
       <g fill="#fff8e7">
         <ellipse cx="127" cy="196" rx="21" ry="12" transform="rotate(-19 127 196)"/>
         <ellipse cx="293" cy="196" rx="21" ry="12" transform="rotate(19 293 196)"/>
       </g>
-      <g fill="#193451">
+      <g class="happy"><path d="M100 245q21-37 42 0M278 245q21-37 42 0" fill="none" stroke="#193451" stroke-width="14" stroke-linecap="round"/></g><g class="eyes"><g fill="#193451">
         <ellipse cx="121" cy="241" rx="22" ry="27"/>
         <ellipse cx="299" cy="241" rx="22" ry="27"/>
       </g>
@@ -444,18 +638,18 @@ const mascot=`<div class="dog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="
         <circle cx="130" cy="253" r="3.5"/>
         <circle cx="308" cy="253" r="3.5"/>
       </g>
-      <g fill="#ff9880">
+      </g><g fill="#ff9880">
         <ellipse cx="82" cy="282" rx="24" ry="13"/>
         <ellipse cx="338" cy="282" rx="24" ry="13"/>
       </g>
     </g>
-    
+    <!-- Smile -->
     <path fill="#733139" stroke-width="8" d="M162 294Q169 351 210 351Q251 351 258 294Q233 299 210 281Q187 299 162 294Z"/>
     <path fill="#ff7779" stroke-width="7" d="M175 330Q210 301 245 330Q234 351 210 351Q186 351 175 330Z"/>
     <path fill="none" stroke-width="9" d="M149 282C159 306 201 297 210 280C219 297 261 306 271 282M210 279V263"/>
     <path fill="#193451" stroke="none" d="M210 244Q250 244 231 265Q211 287 189 265Q170 244 210 244"/>
     <path fill="none" stroke="#59778b" stroke-width="6" d="M199 254L211 253"/>
-    
+    <!-- Hard hat -->
     <path fill="#ffce24" d="M55 149C60 70 116 19 210 19C304 19 360 70 365 149Q210 130 55 149Z"/>
     <path fill="#ffa820" stroke="none" d="M305 53Q340 97 318 114L358 131Q348 80 305 53"/>
     <path fill="none" stroke="#fff493" stroke-width="15" d="M102 84Q116 62 148 51"/>
@@ -466,8 +660,7 @@ const mascot=`<div class="dog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="
     <path fill="none" stroke="#fff794" stroke-width="9" d="M55 158Q92 139 182 137"/>
   </g>
 
-  
-  <g transform="rotate(14 424 334)">
+  <g class="paw" transform="rotate(14 424 334)">
     <path fill="#fff8e8" d="M364 286C334 278 321 313 340 344Q348 383 408 391Q466 398 486 350C510 302 480 270 459 289C453 244 424 246 412 271C402 245 369 249 364 286Z"/>
     <path fill="#ff907c" stroke-width="6" d="M380 354C369 339 387 332 395 320C402 309 418 309 425 320C432 332 451 339 440 354C432 365 420 355 410 355C400 355 388 365 380 354Z"/>
     <g fill="#ff937d" stroke-width="5">
@@ -480,8 +673,11 @@ const mascot=`<div class="dog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="
 </g>
 </svg>
 </div>`;
-const jigsaw='<svg viewBox="0 0 42 42" aria-hidden="true"><path d="M5 8h10a6 6 0 1 1 11 0h8v9a6 6 0 1 1 0 10v10H23a6 6 0 1 0-10 0H4V27a6 6 0 1 0 0-10Z" fill="#ffce41" stroke="#193451" stroke-width="2.5" stroke-linejoin="round"/></svg>';
-const book='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="#ffdd5a"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.4q-1.7 1-1.7 2.1m0 3.5h0"/></svg>';
+const jigsaw='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 6h6a3.5 3.5 0 1 1 6 0h6v6a3.5 3.5 0 1 1 0 6v6h-6a3.5 3.5 0 1 0-6 0H4v-6a3.5 3.5 0 1 0 0-6Z" fill="currentColor"/></svg>';
+const book='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 0 1 6 0c0 2.3-3 2.4-3 4.4M12 17h.01"/></svg>';
+const arrow='<svg class="arrow" viewBox="0 0 16 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="m5 4 6 6-6 6"/></svg>';
+const bulb='<svg aria-hidden="true" viewBox="0 0 28 30" fill="none" stroke="#874516" stroke-width="2" stroke-linecap="round"><path d="M10 22c0-4-4-4-4-9a8 8 0 0 1 16 0c0 5-4 5-4 9Z" fill="#ffcd3b"/><path d="M11 25h6m-4 3h2M3 5l2 2m18 0 2-2M14 0v2"/></svg>';
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>';
 const bank=[null,[{"ja":["台所で大きな地震！ 火にかけたおなべは遠くに、じょうぶな机はすぐそばにあるよ。まずどうする？","火をけしに行く","机の下で頭を守る","外に走って出る","ゆれていると、おなべのお湯がこぼれるかも。","まずは机の下で頭を守ろう。火をけすのは、ゆれがおさまってから、安全にできるときだよ。"],"en":["A big quake hits. The stove is across the kitchen and a sturdy table is right next to you. What comes first?","Go turn off the stove","Get under the table and cover my head","Run outside","Hot water might spill from the pot.","Protect your head under the sturdy table. Turn off the stove only after the shaking stops and it is safe to do so."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["バスに立って乗っていたら、地震を知らせる音が！ まずどうする？","後ろの席まで歩く","ドアの前に行く","近くの手すりをにぎる","バスが急に止まったら、何につかまれるかな？","バスは急に止まることがあるよ。近くの手すりや、つりかわにしっかりつかまろう。"],"en":["You are standing on a bus when an earthquake alert sounds. What should you do first?","Walk to a seat in the back","Go to the door","Hold the nearest rail","The bus could stop suddenly. What can you hold on to?","Hold on tight to a nearby rail or strap so you do not fall if the bus stops suddenly."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["本棚を壁にとめたよ。たおれにくくするには、重い本をどこに置く？","下のだん","真ん中のだん","上のだん","おもちゃをつみかさねるとき、重いものをどこに置くとくずれにくいかな？","重い本は下に置くと、たおれにくくなるよ。ドアをふさがない場所に本棚を置こう。"],"en":["Your bookshelf is fixed to the wall. Where should heavy books go to make it more stable?","On the bottom shelf","On the middle shelf","On the top shelf","When you stack toys, where do you put the heavy ones?","Putting heavy books low helps keep the shelf stable. Keep shelves away from exits, too."],"correct":0,"src":"https://www.tfd.metro.tokyo.lg.jp/content/000010483.pdf","publisher":["東京消防庁","Tokyo Fire Department"],"pictures":["low","middle","high"]},{"ja":["エレベーターで上の階に行くとちゅうに、地震のお知らせ！ どこでおりる？","行きたい階","１階にもどってから","いちばん近くで止まれる階","長く乗っていると、とじこめられるかも。","いちばん近くの階で止めて、ドアが開いたらすぐにおりよう。"],"en":["You are going up in an elevator when an earthquake alert sounds. Where should you get out?","At my original stop","Back on the ground floor","At the nearest possible stop","What if the elevator gets stuck?","Stop at the nearest floor and get out as soon as the doors open."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["人がいっぱいのホールで地震！ 上からものが落ちてこない所にいるよ。どうする？","出口にむかって走る","頭を守り、係の人の話を聞く","友だちをさがしに行く","みんながいっせいに出口に行くと、どうなるかな？","出口に人が集まると、おされてころぶかも。頭を守って、係の人の話を聞こう。"],"en":["A quake hits a busy hall. You are safe from falling objects. What do you do?","Run to the exit","Cover my head and listen to staff","Go look for my friends","What happens if everyone rushes to the exit?","A crowd at the exit could knock you over. Protect your head where you are and follow staff instructions."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["道を歩いていたら地震！ 頭を守るなら、どこがいちばん安全？","ものが落ちてこない広場","ブロックの壁のそば","大きな窓のすぐ下","上から落ちたり、たおれたりするものはあるかな？","ブロックの壁がたおれたり、ガラスが落ちたりするよ。壁や窓からはなれ、頭を守ろう。"],"en":["An earthquake hits while you are outside. Which nearby spot is safest to protect your head?","An open space clear of falling objects","Beside a block wall","Under a big window","What could fall on you?","Block walls can collapse and glass can fall. Stay clear of walls and windows and protect your head."],"correct":0,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html","publisher":["気象庁","Japan Meteorological Agency"]}],[{"ja":["駅の前で火事！ 安全な公園から119番に電話したよ。お店の住所がわからないときは？","今いる公園だけを教える","駅の名前とお店の近くの目じるしを言う","自分の家の住所を言う","消防車にきてほしいのは、どこかな？","火事のお店の場所がわかるように、駅の名前や、そばにある建物を伝えよう。"],"en":["A shop by a station is on fire. You call 119 from a safe park. You do not know the shop’s address. What helps most?","Just the name of the park","The station name and a landmark by the shop","My home address","Where do you need the fire truck to go?","Give the station name and a landmark near the fire so firefighters can find the shop."],"correct":1,"src":"https://www.city.saitama.lg.jp/001/011/014/003/p094130.html","publisher":["さいたま市","Saitama City"]},{"ja":["お店で火事！ 近い階段はけむりでいっぱい。遠い階段とそこまでの道は、けむりがないよ。どうする？","近い階段を走っておりる","エレベーターに乗る","けむりのない階段へ","近い道と、けむりのない道。どちらが安全かな？","けむりでいっぱいの場所にははいらないでね。けむりのない道を通って、階段で逃げよう。"],"en":["A shop is on fire. The nearest stairs are full of smoke. Another staircase and the way to it are clear. Which way do you go?","Run down the nearest stairs","Take the elevator","Use the stairs away from the smoke","Is the shortest way always the safest?","Stay out of smoke-filled areas. Take the clear route to the smoke-free stairs."],"correct":2,"src":"https://www.tfd.metro.tokyo.lg.jp/content/000064625.pdf#page=19","publisher":["東京消防庁","Tokyo Fire Department"]},{"ja":["火事で逃げているとき、けむりが近づいてきた！ どんなかっこうで逃げる？","体を低くする","せのびする","まっすぐ立つ","けむりは上にのぼるよ。","ゆかの近くはけむりが少ないよ。体を低くして、けむりのないほうへ逃げよう。"],"en":["Smoke is coming your way as you escape a fire. How should you move?","Stay low","Go up on tiptoe","Stand up straight","Smoke rises.","There is usually less smoke near the floor. Stay low and move away from the smoke."],"correct":0,"src":"https://www.tfd.metro.tokyo.lg.jp/content/000064625.pdf#page=19","publisher":["東京消防庁","Tokyo Fire Department"]},{"ja":["ホテルに着いたら、逃げるための出口が２つあったよ。ねる前にしておくといいのは？","近いほうだけ見に行く","地図の写真だけとる","両方の出口まで歩いてみる","近い出口が使えなくなったらどうしよう？","おうちの人と、２つの出口まで歩いてみよう。ひとつの道が通れなくても、別の道がわかるよ。"],"en":["Your hotel has two emergency exits. What is the best way to get ready before bed?","Find only the closer exit","Just take a photo of the map","Walk to both exits","What if the closer exit is blocked?","Walk both routes with a grown-up. Then you will know another way out if one path is blocked."],"correct":2,"src":"https://www.pref.hiroshima.lg.jp/uploaded/attachment/268850.pdf#page=3","publisher":["広島県","Hiroshima Prefecture"]},{"ja":["モバイルバッテリーから火が出て、逃げて119番に電話したよ。火がきえたように見えたら？","近くでよく見る","さわらず、はなれて待つ","手で外に運ぶ","火がまた出てくることがあるよ。","火がきえたように見えても、またもえることがあるよ。消防の人が来るまで、安全な所で待とう。"],"en":["A power bank caught fire. You got away and called 119. The flames seem to be gone. Now what?","Take a closer look","Stay away and do not touch it","Carry it outside","Could it catch fire again?","A battery can catch fire again. Stay somewhere safe and leave it alone until firefighters arrive."],"correct":1,"src":"https://www.fdma.go.jp/relocation/lithium-ion/accident/","publisher":["総務省消防庁","Fire and Disaster Management Agency"]},{"ja":["服のせなかに火がついた！ 水は近くにないよ。走らずに止まったら、次はどうする？","地面にねて、顔を手で守ってころがる","立ったまま服をふる","服を頭からぬぐ","もえている所を地面にぴったりつけるには？","止まる、地面にねる、ころがる！ 手で顔を守って、右に左にころがり、火をけそう。"],"en":["The back of your shirt catches fire. No water is nearby. You stop moving. What next?","Drop, cover my face and roll","Stand and shake my shirt","Pull the shirt over my head","How could you press the flames against the ground?","Stop, drop and roll! Lie down, cover your face with your hands and roll from side to side to put out the fire."],"correct":0,"src":"https://www.town.kumiyama.lg.jp/0000005744.html","publisher":["久御山町","Kumiyama Town"]}],[{"ja":["海のそばで、弱いゆれが長くつづいたよ。もう動けるけど、警報はまだ。いつ逃げる？","警報が出てから","今すぐ高い所へ逃げる","海の水が引いてから","ゆれが弱くても、長くつづいたのがポイントだよ。","警報が間に合わないこともあるよ。強くゆれたり、弱くても長くゆれたりしたら、すぐ高い所へ逃げよう。"],"en":["You feel gentle shaking for a long time by the sea. You can move safely now. There is no warning yet. When do you leave?","When a warning comes","Go to higher ground now","After the water pulls back","The shaking was gentle, but how long did it last?","Warnings can come too late. Near the sea, move to higher ground right away after strong or long shaking."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/joho/tsunamiinfo.html","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["川のそばで遊んでいたら、津波の警報！ 海は見えないよ。どこへ逃げる？","川のそばの広場","川にかかる低い橋","川からはなれた高い所","海と川はつながっているよ。","津波は川をのぼってくることもあるよ。海や川からはなれて、すぐに高い所へ逃げよう。"],"en":["A tsunami warning sounds while you play near a river. You cannot see the sea. Where do you go?","A field on the riverbank","A low bridge over the river","High ground away from the river","Rivers connect to the sea.","A tsunami can travel up a river. Move to high ground away from the sea and rivers right away."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["海辺で放送が聞こえないよ。津波から逃げる合図の旗はどれ？","赤と白のチェック","赤と黄色のしま","白い旗に赤い丸","四つの四角がならんでいるよ。","赤と白のチェックもようが「津波フラッグ」だよ。見たらすぐに海からはなれて、高い所へ逃げよう。"],"en":["It is too noisy to hear announcements at a beach in Japan. Which flag tells you to escape a tsunami?","Red and white checks","Red and yellow stripes","A red circle on white","Look for a pattern of four squares.","The red and white checkered flag is Japan’s tsunami signal. Leave the beach and go to higher ground right away."],"correct":0,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/tsunami_bosai_p2.html","publisher":["気象庁","Japan Meteorological Agency"],"pictures":["check","stripe","circle"]},{"ja":["高い所に逃げたよ。津波のあと、海は静かに見える。いつ海に近づいていい？","波が一度引いたら","警報も注意報も終わり、安全とわかったら","３０分たったら","津波は何度も来ることがあるよ。","あとから大きな波が来ることもあるよ。警報や注意報が終わり、安全がわかるまで海に近づかないでね。"],"en":["You escaped to high ground. The sea looks calm again after a tsunami. When can you go back?","When the first wave pulls back","When all alerts end and it is safe","After 30 minutes","Can a tsunami come more than once?","Later waves may be bigger. Stay away until all warnings and advisories are lifted and it is safe to return."],"correct":1,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["津波が何度も来るとき、いちばん大きな波はいつ来るの？","かならず１回目","かならず２回目","何回目かは決まっていない","はじめの波が小さくても、次の波はどうかな？","あとから大きな波が来ることがあるよ。警報や注意報が終わるまで、安全な高い所にいよう。"],"en":["A tsunami can bring many waves. Which one will be the biggest?","Always the first one","Always the second one","It could be any of them","What if the first wave is small?","A later wave can be bigger. Stay on high ground until all warnings and advisories are lifted."],"correct":2,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]},{"ja":["海の近くで大きな地震！ 「海の水が引いてから逃げよう」と言われたよ。どうする？","水が引くのを待たず高い所へ","水が引いてから高い所へ","波の音が大きくなってから逃げる","津波の前に、海の水はいつも引くのかな？","海の水が引かずに津波が来ることもあるよ。動けるようになったら、海を見に行かず、すぐ高い所へ逃げよう。"],"en":["A big quake hits near the beach. A friend says to wait for the sea to pull back. What should you do?","Go uphill as soon as I can move safely","Wait for the water to pull back","Wait until I hear loud waves","Does the sea always pull back before a tsunami?","The sea may not pull back at all. As soon as you can move safely, head to higher ground without going to look."],"correct":0,"src":"https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/","publisher":["気象庁","Japan Meteorological Agency"]}],[{"ja":["もしものときの水は、１人１日３リットルが目安。飲むほかに、何に使う分かな？","おさらをあらう","ごはんを作る","手をあらう","お米をたくときに使う水は、ごはんの一部になるね。","飲む水と、料理に使う水を合わせて３リットルだよ。手やおさらをあらう水は、別に用意しよう。"],"en":["Plan on 3 liters of emergency water per person per day. Besides drinking, what does that cover?","Washing dishes","Cooking meals","Washing hands","Think about what happens to the water you cook rice in.","The 3 liters are for drinking and cooking. Store extra water for washing hands and dishes."],"correct":1,"src":"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html","publisher":["農林水産省","Ministry of Agriculture, Forestry and Fisheries"]},{"ja":["地震で家の階段が使えなくなるかも。もしものときの水はどこに置く？","１階だけ","２階だけ","１階と２階にわける","１階にいるときも、２階にいるときも、水がほしいよね。","１階と２階に水をわけておくと、階段が通れなくても、今いる階で水が使えるよ。"],"en":["Your stairs might be blocked after an earthquake. Where can your family store water so you can reach it from either floor?","Only downstairs","Only upstairs","On both floors","Could you reach the water without the stairs?","Keeping water on both floors means you can reach some even if you cannot use the stairs."],"correct":2,"src":"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html","publisher":["農林水産省","Ministry of Agriculture, Forestry and Fisheries"]},{"ja":["もしものためにとっておいた水を今日２本飲んだよ。もとの本数にもどすには？","使った２本を買い足す","あと１本だけ買う","全部なくなるまで待つ","いつ地震がきても、同じ数のボトルがあるといいね。","使った分をすぐに買い足すと、水をいつも同じくらい用意しておけるよ。"],"en":["You used two bottles from your emergency supply today. How can you keep the same amount ready?","Replace both bottles","Buy just one bottle","Wait until all the water is gone","You want the same number ready for any day.","Buy replacements for what you use so you always have enough emergency water."],"correct":0,"src":"https://www.city.sanda.lg.jp/kurashi/jogesuido/josuido/suidoukurashi/29808.html","publisher":["三田市","City of Sanda"]},{"ja":["きれいなボトルに、水道の水をためておくよ。空気がはいりにくい入れ方はどれ？","半分まで入れてふたをする","口までいっぱいにしてすぐふたをする","いっぱいにして、一晩ふたを開ける","水がはいっていない所には、何がはいっているかな？","きれいなボトルの口まで水道の水を入れ、すぐにふたをしよう。中に空気が残りにくいよ。"],"en":["How can you store tap water in a clean bottle in Japan with as little air inside as possible?","Half fill it and close it","Fill to the top and close it right away","Fill it and leave it open overnight","What fills the part without water?","Fill the clean bottle right to the top with tap water and close it straight away to keep air out."],"correct":1,"src":"https://www.waterworks.metro.tokyo.lg.jp/kurashi/shinsai/sonae/kumioki","publisher":["東京都水道局","Tokyo Waterworks"],"pictures":["half","full","open"]},{"ja":["１人が１日に飲んだり、料理に使ったりする水は約３リットル。１リットルのボトルなら何本？","１本","２本","３本","１本で１リットル。２本で２リットルだね。","１リットルのボトル３本で、１人の１日分だよ。おうちの人と、水がどこにあるか見てみよう。"],"en":["One person needs about 3 liters of water for drinking and cooking each day. How many 1-liter bottles is that?","One bottle","Two bottles","Three bottles","One bottle holds 1 liter. Two hold 2 liters.","Three 1-liter bottles make a day’s supply for one person. Ask a grown-up where your family keeps water."],"correct":2,"src":"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html","publisher":["農林水産省","Ministry of Agriculture, Forestry and Fisheries"],"pictures":["water1","water2","water3"]},{"ja":["おうちの人と水をもらいに行くよ。水のボトルを運ぶとき、両手があくのはどれ？","リュックに入れてせおう","手さげぶくろに入れて持つ","わきにかかえて持つ","ころびそうになったとき、手を使えるかな？","リュックに入れてせおう。水は重いから、むりをせず、大人といっしょに運んでね。"],"en":["You go to collect water with a grown-up. How can you carry the bottles with both hands free?","Wear a backpack","Carry a shopping bag","Hold them under my arms","Could you use your hands if you tripped?","A backpack keeps both hands free. Water is heavy, so carry only what you can manage with a grown-up."],"correct":0,"src":"https://www.waterworks.metro.tokyo.lg.jp/kurashi/shinsai/kyoten","publisher":["東京都水道局","Tokyo Waterworks"]}]];
 const kana={"台所":"だいどころ","大":"おお","地震":"じしん","火":"ひ","遠":"とお","机":"つくえ","行":"い","下":"した","頭":"あたま","守":"まも","外":"そと","走":"はし","出":"で","湯":"ゆ","安全":"あんぜん","立":"た","乗":"の","知":"し","音":"おと","後":"うし","席":"せき","歩":"ある","前":"まえ","近":"ちか","手":"て","急":"きゅう","止":"と","何":"なに","本棚":"ほんだな","重":"おも","本":"ほん","置":"お","真":"ま","中":"なか","上":"うえ","場所":"ばしょ","階":"かい","長":"なが","開":"あ","人":"ひと","落":"お","所":"ところ","出口":"でぐち","係":"かかり","話":"はなし","聞":"き","友":"とも","集":"あつ","道":"みち","広場":"ひろば","駅":"えき","火事":"かじ","公園":"こうえん","番":"ばん","電話":"でんわ","店":"みせ","住所":"じゅうしょ","今":"いま","教":"おし","名前":"なまえ","目":"め","言":"い","自分":"じぶん","家":"いえ","消防車":"しょうぼうしゃ","来":"く","建物":"たてもの","伝":"つた","階段":"かいだん","通":"とお","体":"からだ","低":"ひく","少":"すく","着":"つ","見":"み","地図":"ちず","写真":"しゃしん","両方":"りょうほう","使":"つか","別":"べつ","待":"ま","運":"はこ","消防":"しょうぼう","服":"ふく","水":"みず","次":"つぎ","地面":"じめん","顔":"かお","右":"みぎ","左":"ひだり","海":"うみ","弱":"よわ","動":"うご","警報":"けいほう","高":"たか","引":"ひ","間":"ま","合":"あ","強":"つよ","川":"かわ","遊":"あそ","津波":"つなみ","橋":"はし","合図":"あいず","旗":"はた","赤":"あか","白":"しろ","黄色":"きいろ","丸":"まる","四":"よっ","四角":"しかく","静":"しず","波":"なみ","一度":"いちど","注意報":"ちゅういほう","終":"お","何度":"なんど","回目":"かいめ","何回目":"なんかいめ","決":"き","小":"ちい","１人":"ひとり","１日":"いちにち","目安":"めやす","飲":"の","分":"ぶん","作":"つく","米":"こめ","一部":"いちぶ","料理":"りょうり","用意":"ようい","今日":"きょう","２本":"にほん","１本":"いっぽん","３本":"さんぼん","買":"か","足":"た","全部":"ぜんぶ","同":"おな","数":"かず","水道":"すいどう","空気":"くうき","入":"い","方":"かた","半分":"はんぶん","口":"くち","一晩":"ひとばん","残":"のこ","約":"やく","何本":"なんぼん","両手":"りょうて","持":"も","大人":"おとな","逃":"に","壁":"かべ","窓":"まど","海辺":"うみべ","放送":"ほうそう","３０分":"さんじゅっぷん","１階":"いっかい","２階":"にかい","備蓄":"びちく","問題":"もんだい","正解":"せいかい","奥":"おく","台":"だい","画面":"がめん","４人":"よにん","１組":"ひとくみ","完成":"かんせい","番号":"ばんごう","１問":"いちもん","会場":"かいじょう","入口":"いりぐち","引換券":"ひきかえけん","絵":"え","休":"やす","選":"えら","考":"かんが","一緒":"いっしょ","受":"う","組":"く","何人":"なんにん","楽":"たの","再挑戦":"さいちょうせん","挑戦":"ちょうせん","復習":"ふくしゅう","読":"よ","合流":"ごうりゅう","場":"ば","取":"と","本数":"ほんすう","１回目":"いっかいめ","２回目":"にかいめ"};
 const words=new RegExp(Object.keys(kana).sort((a,b)=>b.length-a.length).join('|'),'g');
@@ -611,16 +807,6 @@ function navigate(n){
 }
 cleanUp();
 
-function cover(){
- return `<div class="start">${rehearsal?demoMark():''}
-  <div class="hero">${mascot}<h1 class="title">${t('防災<span>クイ<b>ズ</b></span>','Safety <span>Quiz</span>')}</h1></div>
-  <p class="prompt"><span>${say('４人で１組。自分の番号をえらぼう！','One station each for your team of four')}</span></p>
-  <div class="grid">${[1,2,3,4].map(n=>`<a class="team t${n}" href="?g=${n}${rehearsal?'&amp;demo=1':''}" data-g="${n}" aria-label="${station(n)} ${subject(n)}">
-    <div><div class="name">${en?'Station':''}<span class="num">${n}</span>${en?'':'番'}</div><div class="topic">${read(subject(n))}</div></div>
-    <div class="pic">${art[n]}</div></a>`).join('')}</div>
-  <button class="how" type="button" data-action="help">${book}${t('あそびかた','How to play')}</button>
- </div>`
-}
 function picture(id){
  if(!id)return '';
  let body='';
@@ -644,17 +830,51 @@ function picture(id){
  }
  return `<svg class="choice-art" viewBox="0 0 60 48" aria-hidden="true">${body}</svg>`
 }
+
+const spark=`<svg class="rays" viewBox="0 0 48 53" aria-hidden="true" stroke="#fff" stroke-linejoin="round" stroke-width="4.5" fill="#ffbf15"><path d="M5 12q-1-6 5-6l5 1q4 0 3 6l-5 19q-2 5-4 0ZM25 31l7-17q2-4 6-1l4 4q3 3-1 6L28 34q-5 3-3-3Z"/></svg>`;
+const glint=`<svg class="glint" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2Q25 19 42 22Q25 25 22 42Q19 25 2 22Q19 19 22 2Z" fill="#ffcb28" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
+function mascotHero(variant){
+ const success=variant==='success',home=variant==='cover',used=pass?.used>0;
+ let heading;
+ if(home)heading=`<h1 class="lettering" aria-label="${t('防災クイズ','Safety Quiz')}"><span class="topline">${t('<small>ぼうさい</small>防災','Safety')}</span><span class="lowline">${t('<i>ク</i><i>イ</i><i>ズ</i>','Quiz')}</span>${spark}</h1>`;
+ else{
+   const title=success?(used?t('やったね！','Well done!'):rehearsal?t('練習用','Practice'):t('正解！','Correct!')):subject(g);
+   heading=`<div class="scene-label"><div class="station"><div class="micro-icon">${art[g]}</div><span>${station(g)}</span></div>
+   <${success?'h1':'div'} class="word" ${success?'tabindex="-1"':''}><span>${read(title)}</span>${success?glint:''}</${success?'h1':'div'}></div>`;
+ }
+ return `<div class="poster"><div class="cast">${heading}<div class="character">${mascot}${success?spark+glint:home?glint:'<b class="curious" aria-hidden="true">?</b>'}</div></div></div>`
+}
+function cover(){
+ return `<div class="start">${mascotHero('cover')}<div class="paper"><div class="choose">
+ ${rehearsal?demoMark():''}
+ <p class="prompt"><span>${say('自分の番号をえらぼう','Choose your station')}</span></p>
+ <div class="grid">${[1,2,3,4].map(n=>`<a class="team t${n}" href="?g=${n}${rehearsal?'&amp;demo=1':''}" data-g="${n}" aria-label="${station(n)} ${subject(n)}">
+ <span class="number"><strong>${n}</strong>${en?'':'<small>番</small>'}</span><div class="pic">${art[n]}</div>
+ <span class="topic">${read(subject(n))}</span>${arrow}</a>`).join('')}</div>
+ <button class="how" type="button" data-action="help">${book}<span>${t('あそびかた','How to play')}</span>${arrow}</button>
+ </div></div></div>`
+}
+function content(){
+ document.documentElement.setAttribute('data-screen',g?(pass?'success':'quiz'):'cover');
+ if(!g)return cover();
+ return `<article class="t${g} ${pass?.used?"used-title":""} ${pass?'success':'quiz'}">${mascotHero(pass?'success':'quiz')}<div class="paper">
+ <div class="sheet">${rehearsal?demoMark():''}${pass?certificate():quiz()}</div></div></article>`
+}
+function demoMark(){return `<div class="demo-label">${t('練習用 ・ ピースと交換できません','Practice · Not redeemable')}</div>`}
 function quiz(){
  const q=question();
- return `<div class="pad"><div class="qpic">${art[g]}</div>
- <h1 class="question" tabindex="-1">${read(q[0])}</h1>
+ return `<div class="quiz-content">
+ <h1 class="question" tabindex="-1"><span>${read(q[0])}</span></h1>
  <div class="answers">${run.order.map((v,i)=>{
  const off=run.missed.includes(v);
- return `<button type="button" data-a="${v}" class="choice" ${off?'disabled':''}><span class="num">${off?'×':'ABC'[i]}</span><span>${read(q[v+1])}</span>${picture(entry().pictures?.[v])}</button>`}).join('')}</div>
+ return `<button type="button" data-a="${v}" class="choice" ${off?'disabled':''}><span class="num">${off?'×':'ABC'[i]}</span><span class="answer-text">${read(q[v+1])}</span>${picture(entry().pictures?.[v])}${arrow}</button>`}).join('')}</div>
  <div aria-live="polite" id="feedback">${run.missed.length?hint():''}</div>
  </div>`
 }
-function hint(){return `<div class="hint" role="status"><b>${t('おしい！ ヒントだよ','Almost! Here’s a hint.')}</b>${read(question()[4])}</div>`}
+function hint(){
+ return `<div class="hint" role="status"><b>${bulb}${t('ヒント','Hint')}</b><div>${read(question()[4])}</div></div>`
+}
+
 function render(){
  document.documentElement.lang=t('ja','en');
  document.title=(g?station(g)+' · '+subject(g)+' | ':'')+t('防災ピースコネクト','Safety Puzzle Quiz');
@@ -681,23 +901,15 @@ function showInfo(help){
  info.showModal()
 }
 
-const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>';
-function content(){
- if(!g)return cover();
- return `<article class="card t${g} ${pass?'success':'quiz'}">
- <div class="band"><span class="badge">${station(g)}</span><span>${read(subject(g))}</span></div>
- ${rehearsal?demoMark():''}${pass?certificate():quiz()}</article>`
-}
-function demoMark(){return `<div class="demo-label">${t('練習用 ・ ピースと交換できません','Practice · Not redeemable')}</div>`}
-
 
 const scissors=`<svg viewBox="0 0 40 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 14l15 26M25 14 10 40" stroke-width="4"/><circle cx="11.5" cy="9" r="6.8"/><circle cx="28.5" cy="9" r="6.8"/><circle cx="20" cy="22" r="2.3" fill="#fff" stroke-width="1.7"/></svg>`;
 const down=`<svg viewBox="0 0 24 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="m5 6 7 7 7-7M5 17l7 7 7-7"/></svg>`;
+
 function ticketBody(showUsed){
  return `<div class="passbody">
  <div class="passname">${jigsaw}<span>${t('ピース引換券','Puzzle pass')}</span></div>
- <div class="passno">${en?'<small>Station</small>':''}<b>${g}</b>${en?'':'<small>番</small>'}</div>
- ${showUsed?`<div class="stamp">${tick}${t('引換済み','Redeemed')}</div>`:`<div class="passinfo">${rehearsal?t('練習用','Practice'):subject(g)}</div>`}
+ <div class="identity"><div class="passno">${en?'<small>Station</small>':''}<b>${g}</b>${en?'':'<small>番</small>'}</div>
+ ${showUsed?`<div class="stamp">${tick}${t('引換済み','Redeemed')}</div>`:`<div class="passinfo">${art[g]}<span>${rehearsal?t('練習用','Practice'):subject(g)}</span></div>`}</div>
  <div class="issued">${showUsed?t('引換','Used'):t('発行','Issued')}　${clock(showUsed?pass.used:pass.issued)}</div></div>`
 }
 function ticket(){
@@ -706,15 +918,14 @@ function ticket(){
 }
 function certificate(){
  const used=pass.used>0,q=entry();
- return `<div class="pad award">
- <div class="winhead">${mascot}<h1 class="win" tabindex="-1">${used?t('ひきかえたよ！','Redeemed!'):rehearsal?t('もぎりの練習','Practice'):say('正解！','Correct!')}</h1></div>
+ return `<div class="award">
  ${rehearsal||used?'':`<p class="explain">${read(question()[5])}</p>`}
  ${ticket()}
  <p class="directions">${used?say('４人でピースを合わせて、絵を完成させよう！','Meet your team and put all four pieces together!'):rehearsal?t('券の右端の「スタッフ用」を押して、もぎりを試せます。','Tap “Staff only” on the right to practice tearing off the stub.'):say('奥のパズル台でスタッフにこの画面を見せて、ピースを１つもらおう！','Show this pass to the staff at the back table to get your piece!')}</p>
- <button class="mini" type="button" data-action="map">${mapIcon}<span>${say('パズル台の場所','Find the puzzle table')}</span></button>
- <div class="links">${used?(rehearsal?`<button type="button" data-action="training">${t('もう一度もぎりを練習','Reset practice pass')}</button>`:`<button type="button" data-action="again">${say('もう一度あそぶ','Play again')}</button>`):rehearsal?'':`<a class="ref" href="${q.src}" target="_blank" rel="noopener noreferrer">${t('出典　','Source · ')}${q.publisher[+en]}</a>`}</div>
- </div>`
+ <button class="mini" type="button" data-action="map">${mapIcon}<span>${say('パズル台の場所','Find the puzzle table')}</span>${arrow}</button>
+ <div class="links">${used?(rehearsal?`<button type="button" data-action="training">${t('もう一度もぎりを練習','Reset practice pass')}</button>`:`<button type="button" data-action="again">${say('もう一度あそぶ','Play again')}</button>`):rehearsal?'':`<a class="ref" href="${q.src}" target="_blank" rel="noopener noreferrer">${t('出典　','Source · ')}${q.publisher[+en]}</a>`}</div></div>`
 }
+
 function staffView(){
  refreshReceipt();
  if(!pass||pass.used||run.phase!=='pass')return;
@@ -789,7 +1000,7 @@ function staffView(){
 function celebrate(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const target=$('#confetti');const colors=['#ffbf00','#ff715b','#2ca9ff','#23c897','#ff8bad'];
- for(let i=0;i<47;i++){const b=document.createElement('i');b.style.cssText=`background:${colors[i%5]};left:${Math.random()*100}%;animation-delay:${Math.random()*.77}s;--dx:${Math.random()*170-85}px;border-radius:${i%3===0?'50%':'2px'}`;b.onanimationend=()=>b.remove();target.append(b)}
+ for(let i=0;i<32;i++){const b=document.createElement('i');b.style.cssText=`background:${colors[i%5]};left:${Math.random()*100}%;animation-delay:${Math.random()*.77}s;--dx:${Math.random()*170-85}px;border-radius:${i%3===0?'50%':'2px'}`;b.onanimationend=()=>b.remove();target.append(b)}
 }
 $('#mapButton').onclick=()=>showInfo(false);
 $('#info').onclick=e=>{if(e.target===$('#info')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
