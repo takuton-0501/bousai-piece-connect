@@ -545,6 +545,38 @@ dialog.staff{padding:19px 22px 20px;background:#fff;text-align:center;overflow-x
  .langchoices button{min-height:68px;border-width:2px;box-shadow:4px 4px 0 var(--ink)}
  .welcome .live-note{font-size:.65rem}
 }
+/* Share spare space above and below the whole activity. The header stays put. */
+@media(max-width:860px){
+ .layout{
+  min-height:calc(100vh - var(--bar));
+  min-height:calc(100dvh - var(--bar));
+  display:flex;flex-direction:column;justify-content:center
+ }
+ .start .opener,.start .chooser{flex:none;width:100%;margin-block:0}
+ article.layout::before,article.layout::after{content:"";flex:3 0 0}
+ article.layout::before{background:var(--paint)}
+ article.layout::after{background:var(--paper)}
+ article.layout .flyer{
+  flex:3 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center
+ }
+ article.layout .poster{flex:none;margin-block:0}
+ article.layout .paper{
+  flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--paper)
+ }
+ .quiz .poster{padding-block:clamp(10px,1.9svh,21px)}
+ .quiz .paper,.welcome .paper,.success .paper{
+  padding-block:clamp(18px,3svh,32px) max(clamp(18px,3svh,32px),env(safe-area-inset-bottom))
+ }
+ .success .flyer,.welcome .flyer{flex-grow:2}
+}
+@media(max-height:740px) and (max-width:860px){
+ .quiz .poster{padding-block:7px}
+ .quiz .paper,.welcome .paper,.success .paper{padding-block:16px max(16px,env(safe-area-inset-bottom))}
+}
+@media(min-width:861px){
+ .layout{min-height:calc(100dvh - var(--bar))}
+}
+
 
 </style>
 </head>
@@ -1160,7 +1192,7 @@ function makeWall(testId){
   }
   item.paint=()=>{fit();frame.contentWindow?.reflectQuiz?.(item.data)};
   frame.onload=item.paint;
-  frame.src='?mirror=1&rev=10'+(testId?'&trial=preview':'');
+  frame.src='?mirror=1&rev=11'+(testId?'&trial=preview':'');
   new ResizeObserver(fit).observe(glass);
   zoom.onclick=()=>toggle(el);
   glass.onclick=()=>toggle(el)
