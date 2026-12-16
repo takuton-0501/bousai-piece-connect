@@ -357,6 +357,15 @@ dialog.staff{padding:19px 22px 20px;background:#fff;text-align:center;overflow-x
  .staff .cancel{min-height:34px}
 }
 
+
+@media(max-height:625px){
+ dialog.staff{padding-block:12px}
+ .staff .dialogtop{margin-bottom:7px}
+ .staff .demo-label{font-size:.79rem;letter-spacing:0;line-height:1.4}
+ .staff .cutnote{font-size:.92rem;line-height:1.45}
+ .staff .status{font-size:.82rem}
+ .staff .cutting .passbody{min-height:156px}
+}
 </style>
 <body>
 <div aria-hidden="true" class="bg">
@@ -912,7 +921,7 @@ function content(){
  const phase=run.phase;
  return `<article class="card t${g} ${phase==='pass'?'success':phase}">${band()}${rehearsal?demoMark():''}${({quiz,right:correct,spot,pass:certificate})[phase]()}</article>`
 }
-function demoMark(){return `<div class="demo-label">${t('練習用 ・ ピースと交換できません','Practice only · Not valid for a piece')}</div>`}
+function demoMark(){return `<div class="demo-label">${t('練習用 ・ ピースと交換できません','Practice · Not redeemable')}</div>`}
 
 
 const scissors=`<svg viewBox="0 0 40 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 14l15 26M25 14 10 40" stroke-width="4"/><circle cx="11.5" cy="9" r="6.8"/><circle cx="28.5" cy="9" r="6.8"/><circle cx="20" cy="22" r="2.3" fill="#fff" stroke-width="1.7"/></svg>`;
@@ -936,7 +945,7 @@ function certificate(){
  ${ticket()}
  <p class="directions">${used?say('４人でピースを合わせて、絵を完成させよう！','Meet your team and put all four pieces together!'):say('奥のパズル台でスタッフにこの画面を見せて、ピースを１つもらおう！','Show this pass to the staff at the back table to get your piece!')}</p>
  <button class="mini" type="button" data-action="map">${mapIcon}<span>${say('パズル台の場所','Find the puzzle table')}</span></button>
- <div class="links">${rehearsal?`<button type="button" data-action="training">${t('もぎりを練習する','Reset practice pass')}</button>`:''}
+ <div class="links">${rehearsal&&used?`<button type="button" data-action="training">${t('もう一度もぎりを練習','Reset practice pass')}</button>`:''}
  <button type="button" data-action="again">${say('ほかの問題もとく','Play again')}</button></div></div>`
 }
 function staffView(){
@@ -954,11 +963,11 @@ function staffView(){
  <div class="rail"><div class="seam"></div><span class="end">${down}</span>
  <button type="button" class="handle" aria-label="${t('下まで動かして引き換える','Slide down to redeem')}">${scissors}</button>
  </div></div></div>
- <p class="status" role="status">${t('最後まで切ると引換済みになります。','A full swipe marks this pass as redeemed.')}</p>
+ <p class="status" role="status">${t('最後まで切ると引換済みになります。','Slide to the arrow to redeem.')}</p>
  <button type="button" class="mini keycut" hidden>${t('引き換えを確定する','Confirm redemption')}</button>`;
  const handle=$('.handle'),rail=$('.rail'),voucher=$('.cutting'),status=$('.status'),confirm=$('.keycut');
  const stationNumber=g,issued=pass.issued;
- let id=null,origin=0,distance=0,progress=0,cut=false;
+ let id=null,origin=0,distance=0,progress=0,cut=false,goal=0;
  function reset(){
   id=null;progress=0;voucher.classList.remove('dragging');voucher.style.setProperty('--progress','0%');voucher.style.setProperty('--angle','0deg');
   status.textContent=t('ハサミを下まで動かしてください。','Drag the scissors all the way down.')
@@ -983,20 +992,22 @@ function staffView(){
  const drag=e=>{
   if(e.pointerId!==id||cut)return;
   progress=Math.max(0,Math.min(1,(e.clientY-origin)/distance));
+  // Let either the handle center or the fingertip reach the arrow.
+  if(progress>=.76&&(e.clientY>=goal||distance*(1-progress)<=21))progress=1;
   voucher.style.setProperty('--progress',progress*100+'%');voucher.style.setProperty('--angle',(progress*progress*6)+'deg');
-  status.textContent=progress>=.96?t('指を離して引き換えます。','Release to redeem.'):t('そのまま下までスライド','Keep sliding down.')
+  status.textContent=progress===1?t('指を離して引き換えます。','Release to redeem.'):t('そのまま下までスライド','Keep sliding down.')
  };
  handle.onpointerdown=e=>{
   if(cut||id!==null||e.button!==0||!e.isPrimary)return;
   e.preventDefault();confirm.hidden=true;
-  id=e.pointerId;origin=e.clientY;distance=Math.max(1,rail.getBoundingClientRect().height);
+  id=e.pointerId;origin=e.clientY;const track=rail.getBoundingClientRect();distance=Math.max(1,track.height);goal=track.top+distance-22;
   handle.setPointerCapture(id);voucher.classList.add('dragging')
  };
  handle.onpointermove=drag;
  handle.onpointerup=e=>{
   if(e.pointerId!==id||cut)return;
   drag(e);
-  if(progress>=.96)drop();else reset()
+  if(progress===1)drop();else reset()
  };
  handle.onlostpointercapture=handle.onpointercancel=e=>{if(e.pointerId===id&&!cut)reset()};
  handle.onclick=e=>{
