@@ -529,11 +529,14 @@ dialog.staff{padding:19px 22px 20px;background:#fff;text-align:center;overflow-x
 .twelve .panel:not(.solo) .zoom{width:2.15em}
 .twelve .panel:not(.solo) .screen{grid-template-columns:minmax(0,36fr) minmax(0,64fr)}
 .twelve .panel:not(.solo) .detail{
- display:flex;gap:clamp(4px,3cqh,15px);padding:2.5cqw 3cqw 2.5cqw 2.5cqw;cursor:zoom-in;
- font-size:clamp(11px,min(3.85cqw,5.9cqh),21px);line-height:1.33
+ display:flex;gap:clamp(3px,2.1cqh,12px);padding:2.4cqh 2.5cqw;cursor:zoom-in;
+ font-size:clamp(11px,min(3.8cqw,5.6cqh),21px);line-height:1.3
 }
-.twelve .panel:not(.solo) .deskquestion{font-size:1.045em;line-height:1.38}
-.twelve .panel:not(.solo) .option{padding:.33em 0;gap:.46em;grid-template-columns:1.4em 1fr 1.05em}
+.twelve .panel:not(.solo) .deskquestion{font-size:1.045em;line-height:1.33}
+.twelve .panel:not(.solo) .option{padding:.22em 0;gap:.4em;grid-template-columns:1.4em 1fr 1.05em}
+.twelve .panel:not(.solo) .detail.snug{font-size:clamp(10px,min(3.48cqw,5.12cqh),20px);gap:1.6cqh}
+.twelve .panel:not(.solo) .detail.brief .option span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.twelve .panel:not(.solo) .detail.brief .deskquestion{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .twelve .panel:not(.solo) .record{font-size:1em;line-height:1.2}
 .twelve .panel:not(.solo) .record b{font-size:.8em}
 .twelve .solo .detail{cursor:zoom-out}
@@ -1133,7 +1136,7 @@ function welcome(){
  <div class="langchoices">
  <button type="button" data-lang="ja" lang="ja"><span><ruby>日本語<rt>にほんご</rt></ruby></span>${incline}</button>
  <button type="button" data-lang="en" lang="en"><span>English</span>${incline}</button></div>
- <div class="live-note"><span>クイズの進み具合を匿名でスタッフに共有します。<br><span lang="en">Quiz progress is shared anonymously with staff.</span></span><b>#${run.live.slice(-4).toUpperCase()}</b></div>
+ <div class="live-note"><span>クイズの進み具合を匿名でスタッフに共有します。<br><span lang="en">Quiz progress is shared anonymously with staff.</span></span></div>
  </div></div></article>`
 }
 
@@ -1148,7 +1151,7 @@ function cover(){
  ${banner}</div>
  <div class="chooser">
  ${rehearsal||simulated?demoMark():''}
- <p class="prompt">${say('自分の番号をえらぼう','Choose your station')}</p>
+ <p class="prompt">${say('テーマをえらぼう','Choose a topic')}</p>
  <div class="grid">${[1,2,3,4].map(n=>`<a class="team t${n}" href="?g=${n}${rehearsal?'&amp;demo=1':simulated?'&amp;trial='+encodeURIComponent(trial):''}" data-g="${n}" aria-label="${station(n)} ${subject(n)}">
  ${numberArt(n)}${paperArt(n)}
  <div class="topic">${read(subject(n))}</div>${incline}</a>`).join('')}</div>
@@ -1175,7 +1178,7 @@ function content(root=document.documentElement){
  root.setAttribute('data-screen',g?(pass?'success':'quiz'):'cover');
  if(!g)return cover();
  return `<article class="layout t${g} ${pass?.used?"used-title":""} ${pass?'success':'quiz'}">${stagePoster()}<div class="paper">
- <div class="sheet">${rehearsal||simulated?demoMark():''}${pass?certificate():quiz()}${rehearsal||pass?.used?'':projection?projectionNote():`<div class="live-note"><span>${t('クイズの進み具合を匿名でスタッフに共有します','Quiz progress is shared anonymously with staff.')}</span><b>#${run.live.slice(-4).toUpperCase()}</b></div>`}</div></div></article>`
+ <div class="sheet">${rehearsal||simulated?demoMark():''}${pass?certificate():quiz()}${rehearsal||pass?.used?'':projection?projectionNote():`<div class="live-note"><span>${t('クイズの進み具合を匿名でスタッフに共有します','Quiz progress is shared anonymously with staff.')}</span></div>`}</div></div></article>`
 }
 function demoMark(){return `<div class="demo-label">${t('練習用 ・ ピースと交換できません','Practice · Not redeemable')}</div>`}
 function quiz(){
@@ -1197,7 +1200,7 @@ function render(){
  document.title=(g?(projection?'':station(g)+' · ')+subject(g)+' | ':'')+t('防災ピースコネクト','Safety Puzzle Quiz');
  $('#home span').textContent=t('防災ピースコネクト','Safety Puzzle');
  $('#home').disabled=!!pass?.used&&!rehearsal||projection;
- $('#home').setAttribute('aria-label',$('#home').disabled?$('#home span').textContent:t('番号をえらぶ','Choose your station'));
+ $('#home').setAttribute('aria-label',$('#home').disabled?$('#home span').textContent:t('テーマをえらぶ','Choose a topic'));
  $('#mapButton span').textContent=t('会場マップ','Map');
  $('#mapButton').setAttribute('aria-label',t('会場マップ','Venue map'));
  $('#language span').textContent=t('English','日本語');
@@ -1207,7 +1210,7 @@ function render(){
  window.scrollTo(0,0);syncLive();
 }
 function showInfo(help,preview=false){
- const steps=t(['４人で１組。１〜４番に１人ずつわかれよう。','自分の番号のQRを読んで、１問とこう。３つの中から１つえらんでね。','正解したら、奥のパズル台でスタッフに引換券を見せよう。１人１つピースをもらえるよ。','４人でピースを合わせて絵を完成させよう！'],['Form a team of four. Each person goes to a different station.','Scan your QR code and answer one question. Pick one of three answers.','Get it right and show your pass to staff at the back table. Collect one piece per person.','Meet up and join your four pieces to finish the picture!']);
+ const steps=t(['４人で１組。１〜４番に１人ずつわかれよう。','ポスターのQRを読んで、１問とこう。３つの中から１つえらんでね。','正解したら、奥のパズル台でスタッフに引換券を見せよう。１人１つピースをもらえるよ。','４人でピースを合わせて絵を完成させよう！'],['Form a team of four. Each person goes to a different station.','Scan your QR code and answer one question. Pick one of three answers.','Get it right and show your pass to staff at the back table. Collect one piece per person.','Meet up and join your four pieces to finish the picture!']);
  const info=$('#info');
  const markup=`<div class="dialogtop"><h2 id="infoTitle">${help?t('あそびかた','How to play'):say('会場マップ','Venue map')}</h2><button class="close" type="button" aria-label="${t('閉じる','Close')}"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
   ${help?`<ol>${steps.map((s,i)=>`<li><span class="num">${i+1}</span><span>${read(s)}</span></li>`).join('')}</ol>`:''}
@@ -1410,12 +1413,12 @@ function sampleScreens(count){
  return samples
 }
 function showTwelveSamples(){
- const wall=makeWall(''),batch=sampleScreens(12);
+ const wall=makeWall('',true),batch=sampleScreens(12);
  wall.status('表示見本');
  $('#wire').style.color='var(--yellow)';
  $('.deskbrand h1').textContent='3卓・12画面';
  $('.deskbrand span').textContent='通信なし';
- const refresh=()=>batch.forEach(s=>wall.accept(s));refresh();setInterval(refresh,12000)
+ batch.forEach(s=>wall.accept(s))
 }
 const showCode=`<svg xmlns="http://www.w3.org/2000/svg" width="1034" height="1034" viewBox="0 0 47 47" shape-rendering="crispEdges">
 <path fill="#fff" d="M0 0h47v47H0z"/>
@@ -1662,7 +1665,7 @@ function mountMirror(){
   window.scrollTo(0,s[11])
  }
 }
-function makeWall(testId){
+function makeWall(testId,sample=false){
  const mount=$('#view');
  const multi=opts.get('mode')==='12';
  const titles=['','地震','火事','津波','水の備蓄'];
@@ -1709,6 +1712,16 @@ function makeWall(testId){
   const el=$('#slot'+key),find=k=>el.querySelector(k),frame=find('iframe'),glass=find('.glass'),zoom=find('.zoom');
   const item={n,label,el,find,frame,glass,zoom,id:'',last:'',data:null,blank:0};
   slots.push(item);
+  const detail=find('.detail');
+  function fitAnswers(){
+   if(!multi||!detail.clientHeight)return;
+   detail.classList.remove('snug','brief');
+   if(el.classList.contains('solo'))return;
+   if(detail.scrollHeight>detail.clientHeight)detail.classList.add('snug');
+   if(detail.scrollHeight>detail.clientHeight)detail.classList.add('brief')
+  }
+  item.fitAnswers=fitAnswers;
+  if(multi)new ResizeObserver(fitAnswers).observe(el);
   function fit(){
    const s=item.data;if(!s)return;
    const w=glass.clientWidth,h=glass.clientHeight;if(!w||!h)return;
@@ -1764,7 +1777,7 @@ function makeWall(testId){
  function draw(){
   const now=Date.now();
   for(const [id,end] of closed)if(now>end.until)closed.delete(id);
-  for(const [id,r] of rows)if(now-r.at>120000)rows.delete(id);
+  for(const [id,r] of rows)if(!sample&&now-r.at>120000)rows.delete(id);
   const people=Array.from(rows.values());
   const plan=arrange(people,now),shownPeople=multi?Array.from(plan.values()):people;
   $('#playing').textContent=shownPeople.filter(r=>r.s[5]===0).length;
@@ -1775,7 +1788,7 @@ function makeWall(testId){
    const head=plan.get(item);
    const s=head?.s;
    if(item.id&&s?.[0]!==item.id)drop(item,false);
-   const idle=!!s&&(now-head.at>22000||!!s[14]);
+   const idle=!sample&&!!s&&(now-head.at>22000||!!s[14]);
    const code=s?'#'+s[0].slice(-4).toUpperCase():'';
    find('.tag').textContent=code;
    find('.state').textContent=!s?'待機中':idle?(now-head.at>22000?'更新待ち':'離席中'):s[6]===2?'言語選択中':s[8]===2?'引換操作中':s[5]?'引換待ち':s[8]===1?'マップ表示中':s[4].length?'ヒント表示中':'回答中';
@@ -1795,7 +1808,7 @@ function makeWall(testId){
     const mini=multi?'<span class="miniCode">'+code+'</span>':'';
     find('.detail').innerHTML=mini+(s[6]===2?'<p class="deskquestion">言語を選んでいます</p><div class="record">日本語　 /　 English</div>':`<p class="deskquestion">${q.ja[0]}</p><div class="deskoptions">${shown}</div>
      <div class="record"><span>${historyText||'未回答'}</span><b>${s[6]?'EN':'JP'}</b></div>`);
-    item.paint()
+    item.fitAnswers();item.paint()
    }
   }
  }
@@ -1817,7 +1830,7 @@ function makeWall(testId){
  function status(state){
   const wire=$('#wire');wire.textContent=state;wire.className=state==='受信中'?'good':state==='再接続中'?'bad':''
  }
- setInterval(draw,2000);
+ if(!sample)setInterval(draw,2000);
  draw();return {accept,status}
 }
 async function bootStaff(){
