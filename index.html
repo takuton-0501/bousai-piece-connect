@@ -702,10 +702,6 @@ dialog.staff{padding:19px 22px 20px;background:#fff;text-align:center;overflow-x
 .displayCell.silent .stagePhone{opacity:.51}
 .exchangeMark{position:absolute;display:none;bottom:0;right:0;font:900 clamp(9px,.92vw,23px)/1 var(--latin);width:1.32em;height:1.32em;place-items:center;background:var(--green);color:#111}
 .redeemable .exchangeMark{display:grid}
-.emptyStage{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:black}
-.emptyStage h2{font-size:clamp(26px,3.2vw,79px);font-weight:900;margin:.8em 0 .3em;letter-spacing:-.04em}
-.emptyStage p{font-size:clamp(13px,1.25vw,34px);color:#cccdce}
-.emptyStage .checkers{width:min(260px,30vw);background:var(--yellow);transform:rotate(-6deg);margin:auto}
 .stageJoin{position:absolute;inset:0;display:grid;grid-template-columns:46% 54%;align-items:center;background:var(--yellow);color:#101010;overflow:hidden}
 .stagePoster{position:relative;align-self:center;padding-left:12%;isolation:isolate}
 .bigTitle{position:relative;font-size:min(12.2vw,20.8vh);font-weight:900;letter-spacing:-.055em;line-height:.99;transform:skewX(-8deg);padding-top:.25em;margin-left:.05em}
@@ -756,10 +752,75 @@ dialog.staff{padding:19px 22px 20px;background:#fff;text-align:center;overflow-x
 }
 
 
-.realQrInfo{display:block;font-size:clamp(11px,1.2vw,24px);background:#111;color:white;padding:.16em .8em;font-weight:800;position:absolute;right:0;top:0;z-index:2}
+
 @media(max-width:600px){
  .stageBar:has(#sampleAction) #sampleAction{display:none}
 }
+
+/* Desktop projection */
+.stageShell,.gallery{background:#101112}
+.stageBar{min-height:clamp(60px,8.45vh,120px);background:#101112;gap:clamp(12px,2.4vw,75px);padding-inline:1.7vw}
+.stageBrand{font-size:clamp(20px,2vw,54px);line-height:1.1;gap:.47em}
+.stageBrand svg{filter:none;color:var(--yellow)}
+.stageBrand h1{transform:skew(-7deg);letter-spacing:-.065em}
+.stageMeters{font-size:clamp(13px,1.27vw,32px);gap:1.45em}
+.stageMeters b{font-size:1.66em;letter-spacing:-.025em}
+.stageBar #wire{font-size:clamp(12px,1vw,24px);white-space:nowrap}
+.stageBar #wide,.stageJoin #wide{display:flex;gap:.55em;align-items:center;justify-content:center;height:2.55em;width:auto;font-size:clamp(13px,1.03vw,22px);padding-inline:.86em;background:none;line-height:1;border:1px solid #656669;font-weight:800}
+.stageBar #wide svg,.stageJoin #wide svg{width:1.25em}
+.stageBar #wide:hover{background:#353637}
+.stageAction{font-size:clamp(13px,1.1vw,24px);padding:.5em .9em}
+.gallery{inset:0 var(--board-gap) var(--board-gap)}
+.exchangeMark{font-size:clamp(11px,1.13vw,28px);background:#101112;color:var(--green);line-height:1}
+.spotlight{grid-template-columns:44fr 56fr;padding:5vh 6vw 5vh 3vw;gap:2vw}
+.stageFocus{min-height:0}
+.spotlight aside{font-size:min(2.15vw,3.65vh);max-height:75vh}
+.spotlight h2{font-weight:850;margin:.65em 0 .8em}
+.pcTurn{position:absolute;right:3vw;bottom:3vh;display:flex;gap:10px}
+.pcTurn button{font:700 clamp(16px,1.8vw,38px)/1 var(--latin);width:2.2em;height:1.7em;border:1px solid #626363;display:grid;place-items:center}
+.pcTurn button:hover{background:var(--paper);color:#111}
+.stageJoin{position:fixed;inset:0;grid-template-columns:45.1% 54.9%}
+.stageJoin .eventQR{width:min(49vw,88vh);border-color:#101010;box-shadow:min(1vw,1.6vh) min(1vw,1.6vh) 0 #101010}
+.stageJoin #wide{position:absolute;right:1.2vw;top:1.15vw;color:#111;background:var(--yellow);border:2px solid #111;opacity:0;transition:opacity .15s}
+.stageJoin #wide:focus-visible,.stageJoin #wide:hover,.stageJoin:has(.stagePoster:hover) #wide{opacity:1}
+.stageJoin #wide:hover{background:white}
+:fullscreen .stageJoin #wide{display:none}
+.stagePoster .bigTitle,.waitingPoster .bigTitle{font-size:min(12.85vw,22vh)}
+.stagePoster .checkers{top:5%;right:1.7%;width:29%}
+.stagePoster .expoNote{font:700 min(1.5vw,2.68vh)/1.52 var(--display)}
+.emptyStage,.stageGate{position:absolute;inset:0;display:grid;grid-template-columns:50% 50%;align-items:center;background:var(--yellow);color:#101112;overflow:hidden}
+.waitingPoster{position:relative;padding-left:13%;isolation:isolate}
+.waitingPoster .checkers{position:absolute;top:8%;right:3.4%;width:30%;transform:rotate(-10deg);z-index:-1}
+.waitingRight,.gateCopy{padding-left:11%;display:flex;flex-direction:column;align-items:flex-start}
+.waitingSigns{display:flex;gap:.64vw}
+.waitingSigns>div{border:clamp(2px,.27vw,6px) solid;display:grid;place-items:center;background:var(--paint);width:min(7.55vw,13vh);aspect-ratio:1}
+.waitingSigns .iconprint{width:72%}
+.waitingRight h2,.gateCopy h1{font-size:min(3.6vw,6.2vh);font-weight:900;line-height:1.3;letter-spacing:-.055em;margin:.7em 0 .2em}
+.waitingRight p{font:700 min(2.4vw,4.4vh)/1.3 var(--latin);letter-spacing:-.025em}
+.gateCopy{padding-right:10%}
+.gateCopy h1{margin-top:0}
+.gateCopy p,.gateCopy a{font-size:clamp(16px,min(1.6vw,3vh),34px);font-weight:800}
+.gateCopy p{margin:.6em 0 1.6em;overflow-wrap:anywhere}
+.gateCopy a{background:#111;color:white;padding:.72em 1.3em;margin-bottom:.6em}
+.gateCopy a+a{color:#111;background:none;text-decoration:underline;text-underline-offset:5px;padding-left:0}
+@media(max-aspect-ratio:1/1){
+ .stageJoin{grid-template-columns:1fr}
+ .stageJoin .eventQR{width:min(82vw,56vh)}
+ .stageJoin .expoNote{font-size:clamp(11px,2.8vw,20px)}
+ .stageGate,.emptyStage{grid-template-columns:1fr;gap:6vh;justify-items:center;align-content:center}
+ .waitingPoster{width:78vw;padding-left:4%}
+ .waitingPoster .bigTitle{font-size:min(19vw,12vh)}
+ .waitingRight,.gateCopy{padding:0 8%;align-items:center;text-align:center}
+ .waitingRight h2,.gateCopy h1{font-size:7.5vw}
+ .waitingRight p{font-size:4.9vw}
+ .waitingSigns>div{width:14vw}
+ .spotlight{padding:7.5vh 4vw 2vh;grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:1vh}
+ .spotlight aside{font-size:clamp(12px,2.9vw,20px);max-height:32vh}
+ .pcTurn{top:1.5vh;left:4vw;right:auto;bottom:auto}
+}
+@media(max-width:880px){.stageBar{gap:12px}.stageMeters{font-size:12px}.stageBar #wide span{display:none}.stageBar #wide{border:0}}
+@media(max-width:600px){.stageBar{grid-template-columns:auto 1fr auto;min-height:68px;padding-inline:10px}.stageBar #wide{display:none}.stageMeters{grid-column:1/-1;font-size:11px}.stageBar #wire{justify-content:flex-end;font-size:11px}.stageBrand{font-size:14px}.stageAction{grid-area:1/3/2/4;font-size:11px;padding:4px}}
+
 
 </style>
 </head>
@@ -1354,7 +1415,29 @@ function createPhoneRenderer(){
   .tinyPage *{transition:none!important;animation:none!important;pointer-events:none!important}
   .tinyPage .overlay{position:absolute;inset:0;background:#111a;z-index:10;display:grid;place-items:center}
   .tinyPage .overlay dialog{display:block;position:static;margin:0;max-height:94%;overflow:hidden}
-  .tinyPage .overlay .handle{position:absolute}`;
+  .tinyPage .overlay .handle{position:absolute}
+  .tinyPage.pcTile{--bar:0px;--pad:3.2em}
+  .tinyPage.pcTile header,.tinyPage.pcTile .live-note,.tinyPage.pcTile .links,.tinyPage.pcTile .mini{display:none}
+  .tinyPage.pcTile article.layout{height:100%;min-height:calc(840px);grid-template-columns:45fr 55fr}
+  .tinyPage.pcTile .flyer{gap:45px}
+  .tinyPage.pcTile .paper{padding:22px 44px}
+  .tinyPage.pcTile .sheet{max-width:700px}
+  .tinyPage.pcTile .question{font-size:31px;line-height:1.65;font-weight:850}
+  .tinyPage.pcTile .question:lang(en){font-size:34px;line-height:1.18}
+  .tinyPage.pcTile .choice{border-width:4px;min-height:95px}
+  .tinyPage.pcTile .answers{gap:15px;margin-top:31px}
+  .tinyPage.pcTile .choice .num{font-size:40px;width:84px;border-width:4px}
+  .tinyPage.pcTile .answer-text{font-size:23px;line-height:1.45;font-weight:800}
+  .tinyPage.pcTile .success .sheet{max-width:530px}
+  .tinyPage.pcTile .explain,.tinyPage.pcTile .directions{font-size:22px;line-height:1.65}
+  .tinyPage.pcTile .welcome .poster{padding:0 6%}
+  .tinyPage.pcTile .hint{font-size:19px;line-height:1.48}
+  .tinyPage.pcTile .win{font-size:min(74px,13cqw)}
+  .tinyPage.pcTile .win:lang(en){font-size:min(64px,10.6cqw)}
+  .tinyPage.pcTile .story{width:min(100%,510px)}
+  .tinyPage.pcTile .flyer .checkers{max-height:130px}
+  @container phone (max-width:1250px){.tinyPage.pcTile .question{font-size:26px}.tinyPage.pcTile .answer-text{font-size:20px}}
+  `;
  let shared;
  if(typeof CSSStyleSheet!=='undefined'&&'adoptedStyleSheets' in ShadowRoot.prototype){
   try{shared=new CSSStyleSheet();shared.replaceSync(css)}catch{shared=null}
@@ -1369,7 +1452,10 @@ function createPhoneRenderer(){
   }
   const page=item.page;
   if(!s){page.replaceChildren();item.main='';item.modal='';return}
-  const [,n,q,order,missed,phase,lang,issued,modal,w,h,scroll,cut]=s;
+  const [,n,q,order,missed,phase,lang,issued,modal,deviceW,deviceH,offset,cut]=s;
+  const w=item.desktop?item.deskW:deviceW,h=item.desktop?840:deviceH;
+  const scroll=item.desktop?0:offset;
+  page.classList.toggle('pcTile',!!item.desktop);
   item.phone.style.width=w+'px';item.phone.style.height=h+'px';
   page.style.setProperty('--unitw',w/100+'px');page.style.setProperty('--unith',h/100+'px');
   const sig=JSON.stringify(s.slice(0,8));
@@ -1425,49 +1511,71 @@ const showCode=`<svg xmlns="http://www.w3.org/2000/svg" width="1034" height="103
 <path fill="#000" d="M5 5h7v1h-7zM15 5h4v1h-4zM20 5h5v1h-5zM27 5h3v1h-3zM31 5h3v1h-3zM35 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM14 6h6v1h-6zM24 6h2v1h-2zM27 6h1v1h-1zM30 6h2v1h-2zM33 6h1v1h-1zM35 6h1v1h-1zM41 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM13 7h1v1h-1zM16 7h2v1h-2zM19 7h2v1h-2zM23 7h1v1h-1zM26 7h1v1h-1zM29 7h1v1h-1zM31 7h1v1h-1zM35 7h1v1h-1zM37 7h3v1h-3zM41 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM15 8h1v1h-1zM20 8h6v1h-6zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h2v1h-2zM35 8h1v1h-1zM37 8h3v1h-3zM41 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM13 9h4v1h-4zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h2v1h-2zM27 9h2v1h-2zM31 9h2v1h-2zM35 9h1v1h-1zM37 9h3v1h-3zM41 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM17 10h1v1h-1zM20 10h2v1h-2zM25 10h2v1h-2zM33 10h1v1h-1zM35 10h1v1h-1zM41 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM33 11h1v1h-1zM35 11h7v1h-7zM14 12h5v1h-5zM20 12h4v1h-4zM26 12h4v1h-4zM31 12h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h3v1h-3zM19 13h2v1h-2zM23 13h2v1h-2zM26 13h1v1h-1zM29 13h1v1h-1zM32 13h3v1h-3zM36 13h2v1h-2zM39 13h1v1h-1zM9 14h2v1h-2zM13 14h3v1h-3zM18 14h2v1h-2zM21 14h1v1h-1zM25 14h1v1h-1zM28 14h1v1h-1zM32 14h1v1h-1zM37 14h3v1h-3zM5 15h3v1h-3zM10 15h2v1h-2zM13 15h4v1h-4zM20 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h6v1h-6zM34 15h1v1h-1zM36 15h1v1h-1zM40 15h1v1h-1zM5 16h3v1h-3zM12 16h2v1h-2zM15 16h2v1h-2zM23 16h1v1h-1zM26 16h1v1h-1zM28 16h2v1h-2zM31 16h1v1h-1zM34 16h1v1h-1zM36 16h1v1h-1zM39 16h1v1h-1zM41 16h1v1h-1zM7 17h2v1h-2zM10 17h2v1h-2zM14 17h2v1h-2zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM32 17h1v1h-1zM34 17h2v1h-2zM39 17h2v1h-2zM7 18h3v1h-3zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h2v1h-2zM25 18h2v1h-2zM28 18h1v1h-1zM32 18h3v1h-3zM37 18h1v1h-1zM39 18h1v1h-1zM5 19h1v1h-1zM10 19h5v1h-5zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h2v1h-2zM24 19h1v1h-1zM26 19h1v1h-1zM28 19h2v1h-2zM32 19h1v1h-1zM34 19h1v1h-1zM36 19h5v1h-5zM7 20h1v1h-1zM9 20h1v1h-1zM12 20h2v1h-2zM17 20h1v1h-1zM21 20h4v1h-4zM26 20h1v1h-1zM31 20h4v1h-4zM36 20h2v1h-2zM39 20h3v1h-3zM5 21h10v1h-10zM16 21h3v1h-3zM20 21h2v1h-2zM23 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM35 21h1v1h-1zM38 21h3v1h-3zM5 22h2v1h-2zM9 22h1v1h-1zM13 22h2v1h-2zM20 22h2v1h-2zM23 22h2v1h-2zM27 22h2v1h-2zM32 22h3v1h-3zM36 22h4v1h-4zM5 23h2v1h-2zM10 23h2v1h-2zM14 23h1v1h-1zM16 23h4v1h-4zM23 23h4v1h-4zM28 23h2v1h-2zM31 23h3v1h-3zM36 23h1v1h-1zM39 23h1v1h-1zM5 24h1v1h-1zM7 24h2v1h-2zM10 24h1v1h-1zM14 24h2v1h-2zM17 24h1v1h-1zM22 24h1v1h-1zM26 24h2v1h-2zM29 24h1v1h-1zM31 24h1v1h-1zM36 24h1v1h-1zM38 24h2v1h-2zM41 24h1v1h-1zM6 25h1v1h-1zM8 25h6v1h-6zM18 25h5v1h-5zM25 25h5v1h-5zM32 25h1v1h-1zM34 25h2v1h-2zM38 25h2v1h-2zM5 26h1v1h-1zM8 26h1v1h-1zM16 26h1v1h-1zM19 26h2v1h-2zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM32 26h1v1h-1zM34 26h1v1h-1zM37 26h3v1h-3zM6 27h3v1h-3zM11 27h2v1h-2zM21 27h2v1h-2zM28 27h3v1h-3zM32 27h3v1h-3zM6 28h1v1h-1zM9 28h1v1h-1zM12 28h3v1h-3zM16 28h1v1h-1zM19 28h1v1h-1zM24 28h1v1h-1zM26 28h3v1h-3zM31 28h1v1h-1zM33 28h1v1h-1zM35 28h2v1h-2zM39 28h1v1h-1zM41 28h1v1h-1zM5 29h7v1h-7zM14 29h2v1h-2zM19 29h2v1h-2zM23 29h6v1h-6zM32 29h1v1h-1zM34 29h3v1h-3zM39 29h1v1h-1zM41 29h1v1h-1zM5 30h1v1h-1zM9 30h2v1h-2zM13 30h1v1h-1zM16 30h1v1h-1zM20 30h1v1h-1zM22 30h4v1h-4zM28 30h1v1h-1zM30 30h3v1h-3zM34 30h1v1h-1zM37 30h3v1h-3zM7 31h1v1h-1zM9 31h3v1h-3zM13 31h1v1h-1zM18 31h1v1h-1zM20 31h2v1h-2zM23 31h2v1h-2zM26 31h1v1h-1zM28 31h1v1h-1zM31 31h4v1h-4zM37 31h2v1h-2zM9 32h2v1h-2zM13 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM22 32h5v1h-5zM28 32h1v1h-1zM32 32h1v1h-1zM35 32h3v1h-3zM39 32h1v1h-1zM5 33h2v1h-2zM8 33h2v1h-2zM11 33h1v1h-1zM13 33h3v1h-3zM17 33h4v1h-4zM23 33h4v1h-4zM28 33h2v1h-2zM33 33h5v1h-5zM39 33h1v1h-1zM13 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM20 34h5v1h-5zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h1v1h-1zM37 34h2v1h-2zM5 35h7v1h-7zM15 35h1v1h-1zM18 35h6v1h-6zM25 35h5v1h-5zM31 35h1v1h-1zM33 35h1v1h-1zM35 35h1v1h-1zM37 35h3v1h-3zM5 36h1v1h-1zM11 36h1v1h-1zM15 36h3v1h-3zM19 36h6v1h-6zM26 36h1v1h-1zM28 36h1v1h-1zM33 36h1v1h-1zM37 36h1v1h-1zM39 36h1v1h-1zM41 36h1v1h-1zM5 37h1v1h-1zM7 37h3v1h-3zM11 37h1v1h-1zM13 37h1v1h-1zM15 37h1v1h-1zM17 37h2v1h-2zM22 37h1v1h-1zM24 37h2v1h-2zM29 37h1v1h-1zM33 37h8v1h-8zM5 38h1v1h-1zM7 38h3v1h-3zM11 38h1v1h-1zM14 38h1v1h-1zM17 38h2v1h-2zM21 38h1v1h-1zM23 38h2v1h-2zM26 38h1v1h-1zM28 38h1v1h-1zM30 38h4v1h-4zM35 38h2v1h-2zM40 38h1v1h-1zM5 39h1v1h-1zM7 39h3v1h-3zM11 39h1v1h-1zM15 39h2v1h-2zM18 39h2v1h-2zM24 39h1v1h-1zM26 39h1v1h-1zM28 39h1v1h-1zM32 39h2v1h-2zM35 39h2v1h-2zM38 39h3v1h-3zM5 40h1v1h-1zM11 40h1v1h-1zM13 40h1v1h-1zM15 40h4v1h-4zM21 40h1v1h-1zM24 40h3v1h-3zM28 40h1v1h-1zM32 40h1v1h-1zM34 40h1v1h-1zM37 40h4v1h-4zM5 41h7v1h-7zM16 41h2v1h-2zM23 41h1v1h-1zM25 41h5v1h-5zM34 41h8v1h-8z"/>
 </svg>`;
 const eventLink='https://takuton-0501.github.io/bousai-piece-connect/?show=1';
+const expandIcon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg>';
+const wideButton=`<button id="wide" type="button" title="全画面表示 (F)" aria-label="全画面表示">${expandIcon}<span>全画面</span></button>`;
+function initWide(){
+ const full=$('#wide');full.hidden=!document.fullscreenEnabled;
+ full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
+ document.addEventListener('fullscreenchange',()=>{
+  full.title=document.fullscreenElement?'全画面を終了 (F)':'全画面表示 (F)';
+  full.setAttribute('aria-label',document.fullscreenElement?'全画面を終了':'全画面表示');
+  full.querySelector('span').textContent=document.fullscreenElement?'終了':'全画面'
+ });
+ window.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||e.repeat||e.key.toLowerCase()!=='f'||full.hidden)return;
+  e.preventDefault();full.click()
+ });
+}
+function mountJoinPoster(){
+ document.documentElement.lang='ja';
+ document.documentElement.classList.add('monitor');
+ document.title='参加QR｜防災クイズ';
+ $('#view').innerHTML=`<section class="stageJoin" aria-label="参加QR">
+   <div class="stagePoster"><h1 class="bigTitle"><small>ぼうさい</small>防災<br>クイズ</h1>${banner}
+   <h2>スマホで参加しよう！</h2><p lang="en">Scan to join the quiz</p>
+   <p class="expoNote">クイズ画面は匿名で会場に映ります。<br><span lang="en">Your quiz screen will be shown anonymously.</span></p></div>
+   <div class="qrPlate"><a class="eventQR" target="_blank" rel="noopener" href="${eventLink}" aria-label="発表用の参加者ページを開く">${showCode}</a></div>
+   ${wideButton}</section>`;
+ initWide()
+}
 function makeAudienceWall(testId,preview=false){
  const sample=!!preview;
  const playURL=testId?'?show=1&amp;trial='+testId:eventLink;
- const qrIcon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h3v3h4v5M14 19v3m7-10v2"/></svg>';
- const expand='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg>';
- const matrixIcon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h8v8H2zm12 0h8v8h-8zM2 14h8v8H2zm12 0h8v8h-8z"/></svg>';
+
  const mount=$('#view');
  mount.innerHTML=`<section class="stageShell">
  <div class="stageBar">
   <div class="stageBrand">${$('#home svg').outerHTML}<h1>防災クイズ</h1></div>
   <div class="stageMeters"><span>挑戦中 <b id="playing">0</b></span><span>引換待ち <b id="ready">0</b></span><span>引換済み <b id="given">0</b></span></div>
   <div id="wire" role="status">${sample?'表示見本':'接続中'}</div>
-  ${sample?'<button id="sampleAction" class="stageAction">引換を試す</button>':''}${testId?`<a class="stageAction" id="testLink" target="_blank" rel="noopener" href="${playURL}">参加テスト ↗</a>`:`<button class="stageAction" id="joinSwitch">${qrIcon}参加QR</button>`}
-  <button id="wide" type="button" title="全画面表示" aria-label="全画面表示">${expand}</button>
+  ${sample?'<button id="sampleAction" class="stageAction">引換を試す</button>':''}${testId?`<a class="stageAction" id="testLink" target="_blank" rel="noopener" href="${playURL}">参加テスト ↗</a>`:''}
+  ${wideButton}
  </div>
  <div class="expo">
   <div class="gallery" aria-label="参加者のクイズ画面"></div>
-  <div class="emptyStage"><div>${banner}<h2>参加を待っています</h2><p>${testId?'「参加テスト」で練習用の画面を開けます。':'「参加QR」を押して、スクリーンにQRを映そう。'}</p></div></div>
-  <div class="stageJoin" hidden>
-   <div class="stagePoster"><div class="bigTitle"><small>ぼうさい</small>防災<br>クイズ</div>${banner}
-   <h2>スマホで参加しよう！</h2><p lang="en">Scan to join the quiz</p>
-   <p class="expoNote">クイズの画面が会場に映ります。<br><span lang="en">Quiz screens will appear here.</span></p></div>
-   <div class="qrPlate">${sample?`<span class="realQrInfo">このQRは本番用です</span>`:''}<a class="eventQR" target="_blank" rel="noopener" href="${eventLink}" aria-label="発表用の参加者ページを開く">${showCode}</a></div>
+  <div class="emptyStage">
+   <div class="waitingPoster"><div class="bigTitle"><small>ぼうさい</small>防災<br>クイズ</div>${banner}</div>
+   <div class="waitingRight"><div class="waitingSigns">${[1,2,3,4].map(n=>`<div class="t${n}">${paperArt(n)}</div>`).join('')}</div>
+   <h2>参加を待っています</h2><p>${testId?'「参加テスト」で練習用の画面を開けます。':'Waiting for participants'}</p></div>
   </div>
   <div id="overLimit" hidden>表示できる上限の300画面に達しました</div>
  </div>
- <div class="spotlight" hidden role="dialog" aria-modal="true" aria-label="参加画面を拡大"><div class="stageFocus"><div class="stagePhone"></div></div><aside><div id="focusSummary"></div></aside><button class="returnWall" type="button">×　一覧へ</button></div>
+ <div class="spotlight" hidden role="dialog" aria-modal="true" aria-label="参加画面を拡大"><div class="stageFocus"><div class="stagePhone"></div></div><aside><div id="focusSummary"></div></aside><button class="returnWall" type="button">×　一覧へ</button><nav class="pcTurn" aria-label="参加画面の切り替え"><button type="button" id="previousScreen" aria-label="前の画面">←</button><button type="button" id="nextScreen" aria-label="次の画面">→</button></nav></div>
  </section>`;
- const screen=$('.gallery'),empty=$('.emptyStage'),join=$('.stageJoin'),zoom=$('.spotlight'),switchBtn=$('#joinSwitch');
+ const screen=$('.gallery'),empty=$('.emptyStage'),zoom=$('.spotlight');
  const renderOne=createPhoneRenderer(),active=new Map(),graveyard=new Map(),tiles=[],dirty=new Set(),pending=[];
  const zoomed={phone:$('.stageFocus .stagePhone')};
  let selected=null,scheduled=false,slotChange=false,changed=true,given=0;
  const names=['','地震','火事','津波','水の備蓄'];
- const full=$('#wide');full.hidden=!document.fullscreenEnabled;
- full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
- document.addEventListener('fullscreenchange',()=>{full.title=document.fullscreenElement?'全画面を終了':'全画面表示';full.setAttribute('aria-label',full.title)});
- function setJoin(on){
-  if(!switchBtn)return;
-  if(selected)closeFocus();
-  join.hidden=!on;if(sample)$('#sampleAction').hidden=on;switchBtn.innerHTML=on?matrixIcon+'一覧へ':qrIcon+'参加QR';
-  switchBtn.setAttribute('aria-expanded',String(on));screen.inert=on
+ initWide();
+ function switchFocus(direction){
+  if(!selected)return;
+  const items=tiles.filter(t=>t.id&&t.s);
+  if(items.length<2)return;
+  openFocus(items[(items.indexOf(selected)+items.length+direction)%items.length])
  }
- if(switchBtn)switchBtn.onclick=()=>setJoin(join.hidden);
+ $('#previousScreen').onclick=()=>switchFocus(-1);
+ $('#nextScreen').onclick=()=>switchFocus(1);
  function closeFocus(){
   if(!selected)return;
   const item=selected;selected=null;zoom.hidden=true;screen.inert=false;
@@ -1475,15 +1583,19 @@ function makeAudienceWall(testId,preview=false){
   if(item.id)item.btn.focus({preventScroll:true})
  }
  function openFocus(item){
-  if(!item?.id||!join.hidden)return;
+  if(!item?.id||!item.s)return;
   selected=item;zoom.hidden=false;screen.inert=true;
   updateFocus();$('.returnWall').focus({preventScroll:true})
  }
- zoom.onclick=e=>{if(!e.target.closest('aside')||e.target.closest('.returnWall'))closeFocus()};
+ zoom.onclick=e=>{if(!e.target.closest('aside,.pcTurn')||e.target.closest('.returnWall'))closeFocus()};
  window.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(selected)closeFocus();else if(!join.hidden)setJoin(false)}
-  else if(!e.altKey&&!e.metaKey&&!e.ctrlKey&&e.key.toLowerCase()==='q'&&switchBtn)setJoin(join.hidden);
-  else if(selected&&e.key==='Tab'){e.preventDefault();$('.returnWall').focus()}
+  if(e.altKey||e.metaKey||e.ctrlKey||!selected)return;
+  if(e.key==='Escape')closeFocus();
+  else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();switchFocus(e.key==='ArrowLeft'?-1:1)}
+  else if(e.key==='Tab'){
+   const buttons=[$('.returnWall'),$('#previousScreen'),$('#nextScreen')];
+   e.preventDefault();buttons[(buttons.indexOf(document.activeElement)+(e.shiftKey?2:1))%3].focus()
+  }
  });
  function status(label){
   const wire=$('#wire');wire.textContent=label;wire.className=label==='受信中'?'good':label==='再接続中'?'bad':''
@@ -1493,7 +1605,16 @@ function makeAudienceWall(testId,preview=false){
  }
  function fitPhone(item,w,h){
   if(!item.s||!w||!h)return;
-  const ratio=Math.min(w/item.s[9],h/item.s[10]);
+  // Fit a wide PC layout to every tile. The expanded view keeps the source device aspect ratio.
+  let ratio;
+  if(item.desktop){
+   item.deskW=Math.max(1120,Math.min(1750,Math.round(w/h*840)));
+   ratio=Math.min(w/item.deskW,h/840);
+   if(item.page){
+    item.phone.style.width=item.deskW+'px';
+    item.page.style.setProperty('--unitw',item.deskW/100+'px')
+   }
+  }else ratio=Math.min(w/item.s[9],h/item.s[10]);
   item.phone.style.transform=`translate(-50%,-50%) scale(${ratio})`
  }
  function updateFocus(){
@@ -1517,7 +1638,7 @@ function makeAudienceWall(testId,preview=false){
   let best=0;
   for(let n=1;n<=tiles.length;n++){
    const r=Math.ceil(tiles.length/n),x=(w-(n-1)*gap)/n,y=(h-(r-1)*gap)/r;
-   const fit=Math.min(x/.485,y);
+   const fit=Math.min(x/1.64,y);
    if(fit>best){best=fit;cols=n;lines=r;cw=x;ch=y}
   }
   screen.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
@@ -1530,7 +1651,7 @@ function makeAudienceWall(testId,preview=false){
  function makeTile(){
   const btn=document.createElement('button');btn.className='displayCell';btn.type='button';btn.disabled=true;
   btn.innerHTML='<div class="stagePhone"></div><span class="exchangeMark" aria-hidden="true">✓</span>';
-  const tile={btn,phone:btn.querySelector('.stagePhone'),s:null,id:'',blank:0,stamp:'',stale:false};
+  const tile={btn,desktop:true,deskW:1360,phone:btn.querySelector('.stagePhone'),s:null,id:'',blank:0,stamp:'',stale:false};
   btn.onclick=()=>openFocus(tile);screen.append(btn);tiles.push(tile);slotChange=true;return tile
  }
  function release(tile,dark){
@@ -1554,13 +1675,13 @@ function makeAudienceWall(testId,preview=false){
  function renderTile(t){
   const row=active.get(t.id);if(!row)return;
   const s=row.s;
-  const stamp=JSON.stringify(s.slice(0,13));
+  const stamp=JSON.stringify([...s.slice(0,9),s[12]]);
   if(t.stamp!==stamp){
-   t.stamp=stamp;t.s=s;renderOne(t,s);
-   if(!slotChange)fitPhone(t,cw,ch);
+   t.stamp=stamp;t.s=s;fitPhone(t,cw,ch);renderOne(t,s);
    t.btn.disabled=false;
    t.btn.classList.toggle('redeemable',s[5]===1);
   }
+  t.s=s;
   t.btn.classList.toggle('silent',t.stale);
   t.btn.setAttribute('aria-label',names[s[1]]+'・'+phaseName(s,t.stale)+'を拡大');
   if(t===selected)updateFocus()
@@ -1836,18 +1957,25 @@ function makeWall(testId,sample=false){
 async function bootStaff(){
  document.documentElement.lang='ja';document.documentElement.classList.add('monitor');
  document.title='スタッフ用｜防災ピースコネクト';
- if(projection)document.title='防災クイズ｜発表用';
+ if(projection)document.title='防災クイズ｜PC発表画面';
  else if(opts.get('mode')==='12')document.title='防災クイズ｜3卓・12画面';
  const secret=location.hash.slice(1);
  if(secret)history.replaceState(null,'',location.pathname+location.search);
  function locked(reason){
+  if(projection){
+   $('#view').innerHTML=`<div class="stageGate"><div class="waitingPoster"><div class="bigTitle"><small>ぼうさい</small>防災<br>クイズ</div>${banner}</div>
+    <div class="gateCopy"><h1>PC発表画面</h1><p>${reason}</p>
+    <a href="?staff=1&amp;mode=show&amp;preview=1">120人の見本を見る ↗</a>
+    <a href="?staff=1&amp;mode=show&amp;trial=1">通信テストを開く ↗</a></div></div>`;
+   return
+  }
   $('#view').innerHTML=`<div class="lockpage"><div>${$('#home svg').outerHTML}<h1>スタッフ用</h1><p>${reason}</p><a href="?staff=1&amp;trial=1${projection?'&amp;mode=show':opts.get('mode')==='12'?'&amp;mode=12':''}">通信テストを開く ↗</a></div></div>`
  }
  if(rehearsalWall){makeAudienceWall(null,true);return}
  if(opts.get('mode')==='12'&&opts.get('preview')==='1'){showTwelveSamples();return}
  if(!canLink())return locked('通信に対応したブラウザで開いてください。');
  if(window.top!==window)return locked('新しいタブで開いてください。');
- if(!simulated&&!/^[\w-]{43}$/.test(secret))return locked('スタッフ専用PDFのボタンかQRから開いてください。');
+ if(!simulated&&!/^[\w-]{43}$/.test(secret))return locked(projection?'本番は、スタッフ専用の「防災クイズ_PC発表用.html」をパソコンで開いてください。':'スタッフ専用PDFのボタンかQRから開いてください。');
  let auth,verifyKey=festivalKey,publicKey,privateKey,modulus;
  try{
   if(simulated){
@@ -1860,7 +1988,7 @@ async function bootStaff(){
   if(!await crypto.subtle.verify(signAlg,self,await crypto.subtle.sign(signAlg,auth,data),data))throw Error('verification');
   ({publicKey,privateKey}=await crypto.subtle.generateKey({...rsa,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},false,['encrypt','decrypt']));
   modulus=(await crypto.subtle.exportKey('jwk',publicKey)).n
- }catch{return locked('専用PDFからもう一度開いてください。')}
+ }catch{return locked(projection?'PC発表用ファイルからもう一度開いてください。':'専用PDFからもう一度開いてください。')}
  const wall=(projection?makeAudienceWall:makeWall)(simulated?verifyKey.x+'.'+verifyKey.y:'');
  const code=modulus.slice(0,16);
  let wire=null,last=0,verified=0,online=false,lock=null;
@@ -1928,7 +2056,8 @@ $('#view').onclick=e=>{
   $('#feedback').scrollIntoView({block:'nearest',behavior:'auto'});syncLive()
  }
 };
-if(isMirror)mountMirror();
+if(!isConsole&&!isMirror&&opts.get('join')==='1')mountJoinPoster();
+else if(isMirror)mountMirror();
 else if(isConsole)bootStaff();
 else{
  window.addEventListener('popstate',setView);
