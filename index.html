@@ -515,82 +515,156 @@ dialog.staff{padding:19px 22px 20px;background:#fff;text-align:center;overflow-x
 @media(max-height:500px){.panelhead{height:25px}.channel .numeral{width:1.9em}.detail{font-size:11px}}
 
 
-/* Three simultaneous arrivals for each of the four printed station numbers. */
-.twelve .deskbrand span{font-weight:800;letter-spacing:.025em;color:white}
-.twelve .wall:not(.focusOne){grid-template:repeat(3,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:clamp(5px,.58vw,11px)}
-.twelve .panel{container-type:size}
-.twelve .miniCode{display:none}
-.twelve .panel:not(.solo) .panelhead{
- height:clamp(27px,4.25vh,47px);font-size:clamp(11px,3.8cqw,18px);gap:.54em
+/* Twelve live previews. A station always occupies the same column. */
+.monitor .console.twelve{
+ --gap:clamp(7px,.82vw,18px);--pad:clamp(12px,1.65vw,40px);
+ --mint:#53ecc1;--surface:#1d2024;
+ background:#101215;color:#fafaf8;max-width:none;
+ padding:0 var(--pad) max(var(--pad),env(safe-area-inset-bottom));line-height:1.3
 }
-.twelve .panel:not(.solo) .channel{gap:.44em;padding:0 .92em 0 .59em}
-.twelve .panel:not(.solo) .channel .numeral{width:2.08em}
-.twelve .panel:not(.solo) .channel h2{font-size:1em}
-.twelve .panel:not(.solo) .zoom{width:2.15em}
-.twelve .panel:not(.solo) .screen{grid-template-columns:minmax(0,36fr) minmax(0,64fr)}
-.twelve .panel:not(.solo) .detail{
- display:flex;gap:clamp(3px,2.1cqh,12px);padding:2.4cqh 2.5cqw;cursor:zoom-in;
- font-size:clamp(11px,min(3.8cqw,5.6cqh),21px);line-height:1.3
+.twelve .deskhead{
+ min-height:clamp(58px,9vh,100px);padding:0;gap:2vw;flex:none;
+ font-size:clamp(13px,1.22vw,28px)
 }
-.twelve .panel:not(.solo) .deskquestion{font-size:1.045em;line-height:1.33}
-.twelve .panel:not(.solo) .option{padding:.22em 0;gap:.4em;grid-template-columns:1.4em 1fr 1.05em}
-.twelve .panel:not(.solo) .detail.snug{font-size:clamp(10px,min(3.48cqw,5.12cqh),20px);gap:1.6cqh}
-.twelve .panel:not(.solo) .detail.brief .option span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.twelve .panel:not(.solo) .detail.brief .deskquestion{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.twelve .panel:not(.solo) .record{font-size:1em;line-height:1.2}
-.twelve .panel:not(.solo) .record b{font-size:.8em}
-.twelve .solo .detail{cursor:zoom-out}
-@container(max-width:306px){
- .twelve .panelhead .tag{display:block}
- .twelve .panelhead .state{font-size:inherit}
- .twelve .panel:not(.solo) .record b{display:none}
+.twelve .deskbrand{gap:.68em}
+.twelve .deskbrand svg{display:block;width:1.73em}
+.twelve .deskbrand h1{display:block;font-size:1.36em;letter-spacing:.012em;font-weight:800}
+.twelve #wire{font-size:.84em;line-height:1.2;margin-left:.6em;gap:.43em;color:#ced1d5;white-space:nowrap}
+.twelve #wire.demo:before{background:#9da5ae}
+.twelve #wire.bad{color:#ff8a78}
+.twelve .metrics{gap:2em;font-weight:600;color:#d7dadd}
+.twelve .metrics span{display:flex;align-items:center;gap:.6em}
+.twelve .metrics b{font:750 1.48em/1 var(--latin);font-variant-numeric:tabular-nums;padding:0}
+.twelve .metrics #ready{color:var(--mint)}
+.twelve #wide{width:2.1em;height:2.1em;border-radius:4px}
+.twelve #wide svg{width:1.35em}
+.twelve .stations,.twelve .wall:not(.focusOne){
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)
 }
-@container(max-width:249px){
- .twelve .panelhead .tag{display:none}
- .twelve .panelhead .state{letter-spacing:0}
- .twelve .panel:not(.solo) .miniCode{display:block;color:#adb1b4;font:700 11px var(--latin);letter-spacing:.03em}
- .twelve .panel:not(.solo) .detail{gap:5px;overflow:hidden;padding:5px}
- .twelve .panel:not(.solo) .deskoptions{display:none}
- .twelve .panel:not(.solo) .deskquestion{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
- .twelve .panel:not(.solo) .record{overflow:hidden;font-size:10px;line-height:1.35}
- .twelve .panel:not(.solo) .record span{letter-spacing:-.025em}
+.twelve .stations{margin-bottom:var(--gap);flex:none}
+.twelve .stationHead{
+ display:flex;justify-content:space-between;align-items:center;gap:.5em;min-width:0;
+ height:clamp(41px,6.6vh,88px);padding:0 1.05em 0 .85em;background:var(--paint);color:#101215;
+ font-size:clamp(15px,min(1.5vw,2.8vh),37px);font-weight:850;
+ border-radius:6px;letter-spacing:.02em;white-space:nowrap
 }
-@container(max-height:170px){
- .twelve .panel:not(.solo) .deskoptions{display:none}
- .twelve .panel:not(.solo) .deskquestion{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.twelve .stationName{display:flex;align-items:center;gap:.62em}
+.twelve .stationName .numeral{width:2.08em}
+.twelve .stationSign{width:1.67em;flex:none}
+.twelve .stationQueue{margin-left:auto;white-space:nowrap;font-size:.78em;font-weight:800}
+.twelve .stationQueue:empty{display:none}
+.twelve .stationQueue:not(:empty)+.stationSign{display:none}
+.twelve .wall:not(.focusOne){grid-template-rows:repeat(3,minmax(0,1fr))}
+.twelve .panel{container-type:size;position:relative;border-radius:7px}
+.twelve .panel:not(.solo){
+ grid-template:"phone phase" minmax(0,1fr) / minmax(0,45fr) minmax(0,55fr);
+ background:black;isolation:isolate
 }
-@container(max-height:116px){
- .twelve .panel:not(.solo) .deskquestion{-webkit-line-clamp:2}
+.twelve .panel:not(.solo).occupied{background:var(--surface)}
+.twelve .panel:not(.solo).waiting:not(.quiet){background:#13322d}
+.twelve .panel:not(.solo) .panelhead,.twelve .panel:not(.solo) .screen{display:contents}
+.twelve .panel:not(.solo) :is(.detail,.tag,.channel,.pending){display:none}
+.twelve .panel:not(.solo) .glass{grid-area:phone;background:transparent;margin:clamp(5px,6cqh,20px) 0}
+.twelve .panel:not(.solo) .glass iframe{border-radius:13px}
+.twelve .panel:not(.solo) .state{
+ grid-area:phase;align-self:center;justify-self:center;margin:0 7cqw 0 0;line-height:1.35;
+ font-size:clamp(13px,min(6.25cqw,11.1cqh),39px);font-weight:720;color:#e0e3e5;
+ letter-spacing:.025em;white-space:nowrap;gap:.38em
 }
-@container(max-height:95px){
- .twelve .panel:not(.solo) .deskquestion{display:none}
+.twelve .panel:not(.solo) .state:before{display:none}
+.twelve .panel:not(.solo).waiting:not(.quiet) .state{color:var(--mint);font-weight:800}
+.twelve .panel:not(.solo).waiting:not(.quiet) .state:before{
+ content:"";display:block;width:1.04em;height:1.04em;background:var(--mint);border-radius:50%;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 0a12 12 0 1 0 0 24 12 12 0 1 0 0-24ZM5 12l2-2 3.5 3.5L17 7l2 2-8.5 8.5Z'/%3E%3C/svg%3E") center/contain no-repeat
 }
-@container(max-width:195px){
- .twelve .panel:not(.solo) .panelhead{gap:3px}
- .twelve .panel:not(.solo) .channel{padding:0 7px 0 4px}
- .twelve .panel:not(.solo) .channel .numeral{width:1.8em}
- .twelve .panel:not(.solo) .zoom{width:19px}
- .twelve .panel:not(.solo) .pending{font-size:10px;padding:0 2px}
+.twelve .panel:not(.solo).quiet .state{color:#adb1b6}
+.twelve .panel:not(.solo).quiet .glass{opacity:.5}
+.twelve .panel:not(.solo):not(.occupied) .state{grid-column:1/-1;justify-self:center;margin:0;font-size:clamp(11px,4.3cqw,26px);color:#83868d;font-weight:550}
+.twelve .panel:not(.solo) .zoom{
+ position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;cursor:zoom-in;
+ z-index:1;outline-offset:-3px
 }
-@media(max-width:670px) and (orientation:portrait){
- .twelve .wall:not(.focusOne){grid-template:repeat(6,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:4px}
+.twelve .panel:not(.solo) .zoom svg{display:none;position:absolute;right:4cqw;top:6cqh;width:clamp(13px,5cqw,22px);opacity:.85}
+.twelve .panel:not(.solo) .zoom:focus-visible{outline:2px solid white}
+@media(hover:hover){
+ .twelve .panel:not(.solo) .zoom:hover{background:#ffffff07;box-shadow:inset 0 0 0 2px #ffffff66}
+ .twelve .panel:not(.solo) .zoom:hover svg{display:block}
 }
-@media(max-width:650px){
- .twelve .deskbrand h1{display:none}
- .twelve .deskbrand svg{display:block}
- .twelve .deskhead{gap:9px;padding-inline:2px}
- .twelve .metrics{font-size:clamp(10px,2.95vw,13px)}
- .twelve .metrics b{font-size:1.28em}
+/* A single expanded player has space for the entire question and answer history. */
+.twelve .wall.focusOne{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.twelve .solo .panelhead{font-size:clamp(14px,1.48vw,28px);height:clamp(46px,7vh,86px);padding-right:.55em}
+.twelve .solo .zoom{font-size:1em;line-height:1.3;width:auto;padding-inline:.8em;display:flex;align-items:center;gap:.58em}
+.twelve .solo .channel h2,.twelve .solo .tag{display:block}
+.twelve .solo .detail{display:flex;padding:clamp(12px,3.2cqw,68px);background:var(--surface);font-size:clamp(15px,min(2cqw,3.15cqh),36px)}
+.twelve .solo .screen{grid-template-columns:minmax(0,41fr) minmax(0,59fr)}
+.twelve .solo .glass{background:#0a0b0c;padding:0}
+.twelve .solo .option{padding:.62em 0}
+.twelve .solo .pending{display:none}
+.twelve .solo .state{font-size:1em}
+.twelve .solo.waiting .state{color:var(--mint)}
+.twelve .solo .state:before{display:none}
+@media(max-width:900px),(max-height:545px){
+ .monitor .console.twelve{--pad:clamp(6px,1.25vw,11px);--gap:clamp(4px,.9vw,8px)}
+ .twelve .deskhead{min-height:clamp(40px,8.5vh,56px);font-size:clamp(12px,1.85vw,16px)}
+ .twelve .metrics{gap:1.34em}
+ .twelve .stationHead{border-radius:4px;height:clamp(30px,5.6vh,45px);padding-inline:.72em;font-size:clamp(12px,2.1vw,16px)}
+ .twelve .stationSign{width:1.48em}
+ .twelve .panel{border-radius:5px}
+ .twelve .solo .panelhead{height:40px}
 }
-@media(max-width:355px){
+@media(max-width:690px){
+ .twelve .deskbrand h1,.twelve .stationSign{display:none}
+ .twelve #wire{margin-left:0;font-size:.94em}
+ .twelve .metrics{gap:1.3em}
+ .twelve .metrics span{gap:.45em}
+ .twelve .stationHead{padding:0 .25em;justify-content:center;position:relative}
+ .twelve .stationName{gap:.37em}
+ .twelve .stationName .numeral{width:1.74em}
+ .twelve .stationQueue{margin:0;font-size:1em}
+ .twelve .stationHead:has(.stationQueue:not(:empty)) .stationName>span:last-child{display:none}
+ .twelve .panel:not(.solo) .state{font-size:clamp(11px,6.2cqw,14px)}
+ .twelve .solo .panelhead{gap:.62em;font-size:13px}
+ .twelve .solo .tag{font-size:11px}
+}
+@media(max-width:510px){
+ .twelve .deskhead{min-height:47px;font-size:clamp(11px,3vw,14px)}
+ .twelve .deskbrand{gap:.5em}
+ .twelve .deskbrand svg{width:1.47em}
+ .twelve .metrics{font-size:inherit;gap:1.1em}
+ .twelve .metrics b{font-size:1.32em}
+ .twelve .stationName{letter-spacing:0}
+ .twelve .stationName .numeral{width:1.6em}
+ .twelve .stationHead{font-size:clamp(10px,2.96vw,14px);height:clamp(30px,4.7vh,42px)}
+ .twelve .solo .zoom{padding:0 .32em}
+ .twelve .solo .channel{padding:0 8px;gap:.4em}
+ .twelve .solo .channel .numeral{width:1.7em}
+}
+@media(max-width:360px){
+ .twelve .metrics{gap:.75em}
  .twelve .deskbrand svg{display:none}
- .twelve .deskhead{gap:4px}
+ .twelve .solo .tag{display:none}
 }
-@media(max-width:580px) and (orientation:landscape){
- .twelve .panel:not(.solo) .zoom{width:16px}
- .twelve .panel:not(.solo) .panelhead{font-size:10px}
- .twelve .panel:not(.solo) .pending{position:absolute;z-index:1;bottom:0;right:0}
+@media(orientation:portrait){
+ .twelve .panel:not(.solo){
+  grid-template:"phone" minmax(0,1fr) "phase" auto / minmax(0,1fr)
+ }
+ .twelve .panel:not(.solo) .glass{margin:clamp(4px,4cqw,11px) clamp(3px,5cqw,12px) 0}
+ .twelve .panel:not(.solo) .state{margin:0;align-self:center;font-size:clamp(10px,min(14cqw,7.7cqh),24px);line-height:1.4;min-height:2.72em;gap:.22em}
+ .twelve .panel:not(.solo):not(.occupied) .state{grid-row:1/-1;font-size:clamp(11px,12cqw,18px)}
+ .twelve .solo .screen{grid-template: minmax(0,55fr) minmax(0,45fr) / 1fr}
+ .twelve .solo .detail{font-size:clamp(13px,min(3.8cqw,2.4cqh),24px);gap:.9em;padding:1em 1.45em}
+ .twelve .solo .option{padding:.4em 0}
 }
+@media(orientation:landscape) and (max-height:500px){
+ .twelve .deskhead{min-height:36px}
+ .twelve .stationHead{height:28px}
+ .twelve .panel:not(.solo) .state{font-size:clamp(10px,6cqw,15px)}
+ .twelve .panel:not(.solo) .glass{margin-block:4px}
+ .twelve .solo .panelhead{height:32px}
+ .twelve .solo .detail{font-size:clamp(12px,3.6cqh,18px);gap:.6em;padding:1.4cqw 2.6cqw}
+ .twelve .solo .option{padding:.32em 0}
+}
+
 
 [data-screen=language] .tools{display:none}
 .welcome .legend{display:block;font-size:7.7cqw}
@@ -1501,9 +1575,7 @@ function sampleScreens(count){
 function showTwelveSamples(){
  const wall=makeWall('',true),batch=sampleScreens(12);
  wall.status('表示見本');
- $('#wire').style.color='var(--yellow)';
- $('.deskbrand h1').textContent='3卓・12画面';
- $('.deskbrand span').textContent='通信なし';
+ $('#wire').className='demo';
  batch.forEach(s=>wall.accept(s))
 }
 const showCode=`<svg xmlns="http://www.w3.org/2000/svg" width="1034" height="1034" viewBox="0 0 47 47" shape-rendering="crispEdges">
@@ -1756,7 +1828,7 @@ function makeAudienceWall(testId,preview=false){
 }
 
 
-// The console keeps four permanent positions. No issued ticket or phone image is sent.
+// Four stations, with one or three independent places per station. No ticket credential is sent.
 function mountMirror(){
  if(window.parent===window)return;
  document.documentElement.classList.add('mirrored');
@@ -1797,12 +1869,16 @@ function makeWall(testId,sample=false){
  if(multi&&!testId)document.title='3卓・12画面｜防災ピースコネクト';
  const trialLinks=testId?all.map(n=>`<a href="?g=${n}&amp;trial=${testId}" target="_blank" rel="noopener">テスト ${n} ↗</a>`).join(''):'';
  const expand='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg>';
+ // Put each station label and its queue in the shared header. Long text belongs to the expanded view.
+ const stations=multi?`<div class="stations">${all.map(n=>`<div class="stationHead t${n}"><span class="stationName">${numberArt(n)}<span>${titles[n]}</span></span><span id="queue${n}" class="stationQueue"></span><span aria-hidden="true" class="stationSign">${art[n]}</span></div>`).join('')}</div>`:'';
+ const linkState='<div id="wire" role="status">接続中</div>';
  mount.innerHTML=`<section class="console${multi?' twelve':''}">
- <div class="deskhead"><div class="deskbrand">${$('#home svg').outerHTML}<h1>${testId?'通信テスト':'防災ピースコネクト'}</h1><span>${multi?'3卓 ・ 12画面':'スタッフ用'}</span></div>
+ <div class="deskhead"><div class="deskbrand">${$('#home svg').outerHTML}<h1>${testId?'通信テスト':multi?'参加状況':'防災ピースコネクト'}</h1>${multi?linkState:'<span>スタッフ用</span>'}</div>
  <div class="metrics"><span>挑戦中 <b id="playing">0</b></span><span>引換待ち <b id="ready">0</b></span>${multi?'<span title="各番号の空き枠を待つ人数">表示待ち <b id="queued">0</b></span>':''}</div>
- <div id="wire" role="status">接続中</div>
+ ${multi?'':linkState}
  <button type="button" id="wide" aria-label="全画面表示" title="全画面表示">${expand}</button></div>
  ${testId?`<nav class="trylinks">${trialLinks}</nav>`:''}
+ ${stations}
  <div class="wall">${panels.map(({key,n,label})=>`<section class="panel t${n}" id="slot${key}" aria-label="${label}">
  <div class="panelhead"><div class="channel">${numberArt(n)}<h2>${titles[n]}</h2></div>
  <span class="tag"></span><span class="state">待機中</span><span class="pending"></span>
@@ -1823,26 +1899,17 @@ function makeWall(testId,sample=false){
    item.el.classList.toggle('solo',!!on);
    const back=panels.length+'分割に戻す';
    item.zoom.title=on?back:'拡大する';
-   item.zoom.setAttribute('aria-label',on?back:item.label+'を拡大');
-   item.zoom.innerHTML=on?'×':expand
+   item.zoom.setAttribute('aria-label',on?back:(item.accessLabel||item.label)+'を拡大');
+   item.zoom.innerHTML=on?(multi?'<span>一覧へ</span> ×':'×'):expand
   }
-  $('.wall').classList.toggle('focusOne',!!plus)
+  $('.wall').classList.toggle('focusOne',!!plus);
+  if(multi)$('.stations').hidden=!!plus
  }
  window.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(null)});
  for(const {key,n,label} of panels){
   const el=$('#slot'+key),find=k=>el.querySelector(k),frame=find('iframe'),glass=find('.glass'),zoom=find('.zoom');
   const item={n,label,el,find,frame,glass,zoom,id:'',last:'',data:null,blank:0};
   slots.push(item);
-  const detail=find('.detail');
-  function fitAnswers(){
-   if(!multi||!detail.clientHeight)return;
-   detail.classList.remove('snug','brief');
-   if(el.classList.contains('solo'))return;
-   if(detail.scrollHeight>detail.clientHeight)detail.classList.add('snug');
-   if(detail.scrollHeight>detail.clientHeight)detail.classList.add('brief')
-  }
-  item.fitAnswers=fitAnswers;
-  if(multi)new ResizeObserver(fitAnswers).observe(el);
   function fit(){
    const s=item.data;if(!s)return;
    const w=glass.clientWidth,h=glass.clientHeight;if(!w||!h)return;
@@ -1855,7 +1922,6 @@ function makeWall(testId,sample=false){
   new ResizeObserver(fit).observe(glass);
   zoom.onclick=()=>toggle(el);
   glass.onclick=()=>{if(item.id)toggle(el)};
-  if(multi)find('.detail').onclick=()=>{if(item.id)toggle(el)}
  }
  function drop(item,dark){
   if(!item.id)return;
@@ -1891,7 +1957,12 @@ function makeWall(testId,sample=false){
     }
    }
    const more=line.length-group.filter(item=>plan.get(item)).length;
-   group[0].find('.pending').textContent=more?'次 '+more+'人':''
+   const next=more?'次 '+more+'人':'';
+   group[0].find('.pending').textContent=next;
+   if(multi){
+    const count=$('#queue'+n);
+    if(count.textContent!==next)count.textContent=next;
+   }
   }
   return plan
  }
@@ -1915,6 +1986,14 @@ function makeWall(testId,sample=false){
    find('.state').textContent=!s?'待機中':idle?(now-head.at>22000?'更新待ち':'離席中'):s[6]===2?'言語選択中':s[8]===2?'引換操作中':s[5]?'引換待ち':s[8]===1?'マップ表示中':s[4].length?'ヒント表示中':'回答中';
    el.classList.toggle('quiet',idle);el.classList.toggle('waiting',!!s?.[5]);
    zoom.disabled=!s;
+   if(multi){
+    const state=find('.state').textContent;
+    const name=titles[n]+'、'+item.label+'、'+state;
+    if(name!==item.accessLabel){
+     item.accessLabel=name;el.setAttribute('aria-label',name);
+     if(!el.classList.contains('solo'))zoom.setAttribute('aria-label',name+'を拡大');
+    }
+   }
    if(!s)continue;
    item.id=s[0];item.data=s;el.classList.add('occupied');
    const signature=JSON.stringify([...s.slice(0,13),idle]);
@@ -1926,10 +2005,9 @@ function makeWall(testId,sample=false){
      return `<div class="option ${sel===-1?'':v===q.correct?'hit':'miss'}"><b>${'ABC'[i]}</b><span>${q.ja[1+v]}</span><strong>${sel===-1?'':v===q.correct?'○':'×'}</strong></div>`
     }).join('');
     const historyText=answers.map(v=>'ABC'[order.indexOf(v)]+(v===q.correct?' ○':' ×')).join(' → ');
-    const mini=multi?'<span class="miniCode">'+code+'</span>':'';
-    find('.detail').innerHTML=mini+(s[6]===2?'<p class="deskquestion">言語を選んでいます</p><div class="record">日本語　 /　 English</div>':`<p class="deskquestion">${q.ja[0]}</p><div class="deskoptions">${shown}</div>
+    find('.detail').innerHTML=(s[6]===2?'<p class="deskquestion">言語を選んでいます</p><div class="record">日本語　 /　 English</div>':`<p class="deskquestion">${q.ja[0]}</p><div class="deskoptions">${shown}</div>
      <div class="record"><span>${historyText||'未回答'}</span><b>${s[6]?'EN':'JP'}</b></div>`);
-    item.fitAnswers();item.paint()
+    item.paint()
    }
   }
  }
