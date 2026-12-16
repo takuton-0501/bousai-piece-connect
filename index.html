@@ -47,9 +47,9 @@ header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-betwe
 .poster{height:var(--head);overflow:hidden;position:relative}
 .cast{position:relative;height:100%;width:min(100%,calc(2.02 * var(--head)));margin:auto;container-type:inline-size}
 .character{position:absolute;right:9%;width:min(34%,calc(.76 * var(--head)));bottom:-5%;transform:rotate(3deg)}
-.character .dog{transform-origin:50% 85%;animation:greet .55s .07s both cubic-bezier(.28,1.28,.55,1)}
+.character .dog{overflow:visible;transform-origin:50% 85%;animation:greet .55s .07s both cubic-bezier(.28,1.28,.55,1)}
 .dog .eyes{transform-origin:210px 241px;animation:blink 6.8s infinite}
-.dog .paw{transform-origin:409px 380px;animation:wave 4.3s .61s infinite}
+.dog .paw{transform-origin:409px 380px;transform:rotate(14deg);animation:wave 4.3s .61s infinite}
 .dog .happy{display:none}
 .success .dog .eyes{display:none}
 .success .dog .happy{display:inline}
@@ -189,10 +189,9 @@ header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-betwe
 .mini{padding:10px 19px;border-radius:36px;background:#e4f2fb;color:#134e84;margin:auto;min-height:48px}
 .links{display:flex;align-items:center;justify-content:center;margin-top:10px}
 .links:empty{margin:0}
-.links button,.ref{min-height:44px;display:flex;align-items:center;justify-content:center}
+.ref{min-height:44px;display:flex;align-items:center;justify-content:center}
 .ref{color:#53687a;font-weight:500;text-decoration:underline;font-size:.81rem;text-underline-offset:.18em}
-.links button{font-size:1rem;font-weight:800;text-decoration:underline;text-underline-offset:.24em}
-.links button ruby{display:inline}
+.links button{display:block;min-height:44px;font-size:1rem;line-height:1.95;font-weight:800;text-decoration:underline;text-underline-offset:.24em}
 .award{animation:arrive .35s both}
 dialog{background:var(--paper);color:var(--ink);border:none;box-shadow:0 18px 64px #02234642;border-radius:28px;width:min(440px,calc(100% - 32px));padding:24px;max-height:91svh;overscroll-behavior:contain}
 dialog[open]{animation:arrive .19s both}
@@ -305,7 +304,7 @@ dialog.staff{padding:19px 22px 20px;background:#fff;text-align:center;overflow-x
 }
 @media(max-width:500px){
  :root{--bar:64px}
- .header{gap:4px}
+ header{gap:4px}
  .scene-label{width:47%;left:6%}
  .character{width:min(39%,calc(.75 * var(--head)));right:6%}
  .question{font-size:1.22rem;letter-spacing:0;line-height:1.95}
@@ -660,7 +659,7 @@ const mascot=`<div class="dog" aria-hidden="true"><svg xmlns="http://www.w3.org/
     <path fill="none" stroke="#fff794" stroke-width="9" d="M55 158Q92 139 182 137"/>
   </g>
 
-  <g class="paw" transform="rotate(14 424 334)">
+  <g class="paw">
     <path fill="#fff8e8" d="M364 286C334 278 321 313 340 344Q348 383 408 391Q466 398 486 350C510 302 480 270 459 289C453 244 424 246 412 271C402 245 369 249 364 286Z"/>
     <path fill="#ff907c" stroke-width="6" d="M380 354C369 339 387 332 395 320C402 309 418 309 425 320C432 332 451 339 440 354C432 365 420 355 410 355C400 355 388 365 380 354Z"/>
     <g fill="#ff937d" stroke-width="5">
