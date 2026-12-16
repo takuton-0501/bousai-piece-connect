@@ -154,6 +154,8 @@ header{height:var(--bar);padding-inline:var(--pad);display:flex;align-items:cent
 .mini{margin-left:0}
 .links{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
 .links:empty{margin:0}
+.rescan{font-size:.88rem;line-height:1.7;color:#484842;margin:4px 0}
+.brand:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:currentColor}
 .ref{min-height:42px;display:flex;align-items:center;color:#565651;font-weight:500;text-decoration:underline;font-size:.8rem;text-underline-offset:.18em}
 .links button{display:block;width:100%;background:var(--ink);padding:10px;color:white;font-size:1rem;line-height:1.98;font-weight:800}
 .award{animation:arrive .24s both}
@@ -848,8 +850,12 @@ function save(){
  if(!g)return;
  run.english=en;
  const url=new URL(location.href);
- // The printed QR remains a fresh start. Only a completed round gets a ticket URL.
- if(pass)url.searchParams.set('ticket',pass.token);else url.searchParams.delete('ticket');
+ // A poster URL is always a new entry. A reload keeps the current play or receipt.
+ if(pass){
+  url.searchParams.delete('play');url.searchParams.set('ticket',pass.token)
+ }else{
+  url.searchParams.delete('ticket');url.searchParams.set('play','1')
+ }
  try{history.replaceState({...run,ticket:pass},'',url.href)}catch{
   try{history.replaceState({...run,ticket:pass},'')}catch{}
  }
@@ -858,12 +864,12 @@ function setView(){
  if($('#info').open)$('#info').close();
  g=selectStation();run=null;pass=null;
  if(g){
-  const token=new URLSearchParams(location.search).get('ticket');
+  const query=new URLSearchParams(location.search),token=query.get('ticket');
   pass=readPass(token);
   if(pass&&typeof history.state?.english==='boolean')en=history.state.english;
   if(pass)run={v:4,g,day:day(Date.now()),demo:rehearsal,id:pass.id,live:pass.live||newToken(),order:pass.order||[0,1,2],missed:pass.missed||[],phase:'pass'};
   else{
-   run=validQuiz(history.state)?history.state:start();
+   run=query.get('play')==='1'&&validQuiz(history.state)?history.state:start();
    if(!tokenValid(run.live))run.live=newToken();
    if(run.choosing)en=false;else if(typeof run.english==='boolean')en=run.english;
    if(rehearsal)issue()
@@ -886,6 +892,7 @@ window.addEventListener('storage',e=>{if(pass&&e.key===storageKey(pass.token))re
 window.addEventListener('pageshow',refreshReceipt);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshReceipt()});
 function navigate(n){
+ if(pass?.used&&!rehearsal)return;
  const url=new URL(location.href);url.search='';url.hash='';
  if(n)url.searchParams.set('g',n);
  if(simulated)url.searchParams.set('trial',trial);
@@ -994,7 +1001,8 @@ function render(){
  document.documentElement.lang=t('ja','en');
  document.title=(g?station(g)+' · '+subject(g)+' | ':'')+t('防災ピースコネクト','Safety Puzzle Quiz');
  $('#home span').textContent=t('防災ピースコネクト','Safety Puzzle');
- $('#home').setAttribute('aria-label',t('番号をえらぶ','Choose your station'));
+ $('#home').disabled=!!pass?.used&&!rehearsal;
+ $('#home').setAttribute('aria-label',$('#home').disabled?$('#home span').textContent:t('番号をえらぶ','Choose your station'));
  $('#mapButton span').textContent=t('会場マップ','Map');
  $('#mapButton').setAttribute('aria-label',t('会場マップ','Venue map'));
  $('#language span').textContent=t('English','日本語');
@@ -1038,7 +1046,7 @@ function certificate(){
  ${ticket()}
  <p class="directions">${used?say('４人でピースを合わせて、絵を完成させよう！','Meet your team and put all four pieces together!'):rehearsal?t('券の右端の「スタッフ用」を押して、もぎりを試せます。','Tap “Staff only” on the right to practice tearing off the stub.'):say('奥のパズル台でスタッフにこの画面を見せて、ピースを１つもらおう！','Show this pass to the staff at the back table to get your piece!')}</p>
  <button class="mini" type="button" data-action="map">${mapIcon}<span>${say('パズル台の場所','Find the puzzle table')}</span>${arrow}</button>
- <div class="links">${used?(rehearsal?`<button type="button" data-action="training">${t('もう一度もぎりを練習','Reset practice pass')}</button>`:`<button type="button" data-action="again">${say('もう一度あそぶ','Play again')}</button>`):rehearsal?'':`<a class="ref" href="${q.src}" target="_blank" rel="noopener noreferrer">${t('出典　','Source · ')}${q.publisher[+en]}</a>`}</div></div>`
+ <div class="links">${used?(rehearsal?`<button type="button" data-action="training">${t('もう一度もぎりを練習','Reset practice pass')}</button>`:`<p class="rescan">${t('つぎにあそぶときは、ポスターのQRをよみとってね。','Scan the QR code on the poster to start a new quiz.')}</p>`):rehearsal?'':`<a class="ref" href="${q.src}" target="_blank" rel="noopener noreferrer">${t('出典　','Source · ')}${q.publisher[+en]}</a>`}</div></div>`
 }
 
 function staffView(){
@@ -1346,7 +1354,6 @@ $('#view').onclick=e=>{
  if(action==='map'||action==='help')return showInfo(action==='help');
  if(!g)return;
  if(action==='training'&&rehearsal&&pass?.used){issue();save();render();return}
- if(action==='again'&&!rehearsal&&pass?.used){navigate(g);$('h1').focus({preventScroll:true});return}
  if(action==='cut'&&run.phase==='pass')return staffView();
  if(a===undefined||run.phase!=='quiz'||run.missed.includes(+a))return;
  if(+a===entry().correct){
